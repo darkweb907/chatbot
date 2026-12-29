@@ -1,8 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import bombDropImg from '../../assets/figma/bomb-drop.png'
-import closeIcon from '../../assets/figma/close-icon.svg'
 import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import { Wallpaper } from '../Wallpaper'
+
+/**
+ * Exact reward formula:
+ * - 100 points = 0.10 USDT
+ * - 10 points = 0.01 USDT
+ * - Below 10 points = 0 USDT reward
+ */
+function calculateUsdtReward(points) {
+  if (points < 10) return 0
+  return Number((Math.floor(points / 10) * 0.01).toFixed(2))
+}
 
 function createDropItem(id, forceType) {
   const isBomb = forceType ? forceType === 'bomb' : Math.random() < 0.22
@@ -10,7 +20,7 @@ function createDropItem(id, forceType) {
     id,
     type: isBomb ? 'bomb' : 'dollar',
     left: 12 + Math.random() * 76, // percent inside viewport
-    duration: isBomb ? 3.0 + Math.random() * 1.4 : 3.2 + Math.random() * 1.8,
+    duration: isBomb ? 3.1 + Math.random() * 1.3 : 3.2 + Math.random() * 1.6,
     delay: 0,
   }
 }
@@ -23,7 +33,6 @@ export function DropGameFullscreen({ onFinish, onClose }) {
   const [lastReward, setLastReward] = useState(0)
   const [isShaking, setIsShaking] = useState(false)
   const [flashKey, setFlashKey] = useState(0)
-  const shakeTimerRef = useRef(null)
   const [items, setItems] = useState(() => [
     createDropItem(1, 'dollar'),
     createDropItem(2, 'dollar'),
@@ -36,6 +45,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
   const scoreRef = useRef(0)
   const completedRef = useRef(false)
   const finishRef = useRef(onFinish)
+  const shakeTimerRef = useRef(null)
 
   useEffect(() => {
     finishRef.current = onFinish
@@ -47,6 +57,15 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     }
   }, [])
 
+  // Allow Escape key to exit on desktop without cluttering the game HUD
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') onClose?.()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
+
   // 30-second countdown timer (Figma: 00:30)
   useEffect(() => {
     if (finished) return
@@ -57,7 +76,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
           if (!completedRef.current) {
             completedRef.current = true
             const finalScore = scoreRef.current
-            const reward = Math.max(0.1, Number((finalScore * 0.05).toFixed(2)))
+            const reward = calculateUsdtReward(finalScore)
             window.setTimeout(() => {
               setLastReward(reward)
               setFinished(true)
@@ -72,7 +91,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     return () => window.clearInterval(timer)
   }, [finished])
 
-  // Continuous spawning of $ coins and occasional red parachute bombs
+  // Continuous spawning of equal-sized $ coins and bomb parachutes
   useEffect(() => {
     if (finished) return
     const spawner = window.setInterval(() => {
@@ -88,11 +107,10 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     // Remove tapped parachute immediately
     setItems((prev) => prev.filter((t) => t.id !== item.id))
 
-    const isBomb = item.type === 'bomb'
-    if (isBomb) {
-      const penalty = Math.min(3, scoreRef.current)
-      scoreRef.current = Math.max(0, scoreRef.current - 3)
-      setScore(scoreRef.current)
+    if (item.type === 'bomb') {
+      // Bomb resets ALL collected points during play to 0
+      scoreRef.current = 0
+      setScore(0)
       setBombsHit((b) => b + 1)
       setFlashKey((k) => k + 1)
       setIsShaking(false)
@@ -109,13 +127,13 @@ export function DropGameFullscreen({ onFinish, onClose }) {
           id: burstId,
           x: e.clientX,
           y: e.clientY,
-          label: penalty > 0 ? `-${penalty}` : 'BOOM!',
+          label: 'RESET! 0',
           isBomb: true,
         },
       ])
       window.setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== burstId))
-      }, 650)
+      }, 700)
       return
     }
 
@@ -156,36 +174,32 @@ export function DropGameFullscreen({ onFinish, onClose }) {
       {flashKey > 0 && (
         <div
           key={flashKey}
-          className="animate-bomb-flash pointer-events-none fixed inset-0 z-30 bg-[#e11d48]/45"
+          className="animate-bomb-flash pointer-events-none fixed inset-0 z-30 bg-[#e11d48]/50"
           aria-hidden="true"
         />
       )}
 
-      {/* Top HUD matching Figma (307:533): pill timer left, score right */}
-      <div className="relative z-20 flex items-center justify-between px-3 pt-[max(14px,env(safe-area-inset-top))] pb-3 sm:px-6">
-        <div className="inline-flex h-[43px] min-w-[68px] items-center justify-center rounded-full bg-[#1c1c1e] px-3.5 text-[14.5px] font-semibold tracking-wide text-white tabular-nums">
+      {/* Top pure-black strip matching Figma */}
+      <div
+        className="relative z-20 h-[max(14px,env(safe-area-inset-top))] w-full shrink-0 bg-black"
+        aria-hidden="true"
+      />
+
+      {/* Top HUD matching Figma (307:533): ONLY timer pill (left) and score (right) */}
+      <div className="relative z-20 flex items-center justify-between px-4 pt-3 pb-2 sm:px-6">
+        <div className="inline-flex h-[40px] min-w-[66px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3.5 text-[14px] font-bold tracking-wide text-[#ef4444] tabular-nums shadow-[0_0_12px_rgba(239,68,68,0.22)]">
           {formattedTime}
         </div>
 
-        <div className="flex items-center gap-3">
-          <span
-            key={score}
-            className="animate-pop text-[28px] font-bold leading-none text-white tabular-nums"
-          >
-            {score}
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close game"
-            className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full bg-[#1c1c1e] transition-all hover:bg-surface-hover active:scale-90"
-          >
-            <img src={closeIcon} alt="" width="18" height="18" />
-          </button>
-        </div>
+        <span
+          key={score}
+          className="animate-pop min-w-[24px] text-right text-[28px] font-bold leading-none text-[#86ef74] tabular-nums"
+        >
+          {score}
+        </span>
       </div>
 
-      {/* Falling parachutes play area */}
+      {/* Falling parachutes play area — equal medium size (50×68) for all assets */}
       <div className="relative z-10 flex-1 overflow-hidden">
         {!finished &&
           items.map((item) => (
@@ -203,27 +217,20 @@ export function DropGameFullscreen({ onFinish, onClose }) {
                 top: 0,
                 animation: `token-fall ${item.duration}s linear ${item.delay}s forwards`,
               }}
-              className="absolute -translate-x-1/2 cursor-pointer touch-manipulation bg-transparent p-1 transition-transform active:scale-75"
+              className="absolute flex size-[72px] -translate-x-1/2 cursor-pointer items-center justify-center touch-manipulation bg-transparent p-1 transition-transform active:scale-75"
             >
-              {item.type === 'bomb' ? (
-                <img
-                  src={bombDropImg}
-                  alt=""
-                  width="48"
-                  height="65"
-                  draggable={false}
-                  className="pointer-events-none block h-[65px] w-[48px] object-contain drop-shadow-[0_6px_16px_rgba(225,29,72,0.5)]"
-                />
-              ) : (
-                <img
-                  src={dollarDropImg}
-                  alt=""
-                  width="64"
-                  height="64"
-                  draggable={false}
-                  className="pointer-events-none block size-[64px] object-contain drop-shadow-[0_6px_16px_rgba(41,167,25,0.45)]"
-                />
-              )}
+              <img
+                src={item.type === 'bomb' ? bombDropImg : dollarDropImg}
+                alt=""
+                width="50"
+                height="68"
+                draggable={false}
+                className={`pointer-events-none block h-[68px] w-[50px] object-contain ${
+                  item.type === 'bomb'
+                    ? 'drop-shadow-[0_6px_14px_rgba(225,29,72,0.5)]'
+                    : 'drop-shadow-[0_6px_14px_rgba(41,167,25,0.45)]'
+                }`}
+              />
             </button>
           ))}
 
@@ -234,24 +241,29 @@ export function DropGameFullscreen({ onFinish, onClose }) {
               <img
                 src={dollarDropImg}
                 alt="Dollar Drop"
-                width="84"
-                height="84"
-                className="animate-float block size-[84px] object-contain"
+                width="80"
+                height="80"
+                className="animate-float block size-[80px] object-contain"
               />
               <div>
                 <h2 className="text-[22px] font-bold text-white">Time’s Up!</h2>
                 <p className="mt-1.5 text-[14px] leading-[1.5] text-secondary">
                   You collected{' '}
-                  <span className="font-bold text-white">{score}</span> points
-                  and earned{' '}
-                  <span className="font-bold text-brand">
-                    +{lastReward.toFixed(2)} USDT
-                  </span>{' '}
-                  credits.
+                  <span className="font-bold text-white">{score}</span>{' '}
+                  {score === 1 ? 'point' : 'points'}.
                 </p>
+                {lastReward > 0 ? (
+                  <p className="mt-1 text-[15px] font-bold text-brand">
+                    Reward earned: +{lastReward.toFixed(2)} USDT
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[13px] font-medium text-[#d99f26]">
+                    No USDT reward — collect at least 10 points for 0.01 USDT.
+                  </p>
+                )}
                 {bombsHit > 0 && (
                   <p className="mt-1 text-[12px] text-[#ff6b6b]">
-                    Bombs hit: {bombsHit} (-{bombsHit * 3} pts)
+                    Bombs hit: {bombsHit} (reset score to 0)
                   </p>
                 )}
               </div>
@@ -272,7 +284,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
         <span
           key={burst.id}
           style={{ left: burst.x, top: burst.y }}
-          className={`animate-burst pointer-events-none fixed z-50 text-[22px] font-extrabold drop-shadow-lg ${
+          className={`animate-burst pointer-events-none fixed z-50 text-[20px] font-extrabold whitespace-nowrap drop-shadow-lg ${
             burst.isBomb ? 'text-[#ff4d6d]' : 'text-[#8bf57f]'
           }`}
         >

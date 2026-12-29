@@ -1,17 +1,42 @@
 import { useEffect, useState } from 'react'
-import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
+import closeIcon from '../../assets/figma/close-icon.svg'
+import exchangeBinance from '../../assets/figma/exchange-binance.png'
+import exchangeBitget from '../../assets/figma/exchange-bitget.png'
+import exchangeBybit from '../../assets/figma/exchange-bybit.png'
+import exchangeKucoin from '../../assets/figma/exchange-kucoin.png'
+import matrixBg from '../../assets/figma/matrix-bg.png'
+import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
-import { CopyIcon, HistoryIcon, InfoCircleIcon } from './HomeIcons'
+import { CopyIcon, HistoryIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 const CONTRACT_ADDRESS = '764578834hjnfhyru738jfj'
 
 const EXCHANGE_BADGES = [
-  { id: 'sol', label: 'SOL', bg: 'bg-[#7c3aed]' },
-  { id: 'bnb', label: 'B', bg: 'bg-[#f59e0b]' },
-  { id: 'okx', label: 'O', bg: 'bg-[#262629]' },
-  { id: 'bybit', label: 'BY', bg: 'bg-[#0ea5e9]' },
+  { id: 'bitget', alt: 'Bitget', src: exchangeBitget },
+  { id: 'binance', alt: 'Binance', src: exchangeBinance },
+  { id: 'kucoin', alt: 'KuCoin', src: exchangeKucoin },
+  { id: 'bybit', alt: 'Bybit', src: exchangeBybit },
 ]
+
+function InfoItalicIcon({ className = 'size-[22px]' }) {
+  return (
+    <svg
+      className={className}
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="13.5" cy="5.5" r="2.1" fill="currentColor" />
+      <path
+        d="M10.2 10.5c1.1-.7 2.8-.9 3.6-.3.6.5.5 1.4.2 2.4l-1.5 5.1c-.2.7 0 1.2.6 1.2.6 0 1.3-.4 1.9-1l.6.9c-1.1 1.3-2.6 2-4.1 2-1.6 0-2.5-.9-2.1-2.6l1.3-4.7c.2-.7.1-1.1-.6-1.1-.5 0-1.1.2-1.6.5l-.4-1.1c.6-.5 1.3-.9 2.1-1.3z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
 
 export function StatsSheet({ totalClaimed, onClose, onToast }) {
   const [copied, setCopied] = useState(false)
@@ -31,7 +56,7 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
       label: 'Claimed',
       value: (20777211 + Math.round(totalClaimed * 100)).toLocaleString(),
     },
-    { label: 'Total supply', value: '20,777,211' },
+    { label: 'total supply', value: '20,777,211' },
   ]
 
   return (
@@ -41,34 +66,34 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
       onClose={onClose}
       nodeId="294:377"
     >
-      <div className="flex flex-col gap-5">
-        {/* Metrics row */}
+      <div className="flex flex-col gap-7 pt-1">
+        {/* Metrics row matching Figma (green numbers, gray labels) */}
         <div className="grid grid-cols-3 gap-2 text-center">
           {metrics.map((m, idx) => (
             <div
               key={m.label}
               style={{ animationDelay: `${idx * 60}ms` }}
-              className="animate-msg-left rounded-[12px] bg-surface px-2 py-3"
+              className="animate-msg-left"
             >
-              <p className="text-[13.5px] font-bold tracking-tight text-white sm:text-[15px]">
+              <p className="text-[16px] font-bold tracking-tight text-brand tabular-nums sm:text-[18px]">
                 {m.value}
               </p>
-              <p className="mt-1 text-[11px] text-muted">{m.label}</p>
+              <p className="mt-1 text-[12px] text-muted">{m.label}</p>
             </div>
           ))}
         </div>
 
-        {/* Contract Address */}
-        <div className="animate-msg-left flex flex-col items-center gap-2 rounded-[14px] border border-white/8 bg-surface p-4 text-center">
-          <div className="flex items-center gap-2">
-            <span className="break-all font-mono text-[13px] font-semibold text-white">
+        {/* Contract Address matching Figma (green address, gray label) */}
+        <div className="animate-msg-left flex flex-col items-center gap-1.5 text-center">
+          <div className="flex items-center justify-center gap-2">
+            <span className="break-all text-[15px] font-medium text-brand">
               {CONTRACT_ADDRESS}
             </span>
             <button
               type="button"
               onClick={handleCopy}
               aria-label="Copy contract address"
-              className="inline-flex size-[28px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-all hover:bg-white/20 active:scale-90"
+              className="inline-flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/8 text-secondary transition-all hover:bg-white/15 hover:text-white active:scale-90"
             >
               {copied ? (
                 <CheckIcon className="size-[13px] text-brand" />
@@ -77,27 +102,29 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
               )}
             </button>
           </div>
-          <span className="text-[12px] text-muted">Contract Address</span>
+          <span className="text-[12.5px] text-muted">Contract Address</span>
         </div>
 
-        {/* Target exchange listing */}
-        <div className="animate-msg-left flex items-center justify-between rounded-[14px] bg-surface px-4 py-3">
-          <span className="text-[13.5px] font-medium text-white">
+        {/* Target exchange listing pill bar with uploaded exchange icons */}
+        <div className="animate-msg-left flex items-center justify-between rounded-full bg-[#211d21] px-4 py-3">
+          <span className="text-[14px] font-medium text-white">
             Target exchange listing
           </span>
-          <div className="flex items-center -space-x-2">
+          <div className="flex items-center -space-x-1.5">
             {EXCHANGE_BADGES.map((badge) => (
-              <span
+              <img
                 key={badge.id}
-                className={`flex size-[26px] items-center justify-center rounded-full border-2 border-surface text-[9px] font-bold text-white ${badge.bg}`}
-              >
-                {badge.label}
-              </span>
+                src={badge.src}
+                alt={badge.alt}
+                width="22"
+                height="22"
+                className="block size-[22px] shrink-0 rounded-full object-cover ring-1 ring-[#211d21]"
+              />
             ))}
           </div>
         </div>
 
-        <p className="text-center text-[12px] leading-[1.55] text-secondary">
+        <p className="px-2 text-center text-[12px] leading-[1.55] text-muted">
           No team allocation, no locks, no vesting and 100% of the token supply
           goes to the community via airdrop.
         </p>
@@ -249,11 +276,15 @@ export function MoneyClaimSheet({
                   className="animate-msg-left flex items-center justify-between gap-3 rounded-[12px] bg-surface px-3.5 py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <img
-                      src={moneiboltLogo}
-                      alt=""
-                      className="size-[32px] shrink-0 rounded-full object-cover"
-                    />
+                    <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-brand">
+                      <img
+                        src={moneyTokenImg}
+                        alt=""
+                        width="20"
+                        height="12"
+                        className="block h-auto w-[20px] object-contain brightness-0 invert"
+                      />
+                    </span>
                     <div className="min-w-0">
                       <p className="truncate text-[13.5px] font-semibold text-white">
                         +{item.amount.toFixed(2)} MONEY
@@ -280,95 +311,124 @@ export function MoneyClaimSheet({
   }
 
   return (
-    <SheetShell
-      title="$MONEY Claim"
-      subtitle="Live daily allocation accruing on Solana"
-      onClose={onClose}
-      nodeId="287:253"
+    <div
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-50 flex h-[var(--app-height,100dvh)] items-center justify-center bg-black/80 md:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="$MONEY Claim"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
     >
-      <div className="animate-step-in relative flex flex-col items-center gap-6 pt-2">
-        {/* Glowing accruing orb + side quick buttons */}
-        <div className="relative flex w-full items-center justify-center py-6">
-          <div className="relative flex size-[168px] items-center justify-center">
-            {/* Rotating dashed halo */}
-            <div
-              className="animate-spin-slow absolute inset-0 rounded-full border border-dashed border-brand/45"
-              aria-hidden="true"
-            />
-            <div className="animate-orb-glow flex size-[138px] flex-col items-center justify-center rounded-full border border-brand/50 bg-gradient-to-b from-[#1f4d18]/90 via-[#122610] to-[#0b140a] text-center">
-              <span className="text-[11px] font-medium text-[#8bf57f]">
-                Accruing
-              </span>
-              <span className="mt-0.5 text-[24px] font-bold leading-tight tracking-tight text-white">
-                0.041
-              </span>
-              <span className="text-[11px] font-medium text-secondary">
-                MONEY/hour
-              </span>
-            </div>
+      <div
+        data-node-id="287:253"
+        className="animate-scale-in relative flex h-full w-full flex-col justify-between overflow-hidden bg-black md:h-[min(812px,calc(var(--app-height,100dvh)-32px))] md:max-w-[393px] md:rounded-[20px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+      >
+        {/* Matrix binary rain background (cropped slightly to hide bottom watermark & darkened to pure black) */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black"
+          aria-hidden="true"
+        >
+          <img
+            src={matrixBg}
+            alt=""
+            className="absolute inset-x-0 -top-[2%] h-[108%] w-full object-cover object-top"
+            style={{ filter: 'contrast(2.6) brightness(0.48) saturate(1.45)' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/75" />
+        </div>
+
+        {/* Floating close button (290:649) */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close $MONEY Claim"
+          className="relative z-20 mt-[max(18px,env(safe-area-inset-top))] mr-3.5 ml-auto inline-flex size-[32px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/90 backdrop-blur-sm transition-all hover:bg-[#323236] active:scale-90"
+        >
+          <img src={closeIcon} alt="" width="18" height="18" />
+        </button>
+
+        {/* Centered accruing orb (287:260) */}
+        <div className="relative z-10 flex flex-1 items-center justify-center">
+          <div className="animate-orb-glow flex size-[122px] flex-col items-center justify-center rounded-full border-[1.5px] border-brand bg-[#262628]/95 text-center shadow-[0_0_28px_rgba(41,167,25,0.28)]">
+            <span className="text-[12px] font-normal leading-tight text-[#9e9ea3]">
+              Accruing
+            </span>
+            <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums">
+              0.041
+            </span>
+            <span className="text-[11px] font-normal leading-tight text-[#9e9ea3]">
+              MONEY/hour
+            </span>
           </div>
 
-          {/* Floating side buttons matching Figma (287:277) */}
-          <div className="absolute right-0 flex flex-col gap-3">
+          {/* Right-side floating action buttons (287:277) */}
+          <div className="absolute right-3.5 bottom-4 flex flex-col gap-3.5">
             <button
               type="button"
               onClick={() => setSubView('about')}
               aria-label="About airdrop"
               title="How to claim"
-              className="flex size-[46px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-surface text-white shadow-lg transition-all hover:scale-105 hover:bg-surface-hover active:scale-90"
+              className="flex size-[54px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90"
             >
-              <InfoCircleIcon className="size-[20px]" />
+              <InfoItalicIcon className="size-[22px]" />
             </button>
             <button
               type="button"
               onClick={() => setSubView('history')}
               aria-label="Claim history"
               title="Claim history"
-              className="flex size-[46px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-surface text-white shadow-lg transition-all hover:scale-105 hover:bg-surface-hover active:scale-90"
+              className="flex size-[54px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90"
             >
-              <HistoryIcon className="size-[20px]" />
+              <HistoryIcon className="size-[24px]" />
             </button>
           </div>
         </div>
 
-        {/* Claim panel matching Figma (287:266) */}
-        <div className="w-full rounded-[16px] border border-white/8 bg-surface p-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <img
-                src={moneiboltLogo}
-                alt=""
-                className={`size-[32px] shrink-0 rounded-full object-cover ${
-                  justClaimed ? 'animate-pop' : ''
-                }`}
-              />
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[22px] font-bold tracking-tight text-white">
-                  {accruedMoney.toFixed(3)}
+        {/* Bottom Claim panel (287:266) */}
+        <div className="relative z-10 px-3 pb-[max(22px,env(safe-area-inset-bottom))]">
+          <div className="rounded-[18px] bg-[#161618]/95 px-2.5 pt-2.5 pb-3 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
+            <div className="flex items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-brand">
+                  <img
+                    src={moneyTokenImg}
+                    alt=""
+                    width="20"
+                    height="12"
+                    className={`block h-auto w-[20px] object-contain brightness-0 invert ${
+                      justClaimed ? 'animate-pop' : ''
+                    }`}
+                  />
                 </span>
-                <span className="text-[12.5px] font-semibold text-secondary">
-                  MONEY
-                </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[22px] font-bold leading-none tracking-tight text-white tabular-nums">
+                    {accruedMoney.toFixed(2)}
+                  </span>
+                  <span className="text-[13px] font-medium text-[#b5b5b9]">
+                    MONEY
+                  </span>
+                </div>
               </div>
+
+              <button
+                type="button"
+                disabled={!canClaim}
+                onClick={handleClaimClick}
+                className="inline-flex h-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-muted"
+              >
+                {justClaimed ? 'claimed' : 'claim'}
+              </button>
             </div>
 
-            <button
-              type="button"
-              disabled={!canClaim}
-              onClick={handleClaimClick}
-              className="inline-flex h-[40px] cursor-pointer items-center justify-center rounded-[11px] bg-brand px-5 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(41,167,25,0.3)] transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-muted disabled:shadow-none"
-            >
-              {justClaimed ? 'Claimed!' : 'Claim'}
-            </button>
-          </div>
-
-          <div className="mt-3 flex items-center justify-center gap-2.5 border-t border-divider pt-2.5 text-[12px] text-muted">
-            <span>Expires in {formatCountdown(expiresIn)}</span>
-            <span className="h-[10px] w-px bg-white/15" aria-hidden="true" />
-            <span>Claim from 0.1</span>
+            <div className="mt-2.5 flex items-center justify-center gap-2 text-[12px] font-medium text-[#d96b27] tabular-nums">
+              <span>Expires in {formatCountdown(expiresIn)}</span>
+              <span className="h-[11px] w-px bg-[#d96b27]/60" aria-hidden="true" />
+              <span>Claim from 0.1</span>
+            </div>
           </div>
         </div>
       </div>
-    </SheetShell>
+    </div>
   )
 }

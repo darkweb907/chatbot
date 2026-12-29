@@ -3,7 +3,7 @@ import socialX from '../../assets/figma/social-x.png'
 import socialTelegram from '../../assets/figma/social-telegram.png'
 import socialYoutube from '../../assets/figma/social-youtube.png'
 import dollarDropImg from '../../assets/figma/dollar-drop.png'
-import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
+import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
 import { TicketIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
@@ -12,7 +12,7 @@ export const INITIAL_TASKS = [
   { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'img', icon: socialX },
   { id: 'tg', title: 'TG channel sub', reward: 1, iconType: 'img', icon: socialTelegram },
   { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'img', icon: socialYoutube },
-  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 10, iconType: 'img', icon: moneiboltLogo },
+  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 10, iconType: 'money', icon: moneyTokenImg },
   { id: 'invite', title: 'Invite 5 friends', reward: 5, iconType: 'users' },
 ]
 
@@ -33,8 +33,20 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
               style={{ animationDelay: `${idx * 45}ms` }}
               className="animate-msg-left flex items-center gap-3 rounded-[14px] bg-surface px-3 py-2.5 transition-colors hover:bg-surface-hover"
             >
-              <div className="flex size-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-black/50">
-                {task.iconType === 'img' ? (
+              <div
+                className={`flex size-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full ${
+                  task.iconType === 'money' ? 'bg-brand' : 'bg-black/50'
+                }`}
+              >
+                {task.iconType === 'money' ? (
+                  <img
+                    src={task.icon}
+                    alt=""
+                    width="24"
+                    height="15"
+                    className="block h-auto w-[24px] object-contain brightness-0 invert"
+                  />
+                ) : task.iconType === 'img' ? (
                   <img
                     src={task.icon}
                     alt=""
@@ -79,22 +91,21 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
 
 export function DropGameSheet({
   playPasses,
-  freePassClaimed,
-  onClaimFreePass,
-  onStartFullscreen,
+  freePlayUsed,
+  onStartPassGame,
+  onStartFreeGame,
   onOpenGetMore,
   onClose,
 }) {
   return (
     <SheetShell
-      title="Dollar Drop"
-      subtitle="Tap falling $ tokens for 30s to earn campaign credits"
       onClose={onClose}
       nodeId="270:337"
     >
-      <div className="flex flex-col gap-3">
-        <div className="overflow-hidden rounded-[16px] border border-white/8 bg-surface">
-          <div className="flex flex-col items-center gap-3 p-5">
+      <div className="flex flex-col gap-3.5">
+        {/* Main Dollar Drop card matching Figma (270:566) */}
+        <div className="overflow-hidden rounded-[16px] bg-[#211d21]">
+          <div className="flex flex-col items-center gap-3 px-4 pt-4 pb-3.5">
             <img
               src={dollarDropImg}
               alt="Dollar Drop"
@@ -104,19 +115,21 @@ export function DropGameSheet({
             />
             <div className="flex w-full items-center justify-between pt-1">
               <div>
-                <p className="text-[16px] font-semibold text-white">
+                <p className="text-[16px] font-bold text-white">
                   Dollar Drop
                 </p>
-                <div className="mt-1 flex items-center gap-1.5 text-[13px] text-secondary">
-                  <TicketIcon className="size-[16px] text-brand" />
-                  <span>{playPasses} Play Pass</span>
+                <div className="mt-1 flex items-center gap-1.5 text-[14px] font-medium text-white">
+                  <span className="inline-flex size-[18px] items-center justify-center rounded-[4px] bg-[#f472b6]/25 text-[#f472b6]">
+                    <TicketIcon className="size-[13px]" />
+                  </span>
+                  <span>{playPasses}</span>
                 </div>
               </div>
               <button
                 type="button"
                 disabled={playPasses <= 0}
-                onClick={onStartFullscreen}
-                className="inline-flex h-[40px] cursor-pointer items-center justify-center rounded-[11px] bg-brand px-6 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(41,167,25,0.3)] transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                onClick={onStartPassGame}
+                className="inline-flex h-[38px] min-w-[68px] cursor-pointer items-center justify-center rounded-[12px] bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Play
               </button>
@@ -125,30 +138,34 @@ export function DropGameSheet({
           <button
             type="button"
             onClick={onOpenGetMore}
-            className="flex h-[44px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent text-[13.5px] font-semibold text-brand transition-colors hover:bg-brand/10"
+            className="flex h-[46px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent text-[14px] font-medium text-brand transition-colors hover:bg-white/[0.05]"
           >
             Get more Play Pass
           </button>
         </div>
 
-        <div className="flex items-center justify-between gap-2 rounded-[14px] bg-surface px-4 py-3">
-          <div className="flex min-w-0 items-center gap-2.5 text-[13.5px] text-white">
-            <TicketIcon className="size-[18px] shrink-0 text-[#9bd45a]" />
-            <span className="truncate">
-              {freePassClaimed
-                ? 'Claim free play in 23:59:59'
-                : '1 free play pass'}
-            </span>
+        {/* Daily free play bar matching Figma (270:550 white bar -> 285:299 cooldown bar) */}
+        {freePlayUsed ? (
+          <div className="flex h-[48px] w-full items-center justify-center rounded-[14px] bg-[#211d21] px-4 text-[14px] font-medium text-secondary tabular-nums">
+            Claim free play in 23:59:59
           </div>
-          <button
-            type="button"
-            disabled={freePassClaimed}
-            onClick={onClaimFreePass}
-            className="inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-muted"
-          >
-            {freePassClaimed ? 'Claimed' : 'Claim'}
-          </button>
-        </div>
+        ) : (
+          <div className="flex h-[52px] items-center justify-between gap-2 rounded-[14px] bg-white pl-3.5 pr-1.5">
+            <div className="flex min-w-0 items-center gap-2 text-[14px] font-medium text-black">
+              <span className="inline-flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[#f472b6]/25 text-[#e11d74]">
+                <TicketIcon className="size-[14px]" />
+              </span>
+              <span className="truncate">1 free play pass</span>
+            </div>
+            <button
+              type="button"
+              onClick={onStartFreeGame}
+              className="inline-flex h-[38px] min-w-[68px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] bg-brand px-4 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95"
+            >
+              Play
+            </button>
+          </div>
+        )}
       </div>
     </SheetShell>
   )

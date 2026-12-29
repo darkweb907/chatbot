@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
 import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
+import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
 import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
@@ -94,8 +95,9 @@ export function HomeView({
   user,
 }) {
   const [balance, setBalance] = useState(1.0) // +1.00 USDT welcome bonus
-  const [playPasses, setPlayPasses] = useState(1)
-  const [freePassClaimed, setFreePassClaimed] = useState(false)
+  const [playPasses, setPlayPasses] = useState(0) // starts at 0 like Figma; daily free play available below
+  const [freePlayUsed, setFreePlayUsed] = useState(false)
+  const [gameMode, setGameMode] = useState('free') // 'free' | 'pass'
   const [completedTasks, setCompletedTasks] = useState([])
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false)
@@ -248,17 +250,29 @@ export function HomeView({
     onToast(`Completed “${task.title}” (+${task.reward} USDT)`)
   }
 
-  function handleClaimFreePass() {
-    if (freePassClaimed) return
-    setFreePassClaimed(true)
-    setPlayPasses((p) => p + 1)
-    onToast('Claimed +1 free play pass!')
+  function handleStartPassGame() {
+    if (playPasses <= 0) return
+    setGameMode('pass')
+    setActiveSheet('game-play')
+  }
+
+  function handleStartFreeGame() {
+    if (freePlayUsed) return
+    setFreePlayUsed(true)
+    setGameMode('free')
+    setActiveSheet('game-play')
   }
 
   function handleFinishGame(reward, score) {
-    setPlayPasses((p) => Math.max(0, p - 1))
-    setBalance((b) => Number((b + reward).toFixed(2)))
-    onToast(`Earned +${reward.toFixed(2)} USDT (${score} pts)`)
+    if (gameMode === 'pass') {
+      setPlayPasses((p) => Math.max(0, p - 1))
+    }
+    if (reward > 0) {
+      setBalance((b) => Number((b + reward).toFixed(2)))
+      onToast(`Earned +${reward.toFixed(2)} USDT (${score} pts)`)
+    } else {
+      onToast(`Round complete (${score} pts) — need 10+ pts for USDT`)
+    }
   }
 
   function handleAddBookmark(bookmark) {
@@ -438,9 +452,9 @@ export function HomeView({
                 <img
                   src={dollarDropImg}
                   alt=""
-                  width="20"
-                  height="20"
-                  className="block size-[20px] object-contain"
+                  width="24"
+                  height="24"
+                  className="block size-[24px] object-contain"
                 />
               </span>
             }
@@ -545,17 +559,14 @@ export function HomeView({
               },
             ]}
           >
-            <div className="mb-2 flex h-[138px] w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1a3316] to-[#111510]">
+            <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-[#121312]">
               <img
-                src={moneiboltLogo}
-                alt=""
-                width="58"
-                height="58"
-                className="animate-float size-[58px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
+                src={moneyTokenImg}
+                alt="$MONEY"
+                width="84"
+                height="49"
+                className="animate-float block h-auto w-[84px] object-contain drop-shadow-[0_0_24px_rgba(41,167,25,0.45)]"
               />
-              <span className="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8bf57f]">
-                $MONEY • SOLANA
-              </span>
             </div>
             <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
               <span className="font-semibold text-white">
@@ -631,9 +642,9 @@ export function HomeView({
       {activeSheet === 'game' && (
         <DropGameSheet
           playPasses={playPasses}
-          freePassClaimed={freePassClaimed}
-          onClaimFreePass={handleClaimFreePass}
-          onStartFullscreen={() => setActiveSheet('game-play')}
+          freePlayUsed={freePlayUsed}
+          onStartPassGame={handleStartPassGame}
+          onStartFreeGame={handleStartFreeGame}
           onOpenGetMore={() => setActiveSheet('get-more')}
           onClose={() => setActiveSheet(null)}
         />
