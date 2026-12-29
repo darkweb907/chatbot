@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
@@ -6,10 +6,7 @@ import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
-import {
-  DollarDropIcon,
-  RocketIcon,
-} from './HomeIcons'
+import { DollarDropIcon, RocketIcon } from './HomeIcons'
 import { AddBookmarkSheet, DropGameSheet, TasksSheet } from './HomeSheets'
 import {
   GetMorePlayPassSheet,
@@ -77,12 +74,29 @@ const SAMPLE_FRIEND_NAMES = [
   'Tunde A.',
 ]
 
-export function HomeView({ activePage, onChangePage, onToast, user }) {
+function getNowLabel() {
+  return new Date().toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
+
+const INITIAL_MESSAGES = [
+  { id: 'init-welcome', type: 'welcome', timestamp: '9:41 AM' },
+  { id: 'init-bonus', type: 'bonus', timestamp: '9:41 AM' },
+]
+
+export function HomeView({
+  onChangePage,
+  commandRequest,
+  onToast,
+  user,
+}) {
   const [balance, setBalance] = useState(1.0) // +1.00 USDT welcome bonus
   const [playPasses, setPlayPasses] = useState(1)
   const [freePassClaimed, setFreePassClaimed] = useState(false)
   const [completedTasks, setCompletedTasks] = useState([])
-  const [dollarDropExpanded, setDollarDropExpanded] = useState(true)
+  const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false)
   // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats'
   const [activeSheet, setActiveSheet] = useState(null)
@@ -100,8 +114,12 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
       time: 'Today, 09:12 AM',
     },
   ])
-  const [extraMessages, setExtraMessages] = useState({})
+
   const scrollRef = useRef(null)
+  const nextIdRef = useRef(1)
+  const lastHandledRequestRef = useRef(null)
+
+  const makeId = (prefix) => `${prefix}-${nextIdRef.current++}`
 
   const referralCode = (user?.nickname || 'john')
     .toLowerCase()
@@ -109,53 +127,110 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
     .slice(0, 10)
   const referralLink = `https://moneibolt.app/r/${referralCode || 'member'}`
 
+  // Smoothly scroll to the bottom whenever a new message joins the continuous chat
   useEffect(() => {
-    scrollRef.current?.scrollTo({
-      top: scrollRef.current.scrollHeight,
-      behavior: 'smooth',
-    })
-  }, [activePage, dollarDropExpanded, extraMessages])
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [messages.length])
 
-  function appendExtra(pageId, msg) {
-    setExtraMessages((prev) => ({
+  const appendExchange = useCallback((userText, botEntry, replyTo = null) => {
+    const now = getNowLabel()
+    setMessages((prev) => [
       ...prev,
-      [pageId]: [...(prev[pageId] || []), msg],
-    }))
-  }
+      {
+        id: makeId('u'),
+        type: 'user',
+        text: userText,
+        replyTo,
+        timestamp: now,
+      },
+      {
+        id: makeId('b'),
+        timestamp: now,
+        ...botEntry,
+      },
+    ])
+  }, [])
 
-  function handleCommand(input) {
-    const cmd = input.trim().toLowerCase()
-    if (cmd === '/balance' || cmd === 'balance') {
-      onChangePage('balance')
-      return
-    }
-    if (cmd === '/games' || cmd === 'games' || cmd === '/earnings') {
-      onChangePage('games')
-      return
-    }
-    if (cmd === '/tasks' || cmd === 'tasks') {
-      onChangePage('tasks')
-      return
-    }
-    if (cmd === '/invite' || cmd === 'invite') {
-      onChangePage('invite')
-      return
-    }
-    if (cmd === '/airdrop' || cmd === 'airdrop') {
-      onChangePage('airdrop')
-      return
-    }
+  const handleCommand = useCallback(
+    (input) => {
+      const clean = input.trim()
+      if (!clean) return
+      const cmd = clean.toLowerCase()
 
-    appendExtra(activePage, {
-      id: `u-${Date.now()}`,
-      from: 'user',
-      text: input,
-    })
-    appendExtra(activePage, {
-      id: `b-${Date.now() + 1}`,
-      from: 'bot',
-      text: 'Try /balance, /games, /tasks, /invite, or /airdrop to explore everything.',
-    })
+      if (cmd === '/balance' || cmd === 'balance') {
+        onChangePage?.('balance')
+        appendExchange(clean, { type: 'balance' })
+        return
+      }
+      if (cmd === '/games' || cmd === 'games' || cmd === '/earnings') {
+        onChangePage?.('games')
+        appendExchange(clean, { type: 'games' })
+        return
+      }
+      if (cmd === '/tasks' || cmd === 'tasks') {
+        onChangePage?.('tasks')
+        appendExchange(clean, { type: 'tasks' })
+        return
+      }
+      if (cmd === '/invite' || cmd === 'invite') {
+        onChangePage?.('invite')
+        appendExchange(clean, { type: 'invite' })
+        return
+      }
+      if (cmd === '/airdrop' || cmd === 'airdrop') {
+        onChangePage?.('airdrop')
+        appendExchange(clean, { type: 'airdrop' })
+        return
+      }
+      if (cmd === '/dollar-drop' || cmd === 'dollar drop') {
+        onChangePage?.('games')
+        appendExchange(
+          'Dollar Drop',
+          { type: 'dollar-drop' },
+          {
+            sender: 'MoneiBolt',
+            text: 'A game you may play to participate in the campaign...',
+          }
+        )
+        return
+      }
+
+      appendExchange(clean, {
+        type: 'bot-text',
+        text: 'Try /balance, /games, /tasks, /invite, or /airdrop to explore everything.',
+      })
+    },
+    [appendExchange, onChangePage]
+  )
+
+  // Allow desktop sidebar clicks to continue the same chat thread
+  useEffect(() => {
+    if (!commandRequest || commandRequest.id === lastHandledRequestRef.current) {
+      return
+    }
+    lastHandledRequestRef.current = commandRequest.id
+    if (commandRequest.command) {
+      handleCommand(commandRequest.command)
+    } else {
+      scrollRef.current?.scrollTo({
+        top: scrollRef.current.scrollHeight,
+        behavior: 'smooth',
+      })
+    }
+  }, [commandRequest, handleCommand])
+
+  function handleShowDollarDrop() {
+    onChangePage?.('games')
+    appendExchange(
+      'Dollar Drop',
+      { type: 'dollar-drop' },
+      {
+        sender: 'MoneiBolt',
+        text: 'A game you may play to participate in the campaign...',
+      }
+    )
   }
 
   function handleCompleteTask(task) {
@@ -200,10 +275,7 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
   }
 
   function handleClaimMoney(amount) {
-    const nowLabel = new Date().toLocaleTimeString(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-    })
+    const nowLabel = getNowLabel()
     setAccruedMoney(0)
     setTotalMoneyClaimed((t) => Number((t + amount).toFixed(3)))
     setClaimHistory((prev) => [
@@ -223,322 +295,282 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
     onToast('Ad complete! +1 Play Pass added')
   }
 
-  const pageExtras = extraMessages[activePage] || []
+  function renderMessage(msg, idx) {
+    const delay = idx < 2 ? idx * 120 : 0
+
+    switch (msg.type) {
+      case 'user':
+        return (
+          <UserMessageBubble
+            key={msg.id}
+            text={msg.text}
+            timestamp={msg.timestamp}
+            replyTo={msg.replyTo}
+          />
+        )
+
+      case 'welcome':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            delay={delay}
+            actions={[
+              { label: 'Game', onClick: () => handleCommand('/games') },
+              { label: 'Tasks', onClick: () => handleCommand('/tasks') },
+              {
+                label: 'Campaign Rules',
+                onClick: () =>
+                  onToast(
+                    'Credits apply at launch, subject to verification & terms.'
+                  ),
+              },
+            ]}
+          >
+            <div className="mb-2 flex h-[138px] w-full items-center justify-between gap-2.5 bg-gradient-to-r from-[#1a3316] via-[#1f291e] to-[#262629] px-[15px]">
+              <p className="max-w-[165px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[200px] md:text-[14px]">
+                Moniebolt Campaign is Live, Play, Earn, and Claim.
+              </p>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <img
+                  src={campaignBag}
+                  alt=""
+                  width="26"
+                  height="26"
+                  className="animate-float block size-[26px] object-contain"
+                />
+                <RocketIcon className="size-[22px] text-[#ff8a3d]" />
+                <img
+                  src={moneiboltLogo}
+                  alt=""
+                  width="26"
+                  height="26"
+                  className="block size-[26px] rounded-full object-cover"
+                />
+              </div>
+            </div>
+            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+              Welcome to the Moniebolt Campaign on Testnet. Join tasks and games
+              to participate and potentially earn up to 2,000 USDT in account
+              credits as campaign incentives. The campaign credits shown in your
+              campaign balance will be applied to your account, subject to
+              eligibility, verification, and campaign terms. Full platform
+              features will be introduced at launch.
+            </p>
+          </BotMessageBubble>
+        )
+
+      case 'bonus':
+        return (
+          <BotMessageBubble key={msg.id} timestamp={msg.timestamp} delay={delay}>
+            <p className="px-3 text-[13px] leading-[1.5] text-white">
+              You’ve received a welcome bonus of{' '}
+              <span className="font-semibold text-brand">1 USDT</span>. It has
+              been credited to your campaign credit balance for joining the
+              campaign.
+            </p>
+          </BotMessageBubble>
+        )
+
+      case 'balance':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            actions={[
+              { label: 'Play Games', onClick: () => handleCommand('/games') },
+              {
+                label: 'Earn from Tasks',
+                onClick: () => handleCommand('/tasks'),
+              },
+            ]}
+          >
+            <p className="px-3 text-[13px] leading-[1.52] text-white">
+              Your credit balance is{' '}
+              <span className="font-bold text-brand">
+                {balance.toFixed(2)} USDT
+              </span>
+              . You can earn more from playing game and joining tasks.
+            </p>
+            <div className="mx-3 mt-2.5 grid grid-cols-2 gap-2">
+              <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
+                <p className="text-[10.5px] text-muted">Play Pass</p>
+                <p className="text-[15px] font-bold text-white">{playPasses}</p>
+              </div>
+              <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
+                <p className="text-[10.5px] text-muted">Tasks Done</p>
+                <p className="text-[15px] font-bold text-white">
+                  {completedTasks.length}/5
+                </p>
+              </div>
+            </div>
+          </BotMessageBubble>
+        )
+
+      case 'games':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            actions={[
+              { label: 'Dollar Drop', onClick: handleShowDollarDrop },
+            ]}
+          >
+            <p className="px-3 text-[13px] leading-[1.5] text-white">
+              A game you may play to participate in the campaign and earn
+              campaign rewards.
+            </p>
+          </BotMessageBubble>
+        )
+
+      case 'dollar-drop':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            sender="Dollar Drop"
+            avatar={
+              <DollarDropIcon className="mb-[2px] block size-[24px] shrink-0" />
+            }
+            timestamp={msg.timestamp}
+            actions={[
+              { label: 'Play', onClick: () => setActiveSheet('game') },
+              {
+                label: 'Add Bookmark',
+                onClick: () => setActiveSheet('bookmark'),
+              },
+            ]}
+          >
+            <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
+              <DollarDropIcon className="animate-float size-[90px]" />
+            </div>
+            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+              The Dollar Drop Game Challenge (Campaign) is a free promotional
+              game running ahead of Moniebolt’s public launch. Users tap falling
+              $-style tokens on their screen for 30 seconds to collect as many
+              Dollar Points as they can and are rewarded campaign credits.
+            </p>
+          </BotMessageBubble>
+        )
+
+      case 'tasks':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            actions={[
+              { label: 'Do Tasks', onClick: () => setActiveSheet('tasks') },
+            ]}
+          >
+            <p className="px-3 text-[13px] leading-[1.52] text-white">
+              Complete tasks to participate in the campaign and earn campaign
+              rewards, including Play Pass and USDT credits.
+            </p>
+            <div className="mx-3 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12px]">
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Completed</span>
+                <span className="font-semibold text-brand">
+                  {completedTasks.length} of 5 tasks
+                </span>
+              </div>
+              <div className="h-[5px] w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-brand transition-all duration-500 ease-out"
+                  style={{ width: `${(completedTasks.length / 5) * 100}%` }}
+                />
+              </div>
+            </div>
+          </BotMessageBubble>
+        )
+
+      case 'invite':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            actions={[
+              {
+                label: 'Invite Friends',
+                onClick: () => setActiveSheet('friends'),
+              },
+            ]}
+          >
+            <p className="px-3 text-[13px] leading-[1.52] text-white">
+              Invite friends to earn play passes. You will receive{' '}
+              <span className="font-semibold text-brand">+1 Play Pass</span> for
+              each friend who joins successfully through your invite link.
+            </p>
+            <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12px]">
+              <span className="text-muted">Friends joined</span>
+              <span className="font-semibold text-white">
+                {friends.length} {friends.length === 1 ? 'Friend' : 'Friends'}
+              </span>
+            </div>
+          </BotMessageBubble>
+        )
+
+      case 'airdrop':
+        return (
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            actions={[
+              { label: 'Claim $MONEY', onClick: () => setActiveSheet('claim') },
+              { label: 'Stats', onClick: () => setActiveSheet('stats') },
+              {
+                label: 'Hub',
+                onClick: () => onToast('Opening MoneiBolt Hub (preview)'),
+              },
+              {
+                label: 'Read Whitepaper',
+                onClick: () => onToast('Opening $MONEY Whitepaper (preview)'),
+              },
+            ]}
+          >
+            <div className="mb-2 flex h-[138px] w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1a3316] to-[#111510]">
+              <img
+                src={moneiboltLogo}
+                alt=""
+                width="58"
+                height="58"
+                className="animate-float size-[58px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
+              />
+              <span className="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8bf57f]">
+                $MONEY • SOLANA
+              </span>
+            </div>
+            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+              <span className="font-semibold text-white">
+                $MONEY is Live on Solana.
+              </span>{' '}
+              $MONEY is the native utility token of Moniebolt, an AI chat-based
+              wallet. It is used to unlock services and reduce fees. Claim and
+              use it across the Moniebolt ecosystem.
+            </p>
+          </BotMessageBubble>
+        )
+
+      case 'bot-text':
+      default:
+        return (
+          <BotMessageBubble key={msg.id} timestamp={msg.timestamp}>
+            <p className="px-3 text-[13px] leading-[1.5] text-white">
+              {msg.text}
+            </p>
+          </BotMessageBubble>
+        )
+    }
+  }
 
   return (
     <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-      {/* Scrollable chat canvas with WhatsApp / Telegram desktop spacing */}
+      {/* Single continuous scrollable chat canvas */}
       <main
         ref={scrollRef}
         className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
       >
-        <div
-          key={activePage}
-          className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6"
-        >
+        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6">
           <TestnetBanner />
-
-          {/* PAGE 0: HOME (99:245) */}
-          {activePage === 'home' && (
-            <>
-              <BotMessageBubble
-                timestamp="9:41 AM"
-                delay={60}
-                actions={[
-                  { label: 'Game', onClick: () => onChangePage('games') },
-                  { label: 'Tasks', onClick: () => onChangePage('tasks') },
-                  {
-                    label: 'Campaign Rules',
-                    onClick: () =>
-                      onToast(
-                        'Credits apply at launch, subject to verification & terms.'
-                      ),
-                  },
-                ]}
-              >
-                <div className="mb-2 flex h-[138px] w-full items-center justify-between gap-2.5 bg-gradient-to-r from-[#1a3316] via-[#1f291e] to-[#262629] px-[15px]">
-                  <p className="max-w-[165px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[200px] md:text-[14px]">
-                    Moniebolt Campaign is Live, Play, Earn, and Claim.
-                  </p>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <img
-                      src={campaignBag}
-                      alt=""
-                      width="26"
-                      height="26"
-                      className="animate-float block size-[26px] object-contain"
-                    />
-                    <RocketIcon className="size-[22px] text-[#ff8a3d]" />
-                    <img
-                      src={moneiboltLogo}
-                      alt=""
-                      width="26"
-                      height="26"
-                      className="block size-[26px] rounded-full object-cover"
-                    />
-                  </div>
-                </div>
-                <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
-                  Welcome to the Moniebolt Campaign on Testnet. Join tasks and
-                  games to participate and potentially earn up to 2,000 USDT in
-                  account credits as campaign incentives. The campaign credits
-                  shown in your campaign balance will be applied to your
-                  account, subject to eligibility, verification, and campaign
-                  terms. Full platform features will be introduced at launch.
-                </p>
-              </BotMessageBubble>
-
-              <BotMessageBubble timestamp="9:41 AM" delay={180}>
-                <p className="px-3 text-[13px] leading-[1.5] text-white">
-                  You’ve received a welcome bonus of{' '}
-                  <span className="font-semibold text-brand">1 USDT</span>. It
-                  has been credited to your campaign credit balance for joining
-                  the campaign.
-                </p>
-              </BotMessageBubble>
-            </>
-          )}
-
-          {/* PAGE 1: BALANCE (214:373) */}
-          {activePage === 'balance' && (
-            <>
-              <UserMessageBubble text="/balance" timestamp="9:42 AM" delay={30} />
-
-              <BotMessageBubble
-                timestamp="9:42 AM"
-                delay={140}
-                actions={[
-                  { label: 'Play Games', onClick: () => onChangePage('games') },
-                  {
-                    label: 'Earn from Tasks',
-                    onClick: () => onChangePage('tasks'),
-                  },
-                ]}
-              >
-                <p className="px-3 text-[13px] leading-[1.52] text-white">
-                  Your credit balance is{' '}
-                  <span className="font-bold text-brand">
-                    {balance.toFixed(2)} USDT
-                  </span>
-                  . You can earn more from playing game and joining tasks.
-                </p>
-                <div className="mx-3 mt-2.5 grid grid-cols-2 gap-2">
-                  <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
-                    <p className="text-[10.5px] text-muted">Play Pass</p>
-                    <p className="text-[15px] font-bold text-white">
-                      {playPasses}
-                    </p>
-                  </div>
-                  <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
-                    <p className="text-[10.5px] text-muted">Tasks Done</p>
-                    <p className="text-[15px] font-bold text-white">
-                      {completedTasks.length}/5
-                    </p>
-                  </div>
-                </div>
-              </BotMessageBubble>
-            </>
-          )}
-
-          {/* PAGE 2: CAMPAIGN GAMES (216:809 + 219:1261) */}
-          {activePage === 'games' && (
-            <>
-              <UserMessageBubble text="/games" timestamp="9:43 AM" delay={30} />
-
-              <BotMessageBubble
-                timestamp="9:43 AM"
-                delay={120}
-                actions={[
-                  {
-                    label: 'Dollar Drop',
-                    onClick: () => setDollarDropExpanded(true),
-                  },
-                ]}
-              >
-                <p className="px-3 text-[13px] leading-[1.5] text-white">
-                  A game you may play to participate in the campaign and earn
-                  campaign rewards.
-                </p>
-              </BotMessageBubble>
-
-              {dollarDropExpanded && (
-                <>
-                  <UserMessageBubble
-                    text="Dollar Drop"
-                    timestamp="9:43 AM"
-                    delay={220}
-                    replyTo={{
-                      sender: 'MoneiBolt',
-                      text: 'A game you may play to participate in the campaign...',
-                    }}
-                  />
-
-                  <BotMessageBubble
-                    sender="Dollar Drop"
-                    avatar={
-                      <DollarDropIcon className="mb-[2px] block size-[24px] shrink-0" />
-                    }
-                    timestamp="9:43 AM"
-                    delay={320}
-                    actions={[
-                      {
-                        label: 'Play',
-                        onClick: () => setActiveSheet('game'),
-                      },
-                      {
-                        label: 'Add Bookmark',
-                        onClick: () => setActiveSheet('bookmark'),
-                      },
-                    ]}
-                  >
-                    <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
-                      <DollarDropIcon className="animate-float size-[90px]" />
-                    </div>
-                    <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
-                      The Dollar Drop Game Challenge (Campaign) is a free
-                      promotional game running ahead of Moniebolt’s public
-                      launch. Users tap falling $-style tokens on their screen
-                      for 30 seconds to collect as many Dollar Points as they
-                      can and are rewarded campaign credits.
-                    </p>
-                  </BotMessageBubble>
-                </>
-              )}
-            </>
-          )}
-
-          {/* PAGE 3: TASKS (259:1008) */}
-          {activePage === 'tasks' && (
-            <>
-              <UserMessageBubble text="/tasks" timestamp="9:44 AM" delay={30} />
-
-              <BotMessageBubble
-                timestamp="9:44 AM"
-                delay={140}
-                actions={[
-                  {
-                    label: 'Do Tasks',
-                    onClick: () => setActiveSheet('tasks'),
-                  },
-                ]}
-              >
-                <p className="px-3 text-[13px] leading-[1.52] text-white">
-                  Complete tasks to participate in the campaign and earn
-                  campaign rewards, including Play Pass and USDT credits.
-                </p>
-                <div className="mx-3 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12px]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted">Completed</span>
-                    <span className="font-semibold text-brand">
-                      {completedTasks.length} of 5 tasks
-                    </span>
-                  </div>
-                  <div className="h-[5px] w-full overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-brand transition-all duration-500 ease-out"
-                      style={{ width: `${(completedTasks.length / 5) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              </BotMessageBubble>
-            </>
-          )}
-
-          {/* PAGE 4: INVITE FRIENDS (263:1261) */}
-          {activePage === 'invite' && (
-            <>
-              <UserMessageBubble text="/invite" timestamp="9:45 AM" delay={30} />
-
-              <BotMessageBubble
-                timestamp="9:45 AM"
-                delay={140}
-                actions={[
-                  {
-                    label: 'Invite Friends',
-                    onClick: () => setActiveSheet('friends'),
-                  },
-                ]}
-              >
-                <p className="px-3 text-[13px] leading-[1.52] text-white">
-                  Invite friends to earn play passes. You will receive{' '}
-                  <span className="font-semibold text-brand">+1 Play Pass</span>{' '}
-                  for each friend who joins successfully through your invite
-                  link.
-                </p>
-                <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12px]">
-                  <span className="text-muted">Friends joined</span>
-                  <span className="font-semibold text-white">
-                    {friends.length} {friends.length === 1 ? 'Friend' : 'Friends'}
-                  </span>
-                </div>
-              </BotMessageBubble>
-            </>
-          )}
-
-          {/* PAGE 5: $MONEY AIRDROP (288:317) */}
-          {activePage === 'airdrop' && (
-            <>
-              <UserMessageBubble text="/airdrop" timestamp="9:46 AM" delay={30} />
-
-              <BotMessageBubble
-                timestamp="9:46 AM"
-                delay={140}
-                actions={[
-                  {
-                    label: 'Claim $MONEY',
-                    onClick: () => setActiveSheet('claim'),
-                  },
-                  {
-                    label: 'Stats',
-                    onClick: () => setActiveSheet('stats'),
-                  },
-                  {
-                    label: 'Hub',
-                    onClick: () => onToast('Opening MoneiBolt Hub (preview)'),
-                  },
-                  {
-                    label: 'Read Whitepaper',
-                    onClick: () =>
-                      onToast('Opening $MONEY Whitepaper (preview)'),
-                  },
-                ]}
-              >
-                <div className="mb-2 flex h-[138px] w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1a3316] to-[#111510]">
-                  <img
-                    src={moneiboltLogo}
-                    alt=""
-                    width="58"
-                    height="58"
-                    className="animate-float size-[58px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
-                  />
-                  <span className="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8bf57f]">
-                    $MONEY • SOLANA
-                  </span>
-                </div>
-                <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
-                  <span className="font-semibold text-white">
-                    $MONEY is Live on Solana.
-                  </span>{' '}
-                  $MONEY is the native utility token of Moniebolt, an AI
-                  chat-based wallet. It is used to unlock services and reduce
-                  fees. Claim and use it across the Moniebolt ecosystem.
-                </p>
-              </BotMessageBubble>
-            </>
-          )}
-
-          {/* Extra dynamic messages typed by the user */}
-          {pageExtras.map((msg) =>
-            msg.from === 'user' ? (
-              <UserMessageBubble key={msg.id} text={msg.text} timestamp="Now" />
-            ) : (
-              <BotMessageBubble key={msg.id} timestamp="Now">
-                <p className="px-3 text-[13px] leading-[1.5] text-white">
-                  {msg.text}
-                </p>
-              </BotMessageBubble>
-            )
-          )}
+          {messages.map((msg, idx) => renderMessage(msg, idx))}
         </div>
       </main>
 
@@ -594,11 +626,11 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
           onClose={() => setActiveSheet(null)}
           onGoAirdrop={() => {
             setActiveSheet('claim')
-            onChangePage('airdrop')
+            handleCommand('/airdrop')
           }}
           onGoInvite={() => {
             setActiveSheet('friends')
-            onChangePage('invite')
+            handleCommand('/invite')
           }}
           onWatchAd={handleWatchAdReward}
         />

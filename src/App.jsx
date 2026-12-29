@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AuthModal } from './components/auth/AuthModal'
 import { CampaignCard } from './components/CampaignCard'
 import { DesktopSidebar } from './components/DesktopSidebar'
 import { Header } from './components/Header'
-import { HomeView } from './components/home/HomeView'
+import { HOME_PAGES, HomeView } from './components/home/HomeView'
 import { ProfileSheet } from './components/home/ProfileSheet'
 import { Wallpaper } from './components/Wallpaper'
 import { useVisualViewport } from './hooks/useVisualViewport'
@@ -16,7 +16,9 @@ function App() {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const [connectedWallet, setConnectedWallet] = useState(null)
   const [currentUser, setCurrentUser] = useState(null)
-  const [activePage, setActivePage] = useState('home') // 'home' | 'balance' | 'games' | 'tasks' | 'invite' | 'airdrop'
+  const [activePage, setActivePage] = useState('home') // highlights active shortcut in desktop sidebar
+  const [commandRequest, setCommandRequest] = useState(null)
+  const commandSeqRef = useRef(1)
   const [toast, setToast] = useState(null)
 
   useEffect(() => {
@@ -58,6 +60,16 @@ function App() {
   function handleAuthSuccess(user) {
     setCurrentUser(user)
     setActivePage('home')
+    setCommandRequest(null)
+  }
+
+  function handleSelectSidebarPage(pageId) {
+    setActivePage(pageId)
+    const meta = HOME_PAGES.find((p) => p.id === pageId)
+    setCommandRequest({
+      id: commandSeqRef.current++,
+      command: meta?.command || null,
+    })
   }
 
   function handleLogout() {
@@ -66,6 +78,7 @@ function App() {
     setConnectedWallet(null)
     setCurrentUser(null)
     setActivePage('home')
+    setCommandRequest(null)
     setToast('Logged out')
   }
 
@@ -84,7 +97,7 @@ function App() {
         onOpenLogin={handleOpenAuth}
         currentUser={currentUser}
         activePage={activePage}
-        onSelectPage={setActivePage}
+        onSelectPage={handleSelectSidebarPage}
         onOpenProfile={() => setIsProfileOpen(true)}
         onLogout={handleLogout}
       />
@@ -112,8 +125,8 @@ function App() {
 
         {currentUser ? (
           <HomeView
-            activePage={activePage}
             onChangePage={setActivePage}
+            commandRequest={commandRequest}
             onToast={(msg) => setToast(msg)}
             user={currentUser}
           />
