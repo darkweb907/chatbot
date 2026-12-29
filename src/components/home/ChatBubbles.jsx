@@ -5,14 +5,14 @@ function BubbleTailLeft({ className = '' }) {
   return (
     <svg
       className={className}
-      width="11"
-      height="16"
-      viewBox="0 0 11 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M11 0C11 6.6 9.3 11.4 1.3 14.3C0.2 14.7 0.45 16 1.7 16H11V0Z"
+        d="M6 0H18V18C13.6 18 10.2 16.9 7.8 14.9C5.9 16.6 3.2 17.6 0.8 17.5C0.2 17.5 0.1 16.9 0.5 16.6C3.6 14.2 6 10.5 6 5.5V0Z"
         fill="currentColor"
       />
     </svg>
@@ -23,14 +23,14 @@ function BubbleTailRight({ className = '' }) {
   return (
     <svg
       className={className}
-      width="11"
-      height="16"
-      viewBox="0 0 11 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M0 0C0 6.6 1.7 11.4 9.7 14.3C10.8 14.7 10.55 16 9.3 16H0V0Z"
+        d="M12 0H0V18C4.4 18 7.8 16.9 10.2 14.9C12.1 16.6 14.8 17.6 17.2 17.5C17.8 17.5 17.9 16.9 17.5 16.6C14.4 14.2 12 10.5 12 5.5V0Z"
         fill="currentColor"
       />
     </svg>
@@ -59,9 +59,9 @@ export function BotMessageBubble({
         className="block size-[26px] shrink-0 rounded-full object-cover sm:size-[28px]"
       />
 
-      {/* Wrapper carries drop-shadow so bubble + curly tail read as one shape */}
-      <div className="relative min-w-0 max-w-[calc(100%-46px)] w-fit drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[440px]">
-        <div className="overflow-hidden rounded-[16px] rounded-bl-none bg-[#1c1c1e]">
+      {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
+      <div className="relative min-w-0 w-fit max-w-[calc(100%-46px)] drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[440px]">
+        <div className="relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
           <div className="flex items-center gap-1.5 px-3 pt-2.5 pb-1">
             <span className="text-[12.5px] font-semibold leading-tight text-brand sm:text-[13px]">
               {sender}
@@ -94,8 +94,8 @@ export function BotMessageBubble({
           )}
         </div>
 
-        {/* Curly bottom-left tail */}
-        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[10px] text-[#1c1c1e]" />
+        {/* Subtle iMessage-style bottom-left tail */}
+        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[6px] z-0 text-[#1c1c1e]" />
       </div>
     </div>
   )
@@ -110,11 +110,11 @@ export function UserMessageBubble({
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className="animate-msg-right flex justify-end pr-[10px]"
+      className="animate-msg-right flex justify-end pr-[6px]"
     >
-      {/* Wrapper carries drop-shadow so bubble + curly tail read as one shape */}
+      {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative w-fit max-w-[82%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[300px] md:max-w-[360px]">
-        <div className="overflow-hidden rounded-[16px] rounded-br-none bg-[#1f4d18] px-3 py-2 text-white">
+        <div className="relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
@@ -145,8 +145,8 @@ export function UserMessageBubble({
           </div>
         </div>
 
-        {/* Curly bottom-right tail */}
-        <BubbleTailRight className="pointer-events-none absolute bottom-0 -right-[10px] text-[#1f4d18]" />
+        {/* Subtle iMessage-style bottom-right tail */}
+        <BubbleTailRight className="pointer-events-none absolute bottom-0 -right-[6px] z-0 text-[#1f4d18]" />
       </div>
     </div>
   )
