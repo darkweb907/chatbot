@@ -200,11 +200,11 @@ export function RegisterStep({
                   e.preventDefault()
                   onOpenPrivacy?.()
                 }}
-                className="cursor-pointer bg-transparent p-0 font-normal text-[#9bd45a] underline underline-offset-2 hover:opacity-85"
+                className="cursor-pointer bg-transparent p-0 font-normal text-[#9bd45a] hover:opacity-85"
               >
                 Privacy Policy
               </button>{' '}
-              <span className="underline underline-offset-2">
+              <span>
                 and to joining the waitlist to receive an email when Moniebolt
                 goes live.
               </span>

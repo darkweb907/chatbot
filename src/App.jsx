@@ -98,7 +98,6 @@ function App() {
           onMenuToggle={handleMenuToggle}
           onMenuSelect={handleMenuSelect}
           currentUser={currentUser}
-          activePage={activePage}
           onOpenProfile={() => setIsProfileOpen(true)}
           onLogout={handleLogout}
         />

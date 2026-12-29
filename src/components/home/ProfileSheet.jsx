@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import userProfileImg from '../../assets/figma/user-profile.jpg'
 import { CheckIcon } from '../Icons'
 import { LogoutIcon, WalletIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
@@ -12,7 +13,6 @@ export function ProfileSheet({
 }) {
   const [connecting, setConnecting] = useState(false)
   const displayName = user?.nickname || user?.email?.split('@')[0] || 'John'
-  const initial = displayName.charAt(0).toUpperCase()
 
   function handleWalletClick() {
     if (connectedWallet) {
@@ -34,9 +34,13 @@ export function ProfileSheet({
     >
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3.5 rounded-[14px] bg-surface p-3.5">
-          <span className="flex size-[48px] shrink-0 items-center justify-center rounded-full bg-brand text-[18px] font-bold text-white">
-            {initial}
-          </span>
+          <img
+            src={userProfileImg}
+            alt={`${displayName}'s profile`}
+            width="48"
+            height="48"
+            className="block size-[48px] shrink-0 rounded-full object-cover object-[center_58%]"
+          />
           <div className="min-w-0">
             <p className="truncate text-[16px] font-bold text-white">
               {displayName}

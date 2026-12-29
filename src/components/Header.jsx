@@ -1,7 +1,7 @@
 import moneiboltLogo from '../assets/figma/moneibolt-logo.png'
+import userProfileImg from '../assets/figma/user-profile.jpg'
 import menuIcon from '../assets/figma/menu-icon.png'
 import { DropdownMenu } from './DropdownMenu'
-import { HOME_PAGES } from './home/HomeView'
 
 export function Header({
   menuView,
@@ -9,60 +9,43 @@ export function Header({
   onMenuToggle,
   onMenuSelect,
   currentUser,
-  activePage = 'home',
   onOpenProfile,
   onLogout,
 }) {
-  const activeMeta =
-    HOME_PAGES.find((p) => p.id === activePage) || HOME_PAGES[0]
   const displayName =
     currentUser?.nickname || currentUser?.email?.split('@')[0] || 'John'
-  const initial = displayName.charAt(0).toUpperCase()
 
   return (
     <header
-      className="animate-fade-down relative z-30 flex min-h-[60px] w-full shrink-0 items-center bg-black/95 px-3 pt-[max(10px,env(safe-area-inset-top))] pb-2.5 backdrop-blur-md sm:min-h-[64px] sm:px-4 md:h-[64px] md:border-b md:border-divider md:bg-sidebar/95 md:px-5 md:py-0"
-      data-node-id="4:153"
+      className={`animate-fade-down relative z-30 flex min-h-[60px] w-full shrink-0 items-center px-3 pt-[max(10px,env(safe-area-inset-top))] pb-2.5 sm:min-h-[64px] sm:px-4 md:h-[68px] md:px-5 md:py-0 ${
+        currentUser
+          ? 'bg-black'
+          : 'bg-black/95 backdrop-blur-md md:h-[64px] md:border-b md:border-divider md:bg-sidebar/95'
+      }`}
+      data-node-id={currentUser ? '99:267' : '4:153'}
     >
       <div className="relative flex w-full items-center justify-between gap-2">
         {currentUser ? (
-          <>
-            {/* Mobile signed-in user pill matching Figma (99:268) */}
-            <button
-              type="button"
-              onClick={onOpenProfile}
-              aria-label="Open profile"
-              className="inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-[22px] bg-surface py-1 pl-1 pr-3.5 transition-all hover:bg-surface-hover active:scale-95 md:hidden"
-              data-node-id="99:268"
-              data-name="User profile"
-            >
-              <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand text-[14px] font-bold text-white sm:size-[36px] sm:text-[15px]">
-                {initial}
-              </span>
-              <span className="truncate text-[15px] font-bold leading-[1.3] text-white sm:text-[16px]">
-                {displayName}
-              </span>
-            </button>
-
-            {/* Desktop active view header */}
-            <div className="hidden min-w-0 items-center gap-3 md:flex">
-              <img
-                className="block size-[40px] shrink-0 object-cover"
-                src={moneiboltLogo}
-                alt="MoneiBolt logo"
-                width="40"
-                height="40"
-              />
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate text-[15px] font-semibold leading-tight text-white">
-                  {activeMeta.label}
-                </span>
-                <span className="truncate text-[12px] leading-tight text-muted">
-                  {activeMeta.subtitle}
-                </span>
-              </div>
-            </div>
-          </>
+          /* Signed-in user pill matching Figma (99:268) on all screen sizes */
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            aria-label="Open profile"
+            className="inline-flex min-w-0 cursor-pointer items-center gap-[10px] rounded-full bg-surface py-[4px] pl-[4px] pr-[16px] transition-all hover:bg-surface-hover active:scale-95"
+            data-node-id="99:268"
+            data-name="User profile"
+          >
+            <img
+              src={userProfileImg}
+              alt={`${displayName}'s profile`}
+              width="36"
+              height="36"
+              className="block size-[36px] shrink-0 rounded-full object-cover object-[center_58%]"
+            />
+            <span className="truncate text-[17px] font-bold leading-none text-white">
+              {displayName}
+            </span>
+          </button>
         ) : (
           <div
             className="inline-flex min-w-0 items-center gap-2 rounded-[22px] bg-surface py-1 pl-1 pr-3.5 md:gap-3 md:rounded-none md:bg-transparent md:p-0"
@@ -92,7 +75,11 @@ export function Header({
 
         <button
           type="button"
-          className="inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface p-2.5 transition duration-150 hover:bg-surface-hover active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:size-[44px] md:size-[40px] md:bg-transparent md:hover:bg-surface"
+          className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-2.5 transition duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+            currentUser
+              ? 'size-[44px] bg-surface hover:bg-surface-hover'
+              : 'size-[42px] bg-surface hover:bg-surface-hover sm:size-[44px] md:size-[40px] md:bg-transparent md:hover:bg-surface'
+          }`}
           aria-label="Open menu"
           aria-expanded={menuView !== null}
           aria-haspopup="menu"
@@ -101,7 +88,7 @@ export function Header({
           data-name="Expand botton"
         >
           <img
-            className="block size-[22px] object-cover sm:size-[24px] md:size-[20px]"
+            className="block size-[24px] object-cover"
             src={menuIcon}
             alt=""
             width="24"

@@ -46,18 +46,24 @@ export function BotMessageBubble({
   children,
   className = '',
 }) {
+  const isCustomAvatar = avatar && typeof avatar !== 'string'
+
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`animate-msg-left flex max-w-[82%] items-end justify-start gap-[9px] self-start sm:max-w-[74%] md:max-w-[70%] lg:max-w-[60%] ${className}`}
+      className={`animate-msg-left flex max-w-[82%] items-end justify-start gap-[9px] self-start sm:max-w-[74%] md:max-w-[400px] lg:max-w-[440px] xl:max-w-[460px] ${className}`}
     >
-      <img
-        src={avatar || moneiboltLogo}
-        alt=""
-        width="24"
-        height="24"
-        className="mb-[2px] block size-[24px] shrink-0 rounded-full object-cover"
-      />
+      {isCustomAvatar ? (
+        avatar
+      ) : (
+        <img
+          src={avatar || moneiboltLogo}
+          alt=""
+          width="24"
+          height="24"
+          className="mb-[2px] block size-[24px] shrink-0 rounded-full object-cover"
+        />
+      )}
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
@@ -113,7 +119,7 @@ export function UserMessageBubble({
       className="animate-msg-right flex w-full justify-end self-end pr-[6px]"
     >
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
-      <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[62%] lg:max-w-[56%]">
+      <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[360px] lg:max-w-[400px]">
         <div className="relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">

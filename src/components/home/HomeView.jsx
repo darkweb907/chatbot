@@ -8,12 +8,7 @@ import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
 import {
   DollarDropIcon,
-  GamepadIcon,
   RocketIcon,
-  SparkleIcon,
-  TasksIcon,
-  UsersIcon,
-  WalletIcon,
 } from './HomeIcons'
 import { AddBookmarkSheet, DropGameSheet, TasksSheet } from './HomeSheets'
 import {
@@ -72,47 +67,6 @@ export const HOME_PAGES = [
     preview: '$MONEY is Live on Solana',
   },
 ]
-
-const PAGE_TAB_ICONS = {
-  home: null,
-  balance: WalletIcon,
-  games: GamepadIcon,
-  tasks: TasksIcon,
-  invite: UsersIcon,
-  airdrop: SparkleIcon,
-}
-
-function PageQuickTabs({ activePage, onSelectPage }) {
-  return (
-    <div
-      className="relative z-20 flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-divider bg-black/75 px-3 py-2 backdrop-blur-sm md:hidden"
-      role="tablist"
-      aria-label="Pages"
-    >
-      {HOME_PAGES.map((page) => {
-        const active = activePage === page.id
-        const Icon = PAGE_TAB_ICONS[page.id]
-        return (
-          <button
-            key={page.id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onSelectPage(page.id)}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-all duration-200 active:scale-95 ${
-              active
-                ? 'bg-brand text-white shadow-[0_4px_14px_rgba(41,167,25,0.35)]'
-                : 'bg-surface text-secondary hover:text-white'
-            }`}
-          >
-            {Icon && <Icon className="size-[13px]" />}
-            <span>{page.shortLabel}</span>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
 
 const SAMPLE_FRIEND_NAMES = [
   'Adaeze O.',
@@ -273,17 +227,14 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
 
   return (
     <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-      {/* Quick page switcher tabs on mobile */}
-      <PageQuickTabs activePage={activePage} onSelectPage={onChangePage} />
-
-      {/* Scrollable chat canvas */}
+      {/* Scrollable chat canvas with WhatsApp / Telegram desktop spacing */}
       <main
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-6 md:pt-5 lg:px-8"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
       >
         <div
           key={activePage}
-          className="mx-auto flex w-full max-w-[720px] flex-col gap-4"
+          className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6"
         >
           <TestnetBanner />
 
@@ -309,15 +260,21 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
                   <p className="max-w-[165px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[200px] md:text-[14px]">
                     Moniebolt Campaign is Live, Play, Earn, and Claim.
                   </p>
-                  <div className="flex shrink-0 items-center gap-2 text-brand">
-                    <GamepadIcon className="size-[22px] text-[#8bf57f]" />
-                    <RocketIcon className="size-[22px] text-brand" />
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <img
                       src={campaignBag}
                       alt=""
                       width="26"
                       height="26"
-                      className="animate-float size-[26px] object-contain"
+                      className="animate-float block size-[26px] object-contain"
+                    />
+                    <RocketIcon className="size-[22px] text-[#ff8a3d]" />
+                    <img
+                      src={moneiboltLogo}
+                      alt=""
+                      width="26"
+                      height="26"
+                      className="block size-[26px] rounded-full object-cover"
                     />
                   </div>
                 </div>
@@ -418,6 +375,9 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
 
                   <BotMessageBubble
                     sender="Dollar Drop"
+                    avatar={
+                      <DollarDropIcon className="mb-[2px] block size-[24px] shrink-0" />
+                    }
                     timestamp="9:43 AM"
                     delay={320}
                     actions={[

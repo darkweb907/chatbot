@@ -1,23 +1,21 @@
-import {
-  ChevronRightIcon,
-  DocsIcon,
-  GlobeIcon,
-  PrivacyIcon,
-  TelegramIcon,
-  XSocialIcon,
-  YouTubeIcon,
-} from './Icons'
+import menuWeb from '../assets/figma/menu-web.png'
+import menuDocs from '../assets/figma/menu-docs.png'
+import menuPrivacy from '../assets/figma/menu-privacy.png'
+import socialX from '../assets/figma/social-x.png'
+import socialTelegram from '../assets/figma/social-telegram.png'
+import socialYoutube from '../assets/figma/social-youtube.png'
+import arrowForward from '../assets/figma/arrow-forward.svg'
 
 const MAIN_MENU_ITEMS = [
-  { id: 'website', label: 'Visit Website', Icon: GlobeIcon },
-  { id: 'docs', label: 'Moniebolt Docs', Icon: DocsIcon },
-  { id: 'privacy', label: 'Privacy Policy', Icon: PrivacyIcon },
+  { id: 'website', label: 'Visit Website', icon: menuWeb },
+  { id: 'docs', label: 'Moniebolt Docs', icon: menuDocs },
+  { id: 'privacy', label: 'Privacy Policy', icon: menuPrivacy },
 ]
 
 const SOCIAL_MENU_ITEMS = [
-  { id: 'x', label: 'X', Icon: XSocialIcon },
-  { id: 'telegram', label: 'Telegram', Icon: TelegramIcon },
-  { id: 'youtube', label: 'Youtube', Icon: YouTubeIcon },
+  { id: 'x', label: 'X', icon: socialX },
+  { id: 'telegram', label: 'Telegram', icon: socialTelegram },
+  { id: 'youtube', label: 'Youtube', icon: socialYoutube },
 ]
 
 export function DropdownMenu({
@@ -38,7 +36,7 @@ export function DropdownMenu({
       aria-label="Navigation menu"
       data-node-id={isSocialsOpen ? '24:83' : '24:295'}
     >
-      {MAIN_MENU_ITEMS.map(({ id, label, Icon }) => (
+      {MAIN_MENU_ITEMS.map(({ id, label, icon }) => (
         <button
           key={id}
           type="button"
@@ -49,7 +47,13 @@ export function DropdownMenu({
           onClick={() => onSelect(label)}
         >
           <span>{label}</span>
-          <Icon className="size-[20px] shrink-0 text-white" />
+          <img
+            src={icon}
+            alt=""
+            width="18"
+            height="18"
+            className="block size-[18px] shrink-0 object-contain"
+          />
         </button>
       ))}
 
@@ -64,12 +68,12 @@ export function DropdownMenu({
         data-node-id="24:317"
       >
         <span
-          className={`inline-flex size-[20px] shrink-0 items-center justify-center transition-transform duration-200 ${
+          className={`inline-flex size-[14px] shrink-0 items-center justify-center transition-transform duration-200 ${
             isSocialsOpen ? 'rotate-90' : 'rotate-0'
           }`}
           aria-hidden="true"
         >
-          <ChevronRightIcon className="size-[20px]" />
+          <img src={arrowForward} alt="" width="14" height="14" />
         </span>
         <span>Socials</span>
       </button>
@@ -81,19 +85,25 @@ export function DropdownMenu({
         aria-hidden={!isSocialsOpen}
       >
         <div className="overflow-hidden bg-white/[0.04]">
-          {SOCIAL_MENU_ITEMS.map(({ id, label, Icon }, idx) => (
+          {SOCIAL_MENU_ITEMS.map(({ id, label, icon }, idx) => (
             <button
               key={id}
               type="button"
               role="menuitem"
               tabIndex={isSocialsOpen ? 0 : -1}
-              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent py-[12px] pr-[18px] pl-[48px] text-left text-[15px] font-semibold leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
+              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent py-[12px] pr-[18px] pl-[42px] text-left text-[15px] font-semibold leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
                 idx < SOCIAL_MENU_ITEMS.length - 1 ? 'border-b border-white/10' : ''
               }`}
               onClick={() => onSelect(label)}
             >
               <span>{label}</span>
-              <Icon className="size-[20px] shrink-0 text-white" />
+              <img
+                src={icon}
+                alt=""
+                width="18"
+                height="18"
+                className="block size-[18px] shrink-0 object-contain"
+              />
             </button>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import moneiboltLogo from '../assets/figma/moneibolt-logo.png'
+import userProfileImg from '../assets/figma/user-profile.jpg'
 import {
   GamepadIcon,
   HomeIcon,
@@ -197,9 +198,13 @@ export function DesktopSidebar({
               className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 bg-transparent p-0.5 text-left"
               aria-label="Open profile"
             >
-              <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">
-                {displayName.charAt(0).toUpperCase()}
-              </span>
+              <img
+                src={userProfileImg}
+                alt={`${displayName}'s profile`}
+                width="34"
+                height="34"
+                className="block size-[34px] shrink-0 rounded-full object-cover object-[center_58%]"
+              />
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-semibold text-white">
                   {displayName}
