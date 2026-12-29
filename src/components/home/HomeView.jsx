@@ -279,7 +279,7 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
       {/* Scrollable chat canvas */}
       <main
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 pt-4 pb-5 sm:px-5 md:px-6 md:pt-5 lg:px-8"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-6 md:pt-5 lg:px-8"
       >
         <div
           key={activePage}
@@ -305,19 +305,19 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
                   },
                 ]}
               >
-                <div className="mx-3 mt-1 mb-2.5 flex flex-wrap items-center justify-between gap-2.5 rounded-[12px] bg-gradient-to-r from-[#1a3316] via-[#1f291e] to-[#262629] px-3.5 py-4 sm:flex-nowrap">
-                  <p className="max-w-[190px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[220px] md:text-[14px]">
+                <div className="mb-2 flex h-[138px] w-full items-center justify-between gap-2.5 bg-gradient-to-r from-[#1a3316] via-[#1f291e] to-[#262629] px-[15px]">
+                  <p className="max-w-[165px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[200px] md:text-[14px]">
                     Moniebolt Campaign is Live, Play, Earn, and Claim.
                   </p>
                   <div className="flex shrink-0 items-center gap-2 text-brand">
-                    <GamepadIcon className="size-[21px] text-[#8bf57f]" />
-                    <RocketIcon className="size-[21px] text-brand" />
+                    <GamepadIcon className="size-[22px] text-[#8bf57f]" />
+                    <RocketIcon className="size-[22px] text-brand" />
                     <img
                       src={campaignBag}
                       alt=""
-                      width="24"
-                      height="24"
-                      className="animate-float size-[24px] object-contain"
+                      width="26"
+                      height="26"
+                      className="animate-float size-[26px] object-contain"
                     />
                   </div>
                 </div>
@@ -431,8 +431,8 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
                       },
                     ]}
                   >
-                    <div className="mx-3 mt-1 mb-2.5 flex items-center justify-center rounded-[12px] bg-black/35 py-5">
-                      <DollarDropIcon className="animate-float size-[76px]" />
+                    <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
+                      <DollarDropIcon className="animate-float size-[90px]" />
                     </div>
                     <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
                       The Dollar Drop Game Challenge (Campaign) is a free
@@ -543,13 +543,13 @@ export function HomeView({ activePage, onChangePage, onToast, user }) {
                   },
                 ]}
               >
-                <div className="mx-3 mt-1 mb-2.5 flex flex-col items-center justify-center gap-2 rounded-[12px] bg-gradient-to-b from-[#1a3316] to-[#111510] py-5">
+                <div className="mb-2 flex h-[138px] w-full flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1a3316] to-[#111510]">
                   <img
                     src={moneiboltLogo}
                     alt=""
-                    width="54"
-                    height="54"
-                    className="animate-float size-[54px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
+                    width="58"
+                    height="58"
+                    className="animate-float size-[58px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
                   />
                   <span className="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8bf57f]">
                     $MONEY • SOLANA

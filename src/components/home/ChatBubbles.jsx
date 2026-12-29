@@ -49,20 +49,20 @@ export function BotMessageBubble({
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`animate-msg-left flex max-w-[80%] items-end justify-start gap-3 self-start pl-0.5 sm:max-w-[74%] md:max-w-[72%] lg:max-w-[64%] ${className}`}
+      className={`animate-msg-left flex max-w-[82%] items-end justify-start gap-[9px] self-start sm:max-w-[74%] md:max-w-[70%] lg:max-w-[60%] ${className}`}
     >
       <img
         src={avatar || moneiboltLogo}
         alt=""
-        width="26"
-        height="26"
-        className="block size-[26px] shrink-0 rounded-full object-cover sm:size-[28px]"
+        width="24"
+        height="24"
+        className="mb-[2px] block size-[24px] shrink-0 rounded-full object-cover"
       />
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
         <div className="relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
-          <div className="flex items-center gap-1.5 px-3 pt-2.5 pb-1">
+          <div className="flex h-[30px] items-center gap-1.5 px-[10px]">
             <span className="text-[12.5px] font-semibold leading-tight text-brand sm:text-[13px]">
               {sender}
             </span>
@@ -85,7 +85,7 @@ export function BotMessageBubble({
                   key={action.label}
                   type="button"
                   onClick={action.onClick}
-                  className="flex h-[42px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[13.5px] font-semibold text-brand transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
+                  className="flex h-[41px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[13.5px] font-semibold text-brand transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
                 >
                   {action.label}
                 </button>
@@ -95,7 +95,7 @@ export function BotMessageBubble({
         </div>
 
         {/* Subtle iMessage-style bottom-left tail */}
-        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[6px] z-0 text-[#1c1c1e]" />
+        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[5px] z-0 text-[#1c1c1e]" />
       </div>
     </div>
   )
@@ -146,7 +146,7 @@ export function UserMessageBubble({
         </div>
 
         {/* Subtle iMessage-style bottom-right tail */}
-        <BubbleTailRight className="pointer-events-none absolute bottom-0 -right-[6px] z-0 text-[#1f4d18]" />
+        <BubbleTailRight className="pointer-events-none absolute bottom-0 -right-[5px] z-0 text-[#1f4d18]" />
       </div>
     </div>
   )
