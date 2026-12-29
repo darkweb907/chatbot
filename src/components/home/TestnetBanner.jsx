@@ -18,12 +18,12 @@ function ExclamationBadge({ className = 'size-[11px]' }) {
 export function TestnetBanner() {
   return (
     <div
-      className="animate-fade-down mx-auto flex w-fit max-w-[307px] items-start gap-[4px] rounded-[10px] bg-[#1c1c1e] px-[10px] py-[7px] text-center text-[10.5px] leading-[1.42] text-[#d99f26]"
+      className="animate-fade-down mx-auto w-fit max-w-[307px] rounded-[10px] bg-[#1c1c1e] px-[10px] py-[7px] text-center text-[10.5px] leading-[1.42] text-[#d99f26]"
       data-node-id="107:325"
       data-name="Banner label"
     >
-      <ExclamationBadge className="mt-[2px] size-[11px] shrink-0" />
       <p>
+        <ExclamationBadge className="mr-[4px] inline-block size-[11px] -translate-y-[1px] align-middle" />
         You’re on the Moniebolt Testnet. Your balance reflects campaign rewards
         earned from our games and tasks. Full platform features will be
         introduced when Moniebolt goes live.
