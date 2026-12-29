@@ -5,6 +5,7 @@ import { DesktopSidebar } from './components/DesktopSidebar'
 import { Header } from './components/Header'
 import { HomeView } from './components/home/HomeView'
 import { Wallpaper } from './components/Wallpaper'
+//good
 
 function App() {
   const [menuView, setMenuView] = useState(null) // null | 'main' | 'socials'
