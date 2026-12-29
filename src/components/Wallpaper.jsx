@@ -3,7 +3,7 @@ import wallpaperTile from '../assets/figma/wallpaper-tile.png'
 export function Wallpaper() {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-[61px] bottom-0 z-0 overflow-hidden md:top-0"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
       data-node-id="3:86"
     >

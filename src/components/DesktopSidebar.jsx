@@ -10,7 +10,7 @@ export function DesktopSidebar({ onOpenLogin, currentUser }) {
 
   return (
     <aside
-      className="hidden md:flex md:w-[290px] lg:w-[340px] shrink-0 flex-col border-r border-divider bg-sidebar"
+      className="hidden md:flex md:w-[280px] lg:w-[320px] xl:w-[360px] shrink-0 flex-col border-r border-divider bg-sidebar"
       aria-label="Navigation sidebar"
     >
       {/* Top search bar */}

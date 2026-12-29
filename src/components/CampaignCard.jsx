@@ -4,44 +4,44 @@ import iconEllipse from '../assets/figma/icon-ellipse.svg'
 export function CampaignCard() {
   return (
     <section
-      className="flex w-[289px] flex-col items-center justify-center gap-[15px] rounded-[20px] bg-surface p-[15px] md:w-full md:max-w-[420px] md:gap-5 md:rounded-[24px] md:border md:border-white/8 md:p-8 md:shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+      className="my-auto flex w-full max-w-[340px] flex-col items-center justify-center gap-4 rounded-[20px] border border-white/8 bg-surface p-5 shadow-[0_20px_60px_rgba(0,0,0,0.65)] sm:max-w-[400px] sm:gap-5 sm:rounded-[24px] sm:p-7 md:max-w-[420px] md:p-8"
       aria-labelledby="campaign-title"
       data-node-id="4:198"
       data-name="Campaign banner"
     >
       <div
-        className="relative flex size-[80px] shrink-0 items-center justify-center md:scale-[1.12]"
+        className="relative flex size-[76px] shrink-0 items-center justify-center sm:size-[86px] md:size-[90px]"
         data-node-id="4:197"
       >
         <img
-          className="absolute top-0 left-0 block"
+          className="absolute inset-0 block size-full"
           src={iconEllipse}
           alt=""
-          width="80"
-          height="80"
+          width="90"
+          height="90"
         />
         <img
-          className="relative z-10 block size-[48px] object-cover"
+          className="relative z-10 block size-[44px] object-cover sm:size-[50px] md:size-[54px]"
           src={campaignBag}
           alt="Campaign reward bag"
-          width="48"
-          height="48"
+          width="54"
+          height="54"
         />
       </div>
 
       <div
-        className="flex w-full flex-col items-center gap-[5px] text-center md:gap-2"
+        className="flex w-full flex-col items-center gap-1.5 text-center sm:gap-2"
         data-node-id="4:181"
       >
         <h1
           id="campaign-title"
-          className="text-[17px] font-bold leading-[1.5] text-white md:text-[22px] md:leading-[1.35]"
+          className="text-[17px] font-bold leading-[1.4] text-white sm:text-[20px] md:text-[22px] md:leading-[1.35]"
           data-node-id="4:183"
         >
           Moniebolt Campaign is Live
         </h1>
         <p
-          className="text-[12px] font-medium leading-[1.5] text-secondary md:text-[14px] md:leading-[1.6]"
+          className="text-[12.5px] font-medium leading-[1.55] text-secondary sm:text-[13.5px] md:text-[14px] md:leading-[1.6]"
           data-node-id="4:184"
         >
           Join the campaign to receive up to 2,000 USDT account credits from

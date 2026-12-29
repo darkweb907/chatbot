@@ -133,7 +133,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
 
   return (
     <div
-      className="animate-backdrop fixed inset-0 z-40 flex items-end justify-center bg-black/60 backdrop-blur-[2px] md:items-center md:p-4"
+      className="animate-backdrop fixed inset-0 z-40 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
@@ -141,14 +141,14 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
         if (e.target === e.currentTarget) handleClose()
       }}
     >
-      <div className="animate-sheet md:animate-modal relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[16px] bg-black px-[16px] pt-[58px] pb-[28px] md:max-h-[90dvh] md:max-w-[440px] md:rounded-[18px] md:border md:border-white/10 md:px-6 md:pt-14 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+      <div className="animate-sheet sm:animate-modal relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[16px] bg-black px-4 pt-[54px] pb-[max(24px,env(safe-area-inset-bottom))] sm:max-h-[90dvh] sm:max-w-[440px] sm:rounded-[18px] sm:border sm:border-white/10 sm:px-6 sm:pt-14 sm:pb-6 sm:shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
         {/* Back button */}
         {canGoBack && (
           <button
             type="button"
             onClick={goBack}
             aria-label="Go back"
-            className="absolute top-[16px] left-[14px] inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface text-white transition-colors duration-150 hover:bg-[#2c2c2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:left-5"
+            className="absolute top-4 left-3.5 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface text-white transition-colors duration-150 hover:bg-[#2c2c2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:left-5"
           >
             <BackArrowIcon className="size-[18px]" />
           </button>
@@ -159,7 +159,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
           type="button"
           onClick={handleClose}
           aria-label="Close dialog"
-          className="absolute top-[16px] right-[14px] inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface transition-colors duration-150 hover:bg-[#2c2c2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:right-5"
+          className="absolute top-4 right-3.5 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface transition-colors duration-150 hover:bg-[#2c2c2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-5"
         >
           <img
             className="block shrink-0"
