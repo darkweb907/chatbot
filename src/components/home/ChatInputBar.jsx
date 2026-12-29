@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { CommandMenuIcon, MicIcon, SendIcon, SmileIcon } from './HomeIcons'
 
-export function ChatInputBar({ isMenuOpen, onToggleMenu, onSend, onToast }) {
+export function ChatInputBar({
+  isMenuOpen,
+  onToggleMenu,
+  onSend,
+  onFocus,
+  onToast,
+}) {
   const [text, setText] = useState('')
   const hasText = Boolean(text.trim())
 
@@ -39,9 +45,10 @@ export function ChatInputBar({ isMenuOpen, onToggleMenu, onSend, onToast }) {
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
+          onFocus={onFocus}
           placeholder="Message"
           aria-label="Message"
-          className="h-[42px] w-full rounded-[22px] border border-transparent bg-surface pl-4 pr-10 text-[14px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px]"
+          className="h-[42px] w-full rounded-[22px] border border-transparent bg-surface pl-4 pr-10 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px]"
         />
         <button
           type="button"

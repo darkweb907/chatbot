@@ -21,7 +21,7 @@ export function CommandMenu({ bookmarks, onSelectCommand, onClose }) {
         onClick={onClose}
       />
       <div
-        className="animate-command-up absolute bottom-[calc(70px+env(safe-area-inset-bottom))] left-3 right-3 z-30 max-h-[calc(100dvh-160px)] max-w-[370px] overflow-y-auto rounded-[16px] border border-white/10 bg-surface/98 shadow-[0_18px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl md:bottom-[76px] md:left-5 md:right-auto md:w-[320px]"
+        className="animate-command-up absolute bottom-[calc(70px+env(safe-area-inset-bottom))] left-3 right-3 z-30 max-h-[calc(100%-130px)] max-w-[370px] overflow-y-auto overscroll-contain rounded-[16px] border border-white/10 bg-surface/98 shadow-[0_18px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl md:bottom-[76px] md:left-5 md:right-auto md:w-[320px]"
         role="menu"
         aria-label="Command menu"
         data-node-id="133:113"

@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import moneiboltLogo from '../assets/figma/moneibolt-logo.png'
-import { GamepadIcon, HomeIcon, TasksIcon, WalletIcon } from './home/HomeIcons'
+import {
+  GamepadIcon,
+  HomeIcon,
+  SparkleIcon,
+  TasksIcon,
+  UsersIcon,
+  WalletIcon,
+} from './home/HomeIcons'
 import { HOME_PAGES } from './home/HomeView'
 
 const PAGE_ICONS = {
@@ -8,6 +15,8 @@ const PAGE_ICONS = {
   balance: WalletIcon,
   games: GamepadIcon,
   tasks: TasksIcon,
+  invite: UsersIcon,
+  airdrop: SparkleIcon,
 }
 
 export function DesktopSidebar({
@@ -15,6 +24,7 @@ export function DesktopSidebar({
   currentUser,
   activePage = 'home',
   onSelectPage,
+  onOpenProfile,
   onLogout,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
@@ -180,8 +190,13 @@ export function DesktopSidebar({
       {/* Sidebar footer CTA (or signed-in profile summary + Log out) */}
       <div className="shrink-0 border-t border-divider p-3">
         {currentUser ? (
-          <div className="flex items-center justify-between gap-2 rounded-[12px] bg-surface px-3 py-2.5">
-            <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex items-center justify-between gap-2 rounded-[12px] bg-surface px-2.5 py-2 transition-colors hover:bg-surface-hover">
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 bg-transparent p-0.5 text-left"
+              aria-label="Open profile"
+            >
               <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">
                 {displayName.charAt(0).toUpperCase()}
               </span>
@@ -193,7 +208,7 @@ export function DesktopSidebar({
                   {currentUser.email}
                 </p>
               </div>
-            </div>
+            </button>
             <button
               type="button"
               onClick={onLogout}

@@ -280,10 +280,11 @@ export function UsdtBadgeIcon({ className = 'size-[14px]' }) {
   )
 }
 
-export function DollarDropIcon({ className = 'size-[42px]' }) {
+export function DollarDropIcon({ className = 'size-[42px]', style }) {
   return (
     <svg
       className={className}
+      style={style}
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
@@ -326,3 +327,98 @@ export function UsersIcon({ className = 'size-[18px]' }) {
     </svg>
   )
 }
+
+export function CopyIcon({ className = 'size-[16px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2.5" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  )
+}
+
+export function HistoryIcon({ className = 'size-[20px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  )
+}
+
+export function SparkleIcon({ className = 'size-[18px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3z" />
+      <path d="M19 3v3" />
+      <path d="M20.5 4.5h-3" />
+    </svg>
+  )
+}
+
+export function CoinsIcon({ className = 'size-[18px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="10" r="6" />
+      <path d="M15 9.2a6 6 0 1 1-4.8 9.6" />
+      <path d="M9 7.5v5" />
+    </svg>
+  )
+}
+
+export function LogoutIcon({ className = 'size-[18px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" y1="12" x2="9" y2="12" />
+    </svg>
+  )
+}
+

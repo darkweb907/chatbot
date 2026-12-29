@@ -121,7 +121,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
 
   return (
     <div
-      className="animate-backdrop fixed inset-0 z-40 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-40 flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
@@ -129,7 +129,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
         if (e.target === e.currentTarget) handleClose()
       }}
     >
-      <div className="animate-sheet sm:animate-modal relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[16px] bg-black px-4 pt-[54px] pb-[max(24px,env(safe-area-inset-bottom))] sm:max-h-[90dvh] sm:max-w-[440px] sm:rounded-[18px] sm:border sm:border-white/10 sm:px-6 sm:pt-14 sm:pb-6 sm:shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+      <div className="animate-sheet sm:animate-modal relative max-h-[calc(var(--app-height,100dvh)-16px)] w-full overflow-y-auto overscroll-contain rounded-t-[18px] bg-black px-4 pt-[54px] pb-[max(24px,env(safe-area-inset-bottom))] sm:max-h-[calc(var(--app-height,100dvh)-32px)] sm:max-w-[440px] sm:rounded-[18px] sm:border sm:border-white/10 sm:px-6 sm:pt-14 sm:pb-6 sm:shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
         {/* Back button */}
         {canGoBack && (
           <button

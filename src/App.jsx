@@ -4,14 +4,19 @@ import { CampaignCard } from './components/CampaignCard'
 import { DesktopSidebar } from './components/DesktopSidebar'
 import { Header } from './components/Header'
 import { HomeView } from './components/home/HomeView'
+import { ProfileSheet } from './components/home/ProfileSheet'
 import { Wallpaper } from './components/Wallpaper'
-//good
+import { useVisualViewport } from './hooks/useVisualViewport'
 
 function App() {
+  useVisualViewport()
+
   const [menuView, setMenuView] = useState(null) // null | 'main' | 'socials'
   const [isAuthOpen, setIsAuthOpen] = useState(false)
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
+  const [connectedWallet, setConnectedWallet] = useState(null)
   const [currentUser, setCurrentUser] = useState(null)
-  const [activePage, setActivePage] = useState('home') // 'home' | 'balance' | 'games' | 'tasks'
+  const [activePage, setActivePage] = useState('home') // 'home' | 'balance' | 'games' | 'tasks' | 'invite' | 'airdrop'
   const [toast, setToast] = useState(null)
 
   useEffect(() => {
@@ -23,7 +28,9 @@ function App() {
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        if (isAuthOpen) {
+        if (isProfileOpen) {
+          setIsProfileOpen(false)
+        } else if (isAuthOpen) {
           setIsAuthOpen(false)
         } else if (menuView) {
           setMenuView(null)
@@ -32,7 +39,7 @@ function App() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isAuthOpen, menuView])
+  }, [isAuthOpen, isProfileOpen, menuView])
 
   function handleMenuToggle() {
     setMenuView((prev) => (prev ? null : 'main'))
@@ -55,14 +62,21 @@ function App() {
 
   function handleLogout() {
     setMenuView(null)
+    setIsProfileOpen(false)
+    setConnectedWallet(null)
     setCurrentUser(null)
     setActivePage('home')
     setToast('Logged out')
   }
 
+  function handleToggleWallet(address) {
+    setConnectedWallet(address)
+    setToast(address ? `Wallet connected (${address})` : 'Wallet disconnected')
+  }
+
   return (
     <div
-      className="flex h-[100dvh] w-full overflow-hidden bg-black text-white"
+      className="flex h-full w-full overflow-hidden bg-black text-white"
       data-node-id={currentUser ? '99:245' : '3:85'}
       data-name={currentUser ? 'Home' : 'Web app'}
     >
@@ -71,6 +85,7 @@ function App() {
         currentUser={currentUser}
         activePage={activePage}
         onSelectPage={setActivePage}
+        onOpenProfile={() => setIsProfileOpen(true)}
         onLogout={handleLogout}
       />
 
@@ -84,12 +99,13 @@ function App() {
           onMenuSelect={handleMenuSelect}
           currentUser={currentUser}
           activePage={activePage}
+          onOpenProfile={() => setIsProfileOpen(true)}
           onLogout={handleLogout}
         />
 
         {menuView !== null && (
           <div
-            className="absolute inset-0 z-25 bg-transparent"
+            className="animate-backdrop absolute inset-0 z-25 bg-transparent"
             aria-hidden="true"
             onClick={() => setMenuView(null)}
           />
@@ -100,6 +116,7 @@ function App() {
             activePage={activePage}
             onChangePage={setActivePage}
             onToast={(msg) => setToast(msg)}
+            user={currentUser}
           />
         ) : (
           <>
@@ -138,6 +155,16 @@ function App() {
           onClose={() => setIsAuthOpen(false)}
           onAuthSuccess={handleAuthSuccess}
           onToast={(msg) => setToast(msg)}
+        />
+      )}
+
+      {isProfileOpen && currentUser && (
+        <ProfileSheet
+          user={currentUser}
+          connectedWallet={connectedWallet}
+          onToggleWallet={handleToggleWallet}
+          onLogout={handleLogout}
+          onClose={() => setIsProfileOpen(false)}
         />
       )}
     </div>

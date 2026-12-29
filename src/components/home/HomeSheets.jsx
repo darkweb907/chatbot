@@ -1,50 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import closeIcon from '../../assets/figma/close-icon.svg'
+import { useState } from 'react'
 import socialX from '../../assets/figma/social-x.png'
 import socialTelegram from '../../assets/figma/social-telegram.png'
 import socialYoutube from '../../assets/figma/social-youtube.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { CheckIcon } from '../Icons'
 import { DollarDropIcon, TicketIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
-
-function SheetShell({ title, subtitle, onClose, children, nodeId }) {
-  return (
-    <div
-      className="animate-backdrop fixed inset-0 z-40 flex items-end justify-center bg-black/60 backdrop-blur-[2px] md:items-center md:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-    >
-      <div
-        data-node-id={nodeId}
-        className="animate-sheet md:animate-modal relative max-h-[90dvh] w-full overflow-y-auto rounded-t-[18px] bg-black px-4 pt-12 pb-[max(24px,env(safe-area-inset-bottom))] md:max-w-[430px] md:rounded-[18px] md:border md:border-white/10 md:px-6 md:pt-12 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={`Close ${title}`}
-          className="absolute top-4 right-4 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface transition-colors hover:bg-surface-hover"
-        >
-          <img src={closeIcon} alt="" width="18" height="18" />
-        </button>
-
-        <div className="mb-5">
-          <h2 className="text-[20px] font-bold leading-snug text-white">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="mt-1 text-[13px] text-muted">{subtitle}</p>
-          )}
-        </div>
-
-        {children}
-      </div>
-    </div>
-  )
-}
+import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
   { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'img', icon: socialX },
@@ -119,175 +80,69 @@ export function DropGameSheet({
   playPasses,
   freePassClaimed,
   onClaimFreePass,
-  onFinishGame,
+  onStartFullscreen,
+  onOpenGetMore,
   onClose,
-  onOpenTasks,
 }) {
-  const [phase, setPhase] = useState('lobby') // 'lobby' | 'playing' | 'done'
-  const [timeLeft, setTimeLeft] = useState(15)
-  const [score, setScore] = useState(0)
-  const [lastReward, setLastReward] = useState(0)
-  const [tokenPos, setTokenPos] = useState({ x: 50, y: 40 })
-  const scoreRef = useRef(0)
-  const completedRef = useRef(false)
-  const finishRef = useRef(onFinishGame)
-
-  useEffect(() => {
-    finishRef.current = onFinishGame
-  }, [onFinishGame])
-
-  useEffect(() => {
-    if (phase !== 'playing') return
-    const interval = window.setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(interval)
-          if (!completedRef.current) {
-            completedRef.current = true
-            const finalScore = scoreRef.current
-            const reward = Math.max(0.1, Number((finalScore * 0.05).toFixed(2)))
-            window.setTimeout(() => {
-              setLastReward(reward)
-              finishRef.current(reward, finalScore)
-              setPhase('done')
-            }, 0)
-          }
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-    return () => window.clearInterval(interval)
-  }, [phase])
-
-  function handleStart() {
-    if (playPasses <= 0) return
-    scoreRef.current = 0
-    completedRef.current = false
-    setScore(0)
-    setLastReward(0)
-    setTimeLeft(15)
-    setTokenPos({ x: 45, y: 42 })
-    setPhase('playing')
-  }
-
-  function handleTap() {
-    scoreRef.current += 1
-    setScore(scoreRef.current)
-    setTokenPos({
-      x: 15 + Math.floor(Math.random() * 70),
-      y: 18 + Math.floor(Math.random() * 64),
-    })
-  }
-
   return (
     <SheetShell
       title="Dollar Drop"
-      subtitle="Tap the falling $ token to earn campaign credits"
+      subtitle="Tap falling $ tokens for 30s to earn campaign credits"
       onClose={onClose}
       nodeId="270:337"
     >
-      {phase === 'lobby' && (
-        <div className="flex flex-col gap-3">
-          <div className="overflow-hidden rounded-[16px] bg-surface">
-            <div className="flex flex-col items-center gap-3 p-5">
-              <DollarDropIcon className="animate-float size-[76px]" />
-              <div className="flex w-full items-center justify-between pt-1">
-                <div>
-                  <p className="text-[16px] font-semibold text-white">
-                    Dollar Drop
-                  </p>
-                  <div className="mt-1 flex items-center gap-1.5 text-[13px] text-secondary">
-                    <TicketIcon className="size-[16px] text-brand" />
-                    <span>{playPasses} Play Pass</span>
-                  </div>
+      <div className="flex flex-col gap-3">
+        <div className="overflow-hidden rounded-[16px] border border-white/8 bg-surface">
+          <div className="flex flex-col items-center gap-3 p-5">
+            <DollarDropIcon className="animate-float size-[82px]" />
+            <div className="flex w-full items-center justify-between pt-1">
+              <div>
+                <p className="text-[16px] font-semibold text-white">
+                  Dollar Drop
+                </p>
+                <div className="mt-1 flex items-center gap-1.5 text-[13px] text-secondary">
+                  <TicketIcon className="size-[16px] text-brand" />
+                  <span>{playPasses} Play Pass</span>
                 </div>
-                <button
-                  type="button"
-                  disabled={playPasses <= 0}
-                  onClick={handleStart}
-                  className="inline-flex h-[38px] cursor-pointer items-center justify-center rounded-[10px] bg-brand px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Play
-                </button>
               </div>
+              <button
+                type="button"
+                disabled={playPasses <= 0}
+                onClick={onStartFullscreen}
+                className="inline-flex h-[40px] cursor-pointer items-center justify-center rounded-[11px] bg-brand px-6 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(41,167,25,0.3)] transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+              >
+                Play
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onOpenTasks}
-              className="flex h-[44px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent text-[13.5px] font-semibold text-brand transition-colors hover:bg-white/6"
-            >
-              Get more Play Pass
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between rounded-[14px] bg-surface px-4 py-3">
-            <div className="flex items-center gap-2.5 text-[13.5px] text-white">
-              <TicketIcon className="size-[18px] text-[#9bd45a]" />
-              <span>
-                {freePassClaimed
-                  ? 'Free play claimed for today'
-                  : '1 free play pass'}
-              </span>
-            </div>
-            <button
-              type="button"
-              disabled={freePassClaimed}
-              onClick={onClaimFreePass}
-              className="inline-flex h-[34px] cursor-pointer items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-muted"
-            >
-              {freePassClaimed ? 'Claimed' : 'Claim'}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {phase === 'playing' && (
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between rounded-[12px] bg-surface px-4 py-2.5 text-[13.5px] font-semibold">
-            <span className="text-white">Score: {score}</span>
-            <span className="text-brand">{timeLeft}s left</span>
-          </div>
-          <div className="relative h-[260px] w-full overflow-hidden rounded-[16px] border border-white/10 bg-[#111312]">
-            <button
-              type="button"
-              onClick={handleTap}
-              style={{
-                left: `${tokenPos.x}%`,
-                top: `${tokenPos.y}%`,
-              }}
-              aria-label="Tap dollar token"
-              className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-100 active:scale-90"
-            >
-              <DollarDropIcon className="size-[58px] drop-shadow-[0_0_16px_rgba(41,167,25,0.65)]" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {phase === 'done' && (
-        <div className="animate-step-in flex flex-col items-center gap-4 rounded-[16px] bg-surface p-6 text-center">
-          <DollarDropIcon className="animate-pop size-[64px]" />
-          <div>
-            <p className="text-[18px] font-bold text-white">Round complete!</p>
-            <p className="mt-1 text-[13.5px] text-secondary">
-              You tapped <span className="font-semibold text-white">{score}</span>{' '}
-              tokens and earned{' '}
-              <span className="font-semibold text-brand">
-                +{lastReward.toFixed(2)} USDT
-              </span>{' '}
-              credits.
-            </p>
           </div>
           <button
             type="button"
-            onClick={onClose}
-            className="flex h-[44px] w-full cursor-pointer items-center justify-center rounded-[12px] bg-brand text-[14px] font-semibold text-white transition-colors hover:bg-brand-hover"
+            onClick={onOpenGetMore}
+            className="flex h-[44px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent text-[13.5px] font-semibold text-brand transition-colors hover:bg-brand/10"
           >
-            Back to chat
+            Get more Play Pass
           </button>
         </div>
-      )}
+
+        <div className="flex items-center justify-between gap-2 rounded-[14px] bg-surface px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2.5 text-[13.5px] text-white">
+            <TicketIcon className="size-[18px] shrink-0 text-[#9bd45a]" />
+            <span className="truncate">
+              {freePassClaimed
+                ? 'Claim free play in 23:59:59'
+                : '1 free play pass'}
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={freePassClaimed}
+            onClick={onClaimFreePass}
+            className="inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-muted"
+          >
+            {freePassClaimed ? 'Claimed' : 'Claim'}
+          </button>
+        </div>
+      </div>
     </SheetShell>
   )
 }
@@ -360,7 +215,7 @@ export function AddBookmarkSheet({ onAdd, onClose }) {
 
         <button
           type="submit"
-          className="mt-1 flex h-[47px] w-full cursor-pointer items-center justify-center rounded-[12px] bg-brand text-[15px] font-medium text-white transition-colors hover:bg-brand-hover"
+          className="mt-1 flex h-[47px] w-full cursor-pointer items-center justify-center rounded-[12px] bg-brand text-[15px] font-medium text-white transition-all hover:bg-brand-hover active:scale-[0.98]"
         >
           Add Bookmark
         </button>

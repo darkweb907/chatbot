@@ -47,7 +47,7 @@ export function InputField({
         maxLength={maxLength}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`h-[45px] w-full rounded-[12px] border bg-surface px-[12px] text-[14px] font-normal leading-[1.5] text-white outline-none transition-colors duration-150 placeholder:text-placeholder ${
+        className={`h-[45px] w-full scroll-mt-6 rounded-[12px] border bg-surface px-[12px] text-[16px] font-normal leading-[1.5] text-white outline-none transition-colors duration-150 placeholder:text-placeholder md:text-[14px] ${
           error ? 'border-[#ff6b6b] focus:border-[#ff6b6b]' : 'border-transparent focus:border-brand'
         }`}
       />
@@ -90,7 +90,7 @@ export function PasswordField({
           autoComplete={autoComplete}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`h-[45px] w-full rounded-[12px] border bg-surface pl-[12px] pr-[44px] text-[14px] font-normal leading-[1.5] text-white outline-none transition-colors duration-150 placeholder:text-placeholder ${
+          className={`h-[45px] w-full scroll-mt-6 rounded-[12px] border bg-surface pl-[12px] pr-[44px] text-[16px] font-normal leading-[1.5] text-white outline-none transition-colors duration-150 placeholder:text-placeholder md:text-[14px] ${
             error ? 'border-[#ff6b6b] focus:border-[#ff6b6b]' : 'border-transparent focus:border-brand'
           }`}
         />
@@ -188,7 +188,7 @@ export function CodeInput({
           placeholder="6-digit code"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`h-[45px] w-full rounded-[12px] border bg-surface pl-[12px] pr-[108px] text-[14px] font-normal tracking-[0.14em] text-white outline-none transition-colors duration-150 placeholder:tracking-normal placeholder:text-placeholder ${
+          className={`h-[45px] w-full scroll-mt-6 rounded-[12px] border bg-surface pl-[12px] pr-[108px] text-[16px] font-normal tracking-[0.14em] text-white outline-none transition-colors duration-150 placeholder:tracking-normal placeholder:text-placeholder md:text-[14px] ${
             error ? 'border-[#ff6b6b] focus:border-[#ff6b6b]' : 'border-transparent focus:border-brand'
           }`}
         />

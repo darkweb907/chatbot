@@ -1,26 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
+import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
+import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
 import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
+import { DropGameFullscreen } from './DropGameFullscreen'
 import {
   DollarDropIcon,
   GamepadIcon,
   RocketIcon,
+  SparkleIcon,
   TasksIcon,
+  UsersIcon,
   WalletIcon,
 } from './HomeIcons'
+import { AddBookmarkSheet, DropGameSheet, TasksSheet } from './HomeSheets'
 import {
-  AddBookmarkSheet,
-  DropGameSheet,
-  TasksSheet,
-} from './HomeSheets'
+  GetMorePlayPassSheet,
+  InviteFriendsSheet,
+} from './InviteAndPassSheets'
 import { TestnetBanner } from './TestnetBanner'
 
 export const HOME_PAGES = [
   {
     id: 'home',
     label: 'MoneiBolt',
+    shortLabel: 'Home',
     subtitle: 'Campaign is live',
     command: null,
     preview: 'Welcome bonus +1 USDT credited',
@@ -28,6 +34,7 @@ export const HOME_PAGES = [
   {
     id: 'balance',
     label: 'Balance',
+    shortLabel: 'Balance',
     subtitle: '/balance',
     command: '/balance',
     preview: 'Check your campaign credit balance',
@@ -35,6 +42,7 @@ export const HOME_PAGES = [
   {
     id: 'games',
     label: 'Campaign Games',
+    shortLabel: 'Games',
     subtitle: '/games',
     command: '/games',
     preview: 'Dollar Drop Challenge',
@@ -42,19 +50,39 @@ export const HOME_PAGES = [
   {
     id: 'tasks',
     label: 'Tasks',
+    shortLabel: 'Tasks',
     subtitle: '/tasks',
     command: '/tasks',
     preview: 'Earn USDT & Play Pass',
   },
+  {
+    id: 'invite',
+    label: 'Invite Friends',
+    shortLabel: 'Invite',
+    subtitle: '/invite',
+    command: '/invite',
+    preview: '+1 Play Pass per friend',
+  },
+  {
+    id: 'airdrop',
+    label: 'Airdrop',
+    shortLabel: 'Airdrop',
+    subtitle: '/airdrop',
+    command: '/airdrop',
+    preview: '$MONEY is Live on Solana',
+  },
 ]
 
+const PAGE_TAB_ICONS = {
+  home: null,
+  balance: WalletIcon,
+  games: GamepadIcon,
+  tasks: TasksIcon,
+  invite: UsersIcon,
+  airdrop: SparkleIcon,
+}
+
 function PageQuickTabs({ activePage, onSelectPage }) {
-  const icons = {
-    home: null,
-    balance: WalletIcon,
-    games: GamepadIcon,
-    tasks: TasksIcon,
-  }
   return (
     <div
       className="relative z-20 flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-divider bg-black/75 px-3 py-2 backdrop-blur-sm md:hidden"
@@ -63,7 +91,7 @@ function PageQuickTabs({ activePage, onSelectPage }) {
     >
       {HOME_PAGES.map((page) => {
         const active = activePage === page.id
-        const Icon = icons[page.id]
+        const Icon = PAGE_TAB_ICONS[page.id]
         return (
           <button
             key={page.id}
@@ -78,7 +106,7 @@ function PageQuickTabs({ activePage, onSelectPage }) {
             }`}
           >
             {Icon && <Icon className="size-[13px]" />}
-            <span>{page.id === 'home' ? 'Home' : page.label}</span>
+            <span>{page.shortLabel}</span>
           </button>
         )
       })}
@@ -86,19 +114,46 @@ function PageQuickTabs({ activePage, onSelectPage }) {
   )
 }
 
-export function HomeView({ activePage, onChangePage, onToast }) {
+const SAMPLE_FRIEND_NAMES = [
+  'Adaeze O.',
+  'Chidi K.',
+  'Sarah M.',
+  'David T.',
+  'Kemi B.',
+  'Tunde A.',
+]
+
+export function HomeView({ activePage, onChangePage, onToast, user }) {
   const [balance, setBalance] = useState(1.0) // +1.00 USDT welcome bonus
   const [playPasses, setPlayPasses] = useState(1)
   const [freePassClaimed, setFreePassClaimed] = useState(false)
   const [completedTasks, setCompletedTasks] = useState([])
   const [dollarDropExpanded, setDollarDropExpanded] = useState(true)
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false)
-  const [activeSheet, setActiveSheet] = useState(null) // null | 'tasks' | 'game' | 'bookmark'
+  // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats'
+  const [activeSheet, setActiveSheet] = useState(null)
   const [bookmarks, setBookmarks] = useState([
     { id: 'default-games', name: 'Dollar Drop', command: '/games' },
   ])
+  const [friends, setFriends] = useState([])
+  const [accruedMoney, setAccruedMoney] = useState(0.14)
+  const [totalMoneyClaimed, setTotalMoneyClaimed] = useState(0)
+  const [claimHistory, setClaimHistory] = useState([
+    {
+      id: 'init-1',
+      amount: 0.25,
+      status: 'Settled',
+      time: 'Today, 09:12 AM',
+    },
+  ])
   const [extraMessages, setExtraMessages] = useState({})
   const scrollRef = useRef(null)
+
+  const referralCode = (user?.nickname || 'john')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 10)
+  const referralLink = `https://moneibolt.app/r/${referralCode || 'member'}`
 
   useEffect(() => {
     scrollRef.current?.scrollTo({
@@ -128,22 +183,12 @@ export function HomeView({ activePage, onChangePage, onToast }) {
       onChangePage('tasks')
       return
     }
-    if (cmd === '/airdrop') {
-      onChangePage('tasks')
-      setActiveSheet('tasks')
+    if (cmd === '/invite' || cmd === 'invite') {
+      onChangePage('invite')
       return
     }
-    if (cmd === '/invite') {
-      appendExtra(activePage, {
-        id: `u-${Date.now()}`,
-        from: 'user',
-        text: '/invite',
-      })
-      appendExtra(activePage, {
-        id: `b-${Date.now() + 1}`,
-        from: 'bot',
-        text: 'Share your invite link with friends to earn +1 Play Pass and +5 USDT bonus credits when 5 friends join.',
-      })
+    if (cmd === '/airdrop' || cmd === 'airdrop') {
+      onChangePage('airdrop')
       return
     }
 
@@ -155,7 +200,7 @@ export function HomeView({ activePage, onChangePage, onToast }) {
     appendExtra(activePage, {
       id: `b-${Date.now() + 1}`,
       from: 'bot',
-      text: 'Try /balance, /games, or /tasks to explore your campaign rewards.',
+      text: 'Try /balance, /games, /tasks, /invite, or /airdrop to explore everything.',
     })
   }
 
@@ -179,12 +224,49 @@ export function HomeView({ activePage, onChangePage, onToast }) {
   function handleFinishGame(reward, score) {
     setPlayPasses((p) => Math.max(0, p - 1))
     setBalance((b) => Number((b + reward).toFixed(2)))
-    onToast(`Earned +${reward} USDT (${score} taps)`)
+    onToast(`Earned +${reward.toFixed(2)} USDT (${score} pts)`)
   }
 
   function handleAddBookmark(bookmark) {
     setBookmarks((prev) => [bookmark, ...prev])
     onToast(`Saved bookmark ${bookmark.command}`)
+  }
+
+  function handleSimulateInvite() {
+    const name =
+      SAMPLE_FRIEND_NAMES[friends.length % SAMPLE_FRIEND_NAMES.length]
+    const nextFriend = {
+      id: `f-${Date.now()}`,
+      name,
+      joinedAt: 'Just now',
+    }
+    setFriends((prev) => [nextFriend, ...prev])
+    setPlayPasses((p) => p + 1)
+    onToast(`${name} joined via your link (+1 Play Pass)`)
+  }
+
+  function handleClaimMoney(amount) {
+    const nowLabel = new Date().toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+    setAccruedMoney(0)
+    setTotalMoneyClaimed((t) => Number((t + amount).toFixed(3)))
+    setClaimHistory((prev) => [
+      {
+        id: `c-${Date.now()}`,
+        amount,
+        status: 'Pending',
+        time: `Today, ${nowLabel}`,
+      },
+      ...prev,
+    ])
+    onToast(`Claimed +${amount.toFixed(2)} MONEY`)
+  }
+
+  function handleWatchAdReward() {
+    setPlayPasses((p) => p + 1)
+    onToast('Ad complete! +1 Play Pass added')
   }
 
   const pageExtras = extraMessages[activePage] || []
@@ -197,7 +279,7 @@ export function HomeView({ activePage, onChangePage, onToast }) {
       {/* Scrollable chat canvas */}
       <main
         ref={scrollRef}
-        className="flex-1 overflow-x-hidden overflow-y-auto px-3 pt-4 pb-5 sm:px-5 md:px-6 md:pt-5 lg:px-8"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 pt-4 pb-5 sm:px-5 md:px-6 md:pt-5 lg:px-8"
       >
         <div
           key={activePage}
@@ -402,6 +484,89 @@ export function HomeView({ activePage, onChangePage, onToast }) {
             </>
           )}
 
+          {/* PAGE 4: INVITE FRIENDS (263:1261) */}
+          {activePage === 'invite' && (
+            <>
+              <UserMessageBubble text="/invite" timestamp="9:45 AM" delay={30} />
+
+              <BotMessageBubble
+                timestamp="9:45 AM"
+                delay={140}
+                actions={[
+                  {
+                    label: 'Invite Friends',
+                    onClick: () => setActiveSheet('friends'),
+                  },
+                ]}
+              >
+                <p className="px-3 text-[13px] leading-[1.52] text-white">
+                  Invite friends to earn play passes. You will receive{' '}
+                  <span className="font-semibold text-brand">+1 Play Pass</span>{' '}
+                  for each friend who joins successfully through your invite
+                  link.
+                </p>
+                <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12px]">
+                  <span className="text-muted">Friends joined</span>
+                  <span className="font-semibold text-white">
+                    {friends.length} {friends.length === 1 ? 'Friend' : 'Friends'}
+                  </span>
+                </div>
+              </BotMessageBubble>
+            </>
+          )}
+
+          {/* PAGE 5: $MONEY AIRDROP (288:317) */}
+          {activePage === 'airdrop' && (
+            <>
+              <UserMessageBubble text="/airdrop" timestamp="9:46 AM" delay={30} />
+
+              <BotMessageBubble
+                timestamp="9:46 AM"
+                delay={140}
+                actions={[
+                  {
+                    label: 'Claim $MONEY',
+                    onClick: () => setActiveSheet('claim'),
+                  },
+                  {
+                    label: 'Stats',
+                    onClick: () => setActiveSheet('stats'),
+                  },
+                  {
+                    label: 'Hub',
+                    onClick: () => onToast('Opening MoneiBolt Hub (preview)'),
+                  },
+                  {
+                    label: 'Read Whitepaper',
+                    onClick: () =>
+                      onToast('Opening $MONEY Whitepaper (preview)'),
+                  },
+                ]}
+              >
+                <div className="mx-3 mt-1 mb-2.5 flex flex-col items-center justify-center gap-2 rounded-[12px] bg-gradient-to-b from-[#1a3316] to-[#111510] py-5">
+                  <img
+                    src={moneiboltLogo}
+                    alt=""
+                    width="54"
+                    height="54"
+                    className="animate-float size-[54px] rounded-full object-cover shadow-[0_0_24px_rgba(41,167,25,0.45)]"
+                  />
+                  <span className="rounded-full bg-brand/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8bf57f]">
+                    $MONEY • SOLANA
+                  </span>
+                </div>
+                <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+                  <span className="font-semibold text-white">
+                    $MONEY is Live on Solana.
+                  </span>{' '}
+                  $MONEY is the native utility token of Moniebolt, an AI
+                  chat-based wallet. It is used to unlock services and reduce
+                  fees. Claim and use it across the Moniebolt ecosystem.
+                </p>
+              </BotMessageBubble>
+            </>
+          )}
+
           {/* Extra dynamic messages typed by the user */}
           {pageExtras.map((msg) =>
             msg.from === 'user' ? (
@@ -431,10 +596,19 @@ export function HomeView({ activePage, onChangePage, onToast }) {
         isMenuOpen={isCommandMenuOpen}
         onToggleMenu={() => setIsCommandMenuOpen((prev) => !prev)}
         onSend={handleCommand}
+        onFocus={() => {
+          setIsCommandMenuOpen(false)
+          window.setTimeout(() => {
+            scrollRef.current?.scrollTo({
+              top: scrollRef.current.scrollHeight,
+              behavior: 'smooth',
+            })
+          }, 180)
+        }}
         onToast={onToast}
       />
 
-      {/* Interactive sheets triggered from the 3 pages */}
+      {/* Interactive sheets & full-screen experiences */}
       {activeSheet === 'tasks' && (
         <TasksSheet
           completedIds={completedTasks}
@@ -448,8 +622,31 @@ export function HomeView({ activePage, onChangePage, onToast }) {
           playPasses={playPasses}
           freePassClaimed={freePassClaimed}
           onClaimFreePass={handleClaimFreePass}
-          onFinishGame={handleFinishGame}
-          onOpenTasks={() => setActiveSheet('tasks')}
+          onStartFullscreen={() => setActiveSheet('game-play')}
+          onOpenGetMore={() => setActiveSheet('get-more')}
+          onClose={() => setActiveSheet(null)}
+        />
+      )}
+
+      {activeSheet === 'get-more' && (
+        <GetMorePlayPassSheet
+          onBack={() => setActiveSheet('game')}
+          onClose={() => setActiveSheet(null)}
+          onGoAirdrop={() => {
+            setActiveSheet('claim')
+            onChangePage('airdrop')
+          }}
+          onGoInvite={() => {
+            setActiveSheet('friends')
+            onChangePage('invite')
+          }}
+          onWatchAd={handleWatchAdReward}
+        />
+      )}
+
+      {activeSheet === 'game-play' && (
+        <DropGameFullscreen
+          onFinish={handleFinishGame}
           onClose={() => setActiveSheet(null)}
         />
       )}
@@ -457,6 +654,34 @@ export function HomeView({ activePage, onChangePage, onToast }) {
       {activeSheet === 'bookmark' && (
         <AddBookmarkSheet
           onAdd={handleAddBookmark}
+          onClose={() => setActiveSheet(null)}
+        />
+      )}
+
+      {activeSheet === 'friends' && (
+        <InviteFriendsSheet
+          friends={friends}
+          referralLink={referralLink}
+          onSimulateInvite={handleSimulateInvite}
+          onCopyLink={() => onToast('Invite link copied!')}
+          onClose={() => setActiveSheet(null)}
+        />
+      )}
+
+      {activeSheet === 'claim' && (
+        <MoneyClaimSheet
+          accruedMoney={accruedMoney}
+          setAccruedMoney={setAccruedMoney}
+          claimHistory={claimHistory}
+          onClaim={handleClaimMoney}
+          onClose={() => setActiveSheet(null)}
+        />
+      )}
+
+      {activeSheet === 'stats' && (
+        <StatsSheet
+          totalClaimed={totalMoneyClaimed}
+          onToast={onToast}
           onClose={() => setActiveSheet(null)}
         />
       )}

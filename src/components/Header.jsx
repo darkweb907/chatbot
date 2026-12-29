@@ -10,6 +10,7 @@ export function Header({
   onMenuSelect,
   currentUser,
   activePage = 'home',
+  onOpenProfile,
   onLogout,
 }) {
   const activeMeta =
@@ -27,8 +28,11 @@ export function Header({
         {currentUser ? (
           <>
             {/* Mobile signed-in user pill matching Figma (99:268) */}
-            <div
-              className="inline-flex min-w-0 items-center gap-2 rounded-[22px] bg-surface py-1 pl-1 pr-3.5 md:hidden"
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              aria-label="Open profile"
+              className="inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-[22px] bg-surface py-1 pl-1 pr-3.5 transition-all hover:bg-surface-hover active:scale-95 md:hidden"
               data-node-id="99:268"
               data-name="User profile"
             >
@@ -38,7 +42,7 @@ export function Header({
               <span className="truncate text-[15px] font-bold leading-[1.3] text-white sm:text-[16px]">
                 {displayName}
               </span>
-            </div>
+            </button>
 
             {/* Desktop active view header */}
             <div className="hidden min-w-0 items-center gap-3 md:flex">
