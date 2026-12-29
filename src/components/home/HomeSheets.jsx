@@ -149,7 +149,7 @@ export function DropGameSheet({
 
 export function AddBookmarkSheet({ onAdd, onClose }) {
   const [name, setName] = useState('Dollar Drop')
-  const [command, setCommand] = useState('/earnings')
+  const [command, setCommand] = useState('/dollardrop')
   const [error, setError] = useState('')
 
   function handleSubmit(e) {
@@ -206,7 +206,7 @@ export function AddBookmarkSheet({ onAdd, onClose }) {
               setCommand(e.target.value)
               if (error) setError('')
             }}
-            placeholder="/earnings"
+            placeholder="/dollardrop"
             className="h-[45px] w-full rounded-[12px] bg-surface px-3 text-[14px] text-white outline-none placeholder:text-placeholder focus:ring-1 focus:ring-brand"
           />
         </div>

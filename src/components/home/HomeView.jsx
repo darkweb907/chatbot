@@ -101,7 +101,7 @@ export function HomeView({
   // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats'
   const [activeSheet, setActiveSheet] = useState(null)
   const [bookmarks, setBookmarks] = useState([
-    { id: 'default-games', name: 'Dollar Drop', command: '/games' },
+    { id: 'default-games', name: 'Dollar Drop', command: '/dollardrop' },
   ])
   const [friends, setFriends] = useState([])
   const [accruedMoney, setAccruedMoney] = useState(0.14)
@@ -184,10 +184,14 @@ export function HomeView({
         appendExchange(clean, { type: 'airdrop' })
         return
       }
-      if (cmd === '/dollar-drop' || cmd === 'dollar drop') {
+      if (
+        cmd === '/dollardrop' ||
+        cmd === '/dollar-drop' ||
+        cmd === 'dollar drop'
+      ) {
         onChangePage?.('games')
         appendExchange(
-          'Dollar Drop',
+          '/dollardrop',
           { type: 'dollar-drop' },
           {
             sender: 'MoneiBolt',
@@ -199,7 +203,7 @@ export function HomeView({
 
       appendExchange(clean, {
         type: 'bot-text',
-        text: 'Try /balance, /games, /tasks, /invite, or /airdrop to explore everything.',
+        text: 'Try /balance, /games, /dollardrop, /tasks, /invite, or /airdrop to explore everything.',
       })
     },
     [appendExchange, onChangePage]
