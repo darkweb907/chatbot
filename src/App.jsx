@@ -103,7 +103,7 @@ function App() {
           />
         ) : (
           <>
-            <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-6 md:px-8">
+            <main className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-6 sm:px-6 md:px-8">
               <CampaignCard />
             </main>
 
