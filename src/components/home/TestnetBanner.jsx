@@ -1,13 +1,28 @@
-import { InfoCircleIcon } from './HomeIcons'
+function ExclamationBadge({ className = 'size-[11px]' }) {
+  return (
+    <svg
+      className={className}
+      width="11"
+      height="11"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="8" cy="8" r="7.5" fill="#d99f26" />
+      <rect x="7.1" y="3.7" width="1.8" height="5.4" rx="0.9" fill="#1c1c1e" />
+      <circle cx="8" cy="11.4" r="1.05" fill="#1c1c1e" />
+    </svg>
+  )
+}
 
 export function TestnetBanner() {
   return (
     <div
-      className="animate-fade-down mx-auto flex w-full max-w-[360px] items-start gap-[7px] rounded-[12px] border border-white/6 bg-surface/90 px-[11px] py-[8px] text-[11px] leading-[1.45] text-secondary shadow-sm backdrop-blur-sm sm:max-w-[440px] md:max-w-[500px] md:px-4 md:py-2.5 md:text-[12px]"
+      className="animate-fade-down mx-auto flex w-fit max-w-[307px] items-start gap-[4px] rounded-[10px] bg-[#1c1c1e] px-[10px] py-[7px] text-center text-[10.5px] leading-[1.42] text-[#d99f26]"
       data-node-id="107:325"
       data-name="Banner label"
     >
-      <InfoCircleIcon className="mt-[2px] size-[13px] shrink-0 text-brand" />
+      <ExclamationBadge className="mt-[2px] size-[11px] shrink-0" />
       <p>
         You’re on the Moniebolt Testnet. Your balance reflects campaign rewards
         earned from our games and tasks. Full platform features will be

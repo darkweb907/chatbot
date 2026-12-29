@@ -68,7 +68,7 @@ export function BotMessageBubble({
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
         <div className="relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
-          <div className="flex h-[30px] items-center gap-1.5 px-[10px]">
+          <div className="flex h-[30px] items-center gap-[2px] px-[10px]">
             <span className="text-[12.5px] font-semibold leading-tight text-brand sm:text-[13px]">
               {sender}
             </span>
@@ -124,7 +124,7 @@ export function UserMessageBubble({
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-[2px]">
                   <span className="text-[11px] font-semibold text-[#8bf57f]">
                     {replyTo.sender || 'MoneiBolt'}
                   </span>
