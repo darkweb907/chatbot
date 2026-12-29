@@ -49,7 +49,7 @@ export function BotMessageBubble({
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`animate-msg-left flex items-end justify-start gap-3 pl-0.5 ${className}`}
+      className={`animate-msg-left flex max-w-[80%] items-end justify-start gap-3 self-start pl-0.5 sm:max-w-[74%] md:max-w-[72%] lg:max-w-[64%] ${className}`}
     >
       <img
         src={avatar || moneiboltLogo}
@@ -60,7 +60,7 @@ export function BotMessageBubble({
       />
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
-      <div className="relative min-w-0 w-fit max-w-[calc(100%-46px)] drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[440px]">
+      <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
         <div className="relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
           <div className="flex items-center gap-1.5 px-3 pt-2.5 pb-1">
             <span className="text-[12.5px] font-semibold leading-tight text-brand sm:text-[13px]">
@@ -110,10 +110,10 @@ export function UserMessageBubble({
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className="animate-msg-right flex justify-end pr-[6px]"
+      className="animate-msg-right flex w-full justify-end self-end pr-[6px]"
     >
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
-      <div className="relative w-fit max-w-[82%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[300px] md:max-w-[360px]">
+      <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[62%] lg:max-w-[56%]">
         <div className="relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
@@ -135,7 +135,7 @@ export function UserMessageBubble({
           )}
 
           <div className="flex items-end gap-3">
-            <p className="break-words text-[13px] leading-[1.4] text-white sm:text-[13.5px]">
+            <p className="min-w-0 break-words text-[13px] leading-[1.4] text-white sm:text-[13.5px]">
               {text}
             </p>
             <span className="flex shrink-0 items-center gap-1 text-[10px] leading-none text-white/75">
