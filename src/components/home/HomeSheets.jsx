@@ -2,9 +2,10 @@ import { useState } from 'react'
 import socialX from '../../assets/figma/social-x.png'
 import socialTelegram from '../../assets/figma/social-telegram.png'
 import socialYoutube from '../../assets/figma/social-youtube.png'
+import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { CheckIcon } from '../Icons'
-import { DollarDropIcon, TicketIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
+import { TicketIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
@@ -94,7 +95,13 @@ export function DropGameSheet({
       <div className="flex flex-col gap-3">
         <div className="overflow-hidden rounded-[16px] border border-white/8 bg-surface">
           <div className="flex flex-col items-center gap-3 p-5">
-            <DollarDropIcon className="animate-float size-[82px]" />
+            <img
+              src={dollarDropImg}
+              alt="Dollar Drop"
+              width="90"
+              height="90"
+              className="animate-float block size-[90px] object-contain"
+            />
             <div className="flex w-full items-center justify-between pt-1">
               <div>
                 <p className="text-[16px] font-semibold text-white">

@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
+import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
 import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
-import { DollarDropIcon, RocketIcon } from './HomeIcons'
+import { RocketIcon } from './HomeIcons'
 import { AddBookmarkSheet, DropGameSheet, TasksSheet } from './HomeSheets'
 import {
   GetMorePlayPassSheet,
@@ -433,7 +434,15 @@ export function HomeView({
             key={msg.id}
             sender="Dollar Drop"
             avatar={
-              <DollarDropIcon className="mb-[2px] block size-[24px] shrink-0" />
+              <span className="mb-[2px] flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
+                <img
+                  src={dollarDropImg}
+                  alt=""
+                  width="20"
+                  height="20"
+                  className="block size-[20px] object-contain"
+                />
+              </span>
             }
             timestamp={msg.timestamp}
             actions={[
@@ -445,7 +454,13 @@ export function HomeView({
             ]}
           >
             <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
-              <DollarDropIcon className="animate-float size-[90px]" />
+              <img
+                src={dollarDropImg}
+                alt="Dollar Drop"
+                width="90"
+                height="90"
+                className="animate-float block size-[90px] object-contain"
+              />
             </div>
             <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
               The Dollar Drop Game Challenge (Campaign) is a free promotional
@@ -500,8 +515,8 @@ export function HomeView({
           >
             <p className="px-3 text-[13px] leading-[1.52] text-white">
               Invite friends to earn play passes. You will receive{' '}
-              <span className="font-semibold text-brand">+1 Play Pass</span> for
-              each friend who joins successfully through your invite link.
+              <span className="font-semibold text-brand">+1 🎟 play pass</span>{' '}
+              for each friend who joins successfully through your invite link.
             </p>
             <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12px]">
               <span className="text-muted">Friends joined</span>

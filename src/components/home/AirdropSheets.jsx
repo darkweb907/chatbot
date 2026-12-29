@@ -162,12 +162,13 @@ export function MoneyClaimSheet({
               How daily claims work
             </h3>
             <p className="text-secondary">
-              Every 24 hours, a fresh $MONEY allocation becomes available to
+              Every 24 hours, a fresh MONEY allocation becomes available to
               eligible users. Claim it within the window and it’s credited
               directly to your connected Solana wallet. You pay the on-chain
-              network fee in SOL each time you claim, keeping the claim process
-              fair. Miss the window and that day’s allocation expires and is not
-              carried over.
+              network fee in SOL each time you claim, the fee goes to the Solana
+              network, and it keeps the claim process fair by deterring bots and
+              farming. Miss the window and that day’s allocation expires and is
+              not carried over.
             </p>
           </div>
           <div>
@@ -175,12 +176,18 @@ export function MoneyClaimSheet({
               Pre-listing utility
             </h3>
             <p className="text-secondary">
-              $MONEY is the utility token for MonieBolt, used to unlock services
-              and reduce fees. Before $MONEY is listed and a market price is
-              established, MonieBolt accepts $MONEY for services at an
+              MONEY is the utility token for MonieBolt, used to unlock services
+              and reduce fees. Before MONEY is listed and a market price is
+              established, MonieBolt accepts MONEY for services at an
               introductory rate of 1 MONEY per $25 of services. This is an
-              introductory acceptance rate, not a token price or valuation. When
-              $MONEY is listed, fee discounts (up to 50%) take effect.
+              introductory acceptance rate for using MONEY on MonieBolt, it is
+              not a token price, not a valuation, and not a promise of future
+              value. MonieBolt may change or withdraw this rate at any time with
+              notice. If and when MONEY is listed and a market price is
+              established, services will be settled at the market price of
+              MONEY, and MONEY fee discounts (up to 50%) will take effect. MONEY
+              is not an investment; no return or profit is promised. You may
+              read our whitepaper for more info.
             </p>
           </div>
         </div>

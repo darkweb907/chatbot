@@ -1,29 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
+import bombDropImg from '../../assets/figma/bomb-drop.png'
 import closeIcon from '../../assets/figma/close-icon.svg'
+import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import { Wallpaper } from '../Wallpaper'
-import { DollarDropIcon } from './HomeIcons'
 
-function createToken(id) {
+function createDropItem(id, forceType) {
+  const isBomb = forceType ? forceType === 'bomb' : Math.random() < 0.22
   return {
     id,
-    left: 10 + Math.random() * 80, // percent
-    duration: 3.2 + Math.random() * 2.2, // seconds
+    type: isBomb ? 'bomb' : 'dollar',
+    left: 12 + Math.random() * 76, // percent inside viewport
+    duration: isBomb ? 3.0 + Math.random() * 1.4 : 3.2 + Math.random() * 1.8,
     delay: 0,
-    size: 52 + Math.floor(Math.random() * 16), // px
-    bonus: Math.random() < 0.15, // golden/double point token
   }
 }
 
 export function DropGameFullscreen({ onFinish, onClose }) {
   const [timeLeft, setTimeLeft] = useState(30)
   const [score, setScore] = useState(0)
+  const [bombsHit, setBombsHit] = useState(0)
   const [finished, setFinished] = useState(false)
   const [lastReward, setLastReward] = useState(0)
-  const [tokens, setTokens] = useState(() => [
-    createToken(1),
-    createToken(2),
-    createToken(3),
-    createToken(4),
+  const [isShaking, setIsShaking] = useState(false)
+  const [flashKey, setFlashKey] = useState(0)
+  const shakeTimerRef = useRef(null)
+  const [items, setItems] = useState(() => [
+    createDropItem(1, 'dollar'),
+    createDropItem(2, 'dollar'),
+    createDropItem(3, 'dollar'),
+    createDropItem(4, 'bomb'),
   ])
   const [bursts, setBursts] = useState([])
 
@@ -36,7 +41,13 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     finishRef.current = onFinish
   }, [onFinish])
 
-  // Countdown timer
+  useEffect(() => {
+    return () => {
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current)
+    }
+  }, [])
+
+  // 30-second countdown timer (Figma: 00:30)
   useEffect(() => {
     if (finished) return
     const timer = window.setInterval(() => {
@@ -61,35 +72,65 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     return () => window.clearInterval(timer)
   }, [finished])
 
-  // Continuous token spawning
+  // Continuous spawning of $ coins and occasional red parachute bombs
   useEffect(() => {
     if (finished) return
     const spawner = window.setInterval(() => {
       const id = nextIdRef.current++
-      setTokens((prev) => [...prev.slice(-10), createToken(id)])
-    }, 700)
+      setItems((prev) => [...prev.slice(-11), createDropItem(id)])
+    }, 680)
     return () => window.clearInterval(spawner)
   }, [finished])
 
-  function handleTapToken(token, e) {
+  function handleTapItem(item, e) {
     if (finished) return
-    const pts = token.bonus ? 2 : 1
-    scoreRef.current += pts
+
+    // Remove tapped parachute immediately
+    setItems((prev) => prev.filter((t) => t.id !== item.id))
+
+    const isBomb = item.type === 'bomb'
+    if (isBomb) {
+      const penalty = Math.min(3, scoreRef.current)
+      scoreRef.current = Math.max(0, scoreRef.current - 3)
+      setScore(scoreRef.current)
+      setBombsHit((b) => b + 1)
+      setFlashKey((k) => k + 1)
+      setIsShaking(false)
+      window.requestAnimationFrame(() => {
+        setIsShaking(true)
+        if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current)
+        shakeTimerRef.current = window.setTimeout(() => setIsShaking(false), 380)
+      })
+
+      const burstId = `b-${Date.now()}-${Math.random()}`
+      setBursts((prev) => [
+        ...prev.slice(-6),
+        {
+          id: burstId,
+          x: e.clientX,
+          y: e.clientY,
+          label: penalty > 0 ? `-${penalty}` : 'BOOM!',
+          isBomb: true,
+        },
+      ])
+      window.setTimeout(() => {
+        setBursts((prev) => prev.filter((b) => b.id !== burstId))
+      }, 650)
+      return
+    }
+
+    scoreRef.current += 1
     setScore(scoreRef.current)
 
-    // Remove tapped token immediately
-    setTokens((prev) => prev.filter((t) => t.id !== token.id))
-
-    // Spawn floating +1 / +2 burst
-    const burstId = `b-${Date.now()}-${Math.random()}`
+    const burstId = `d-${Date.now()}-${Math.random()}`
     setBursts((prev) => [
       ...prev.slice(-6),
       {
         id: burstId,
         x: e.clientX,
         y: e.clientY,
-        label: `+${pts}`,
-        bonus: token.bonus,
+        label: '+1',
+        isBomb: false,
       },
     ])
     window.setTimeout(() => {
@@ -101,7 +142,9 @@ export function DropGameFullscreen({ onFinish, onClose }) {
 
   return (
     <div
-      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-50 flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none"
+      className={`animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-50 flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none ${
+        isShaking ? 'animate-shake' : ''
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="Dollar Drop Game"
@@ -109,76 +152,92 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     >
       <Wallpaper />
 
-      {/* Top HUD matching Figma (307:533) */}
-      <div className="relative z-20 flex items-center justify-between px-4 pt-[max(14px,env(safe-area-inset-top))] pb-3 sm:px-6">
-        <div className="inline-flex h-[44px] min-w-[74px] items-center justify-center rounded-full border border-white/10 bg-surface/90 px-4 text-[15px] font-bold tracking-wider text-white backdrop-blur-md">
+      {/* Brief red flash overlay when tapping a bomb */}
+      {flashKey > 0 && (
+        <div
+          key={flashKey}
+          className="animate-bomb-flash pointer-events-none fixed inset-0 z-30 bg-[#e11d48]/45"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Top HUD matching Figma (307:533): pill timer left, score right */}
+      <div className="relative z-20 flex items-center justify-between px-3 pt-[max(14px,env(safe-area-inset-top))] pb-3 sm:px-6">
+        <div className="inline-flex h-[43px] min-w-[68px] items-center justify-center rounded-full bg-[#1c1c1e] px-3.5 text-[14.5px] font-semibold tracking-wide text-white tabular-nums">
           {formattedTime}
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex flex-col items-end">
-            <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
-              Score
-            </span>
-            <span
-              key={score}
-              className="animate-pop text-[28px] font-bold leading-none text-brand"
-            >
-              {score}
-            </span>
-          </div>
+          <span
+            key={score}
+            className="animate-pop text-[28px] font-bold leading-none text-white tabular-nums"
+          >
+            {score}
+          </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close game"
-            className="inline-flex size-[36px] cursor-pointer items-center justify-center rounded-full bg-surface/90 transition-all hover:bg-surface-hover active:scale-90"
+            className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full bg-[#1c1c1e] transition-all hover:bg-surface-hover active:scale-90"
           >
             <img src={closeIcon} alt="" width="18" height="18" />
           </button>
         </div>
       </div>
 
-      {/* Falling tokens play area */}
+      {/* Falling parachutes play area */}
       <div className="relative z-10 flex-1 overflow-hidden">
         {!finished &&
-          tokens.map((token) => (
+          items.map((item) => (
             <button
-              key={token.id}
+              key={item.id}
               type="button"
-              onClick={(e) => handleTapToken(token, e)}
-              aria-label={token.bonus ? 'Tap bonus token' : 'Tap dollar token'}
+              onClick={(e) => handleTapItem(item, e)}
+              aria-label={
+                item.type === 'bomb'
+                  ? 'Avoid bomb parachute'
+                  : 'Tap dollar parachute'
+              }
               style={{
-                left: `${token.left}%`,
+                left: `${item.left}%`,
                 top: 0,
-                animation: `token-fall ${token.duration}s linear ${token.delay}s forwards`,
+                animation: `token-fall ${item.duration}s linear ${item.delay}s forwards`,
               }}
               className="absolute -translate-x-1/2 cursor-pointer touch-manipulation bg-transparent p-1 transition-transform active:scale-75"
             >
-              <div
-                className={
-                  token.bonus
-                    ? 'rounded-full ring-2 ring-[#fbbf24] shadow-[0_0_24px_rgba(251,191,36,0.75)]'
-                    : 'drop-shadow-[0_0_16px_rgba(41,167,25,0.55)]'
-                }
-              >
-                <DollarDropIcon
-                  className="pointer-events-none block"
-                  style={{ width: token.size, height: token.size }}
+              {item.type === 'bomb' ? (
+                <img
+                  src={bombDropImg}
+                  alt=""
+                  width="48"
+                  height="65"
+                  draggable={false}
+                  className="pointer-events-none block h-[65px] w-[48px] object-contain drop-shadow-[0_6px_16px_rgba(225,29,72,0.5)]"
                 />
-              </div>
-              {token.bonus && (
-                <span className="absolute -top-1 -right-1 rounded-full bg-[#fbbf24] px-1.5 py-0.5 text-[10px] font-bold text-black">
-                  2x
-                </span>
+              ) : (
+                <img
+                  src={dollarDropImg}
+                  alt=""
+                  width="64"
+                  height="64"
+                  draggable={false}
+                  className="pointer-events-none block size-[64px] object-contain drop-shadow-[0_6px_16px_rgba(41,167,25,0.45)]"
+                />
               )}
             </button>
           ))}
 
         {/* Finished summary card */}
         {finished && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/55 px-4 backdrop-blur-xs">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/60 px-4 backdrop-blur-xs">
             <div className="animate-scale-in flex w-full max-w-[360px] flex-col items-center gap-4 rounded-[22px] border border-white/10 bg-surface/95 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.8)]">
-              <DollarDropIcon className="animate-float size-[74px]" />
+              <img
+                src={dollarDropImg}
+                alt="Dollar Drop"
+                width="84"
+                height="84"
+                className="animate-float block size-[84px] object-contain"
+              />
               <div>
                 <h2 className="text-[22px] font-bold text-white">Time’s Up!</h2>
                 <p className="mt-1.5 text-[14px] leading-[1.5] text-secondary">
@@ -190,6 +249,11 @@ export function DropGameFullscreen({ onFinish, onClose }) {
                   </span>{' '}
                   credits.
                 </p>
+                {bombsHit > 0 && (
+                  <p className="mt-1 text-[12px] text-[#ff6b6b]">
+                    Bombs hit: {bombsHit} (-{bombsHit * 3} pts)
+                  </p>
+                )}
               </div>
               <button
                 type="button"
@@ -209,7 +273,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
           key={burst.id}
           style={{ left: burst.x, top: burst.y }}
           className={`animate-burst pointer-events-none fixed z-50 text-[22px] font-extrabold drop-shadow-lg ${
-            burst.bonus ? 'text-[#fbbf24]' : 'text-[#8bf57f]'
+            burst.isBomb ? 'text-[#ff4d6d]' : 'text-[#8bf57f]'
           }`}
         >
           {burst.label}
