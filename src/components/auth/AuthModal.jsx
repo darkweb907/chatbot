@@ -76,30 +76,18 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
 
   function handleLoginComplete() {
     const cleanEmail = email.trim()
-    onAuthSuccess({
-      email: cleanEmail,
-      nickname: nickname.trim() || cleanEmail.split('@')[0],
-    })
-    setSuccessInfo({
-      title: 'Welcome back!',
-      message: `You are now signed in as ${cleanEmail}.`,
-      buttonLabel: 'Continue',
-      onAction: handleClose,
-    })
-    pushStep('success')
+    const displayName = nickname.trim() || cleanEmail.split('@')[0]
+    onAuthSuccess({ email: cleanEmail, nickname: displayName })
+    onToast(`Welcome back, ${displayName}!`)
+    handleClose()
   }
 
   function handleRegisterVerified() {
     const cleanEmail = email.trim()
     const cleanNickname = nickname.trim()
     onAuthSuccess({ email: cleanEmail, nickname: cleanNickname })
-    setSuccessInfo({
-      title: 'Account created',
-      message: `Welcome to Moniebolt, ${cleanNickname}! Your email (${cleanEmail}) has been verified.`,
-      buttonLabel: 'Done',
-      onAction: handleClose,
-    })
-    pushStep('success')
+    onToast(`Welcome to Moniebolt, ${cleanNickname}!`)
+    handleClose()
   }
 
   function handleResetComplete() {
@@ -159,7 +147,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
           type="button"
           onClick={handleClose}
           aria-label="Close dialog"
-          className="absolute top-4 right-3.5 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface transition-colors duration-150 hover:bg-[#2c2c2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-5"
+          className="absolute top-4 right-3.5 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[22px] bg-surface transition-all duration-150 hover:bg-[#2c2c2e] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-5"
         >
           <img
             className="block shrink-0"
@@ -170,6 +158,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
           />
         </button>
 
+        <div key={step} className="animate-step-in">
         {step === 'login' && (
           <LoginStep
             email={email}
@@ -322,6 +311,7 @@ export function AuthModal({ onClose, onAuthSuccess, onToast }) {
         {step === 'success' && successInfo && (
           <AuthSuccessStep {...successInfo} />
         )}
+        </div>
       </div>
     </div>
   )

@@ -1,16 +1,44 @@
 import { useState } from 'react'
 import moneiboltLogo from '../assets/figma/moneibolt-logo.png'
+import { GamepadIcon, HomeIcon, TasksIcon, WalletIcon } from './home/HomeIcons'
+import { HOME_PAGES } from './home/HomeView'
 
-export function DesktopSidebar({ onOpenLogin, currentUser }) {
+const PAGE_ICONS = {
+  home: HomeIcon,
+  balance: WalletIcon,
+  games: GamepadIcon,
+  tasks: TasksIcon,
+}
+
+export function DesktopSidebar({
+  onOpenLogin,
+  currentUser,
+  activePage = 'home',
+  onSelectPage,
+  onLogout,
+}) {
   const [searchQuery, setSearchQuery] = useState('')
-
   const query = searchQuery.trim().toLowerCase()
-  const showChatRow =
+
+  const filteredPages = currentUser
+    ? HOME_PAGES.filter(
+        (page) =>
+          !query ||
+          page.label.toLowerCase().includes(query) ||
+          page.preview.toLowerCase().includes(query) ||
+          (page.command && page.command.toLowerCase().includes(query))
+      )
+    : []
+
+  const showLandingChat =
     !query || 'moneibolt'.includes(query) || 'campaign'.includes(query)
+
+  const displayName =
+    currentUser?.nickname || currentUser?.email?.split('@')[0] || 'Member'
 
   return (
     <aside
-      className="hidden md:flex md:w-[280px] lg:w-[320px] xl:w-[360px] shrink-0 flex-col border-r border-divider bg-sidebar"
+      className="hidden md:flex md:w-[270px] lg:w-[320px] xl:w-[350px] shrink-0 flex-col border-r border-divider bg-sidebar"
       aria-label="Navigation sidebar"
     >
       {/* Top search bar */}
@@ -37,39 +65,109 @@ export function DesktopSidebar({ onOpenLogin, currentUser }) {
 
       {/* Chats list */}
       <div className="flex flex-1 flex-col overflow-y-auto px-2 py-3">
-        {showChatRow ? (
-          <div>
-            <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-wider text-muted">
-              Chats
-            </p>
-            <div className="flex items-center gap-3 rounded-[14px] bg-surface px-3 py-2.5">
-              <div className="relative shrink-0">
-                <img
-                  className="block size-[44px] rounded-full object-cover"
-                  src={moneiboltLogo}
-                  alt=""
-                  width="44"
-                  height="44"
-                />
-                <span
-                  className="absolute right-0 bottom-0 size-[11px] rounded-full border-2 border-surface bg-brand"
-                  aria-hidden="true"
-                />
-              </div>
+        <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-wider text-muted">
+          Chats
+        </p>
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[14px] font-semibold text-white">
-                    MoneiBolt
-                  </span>
-                  <span className="shrink-0 text-[11px] font-medium text-brand">
-                    Live
-                  </span>
-                </div>
-                <p className="mt-0.5 truncate text-[12px] text-secondary">
-                  Moniebolt Campaign is Live
-                </p>
+        {currentUser ? (
+          filteredPages.length > 0 ? (
+            <div className="flex flex-col gap-1">
+              {filteredPages.map((page) => {
+                const isActive = activePage === page.id
+                const Icon = PAGE_ICONS[page.id]
+                return (
+                  <button
+                    key={page.id}
+                    type="button"
+                    onClick={() => onSelectPage?.(page.id)}
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-[14px] px-3 py-2.5 text-left transition-colors ${
+                      isActive
+                        ? 'bg-surface'
+                        : 'bg-transparent hover:bg-surface/60'
+                    }`}
+                  >
+                    <div className="relative shrink-0">
+                      {page.id === 'home' ? (
+                        <img
+                          className="block size-[42px] rounded-full object-cover"
+                          src={moneiboltLogo}
+                          alt=""
+                          width="42"
+                          height="42"
+                        />
+                      ) : (
+                        <span
+                          className={`flex size-[42px] items-center justify-center rounded-full ${
+                            isActive
+                              ? 'bg-brand text-white'
+                              : 'bg-surface text-brand'
+                          }`}
+                        >
+                          <Icon className="size-[19px]" />
+                        </span>
+                      )}
+                      {page.id === 'home' && (
+                        <span
+                          className="animate-pulse-dot absolute right-0 bottom-0 size-[10px] rounded-full border-2 border-sidebar bg-brand"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-[14px] font-semibold text-white">
+                          {page.id === 'home' ? 'MoneiBolt' : page.label}
+                        </span>
+                        <span
+                          className={`shrink-0 text-[11px] font-medium ${
+                            isActive ? 'text-brand' : 'text-muted'
+                          }`}
+                        >
+                          {page.command || 'Live'}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 truncate text-[12px] text-secondary">
+                        {page.preview}
+                      </p>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="px-3 py-4 text-[12px] text-muted">
+              No matches for “{searchQuery}”
+            </p>
+          )
+        ) : showLandingChat ? (
+          <div className="flex items-center gap-3 rounded-[14px] bg-surface px-3 py-2.5">
+            <div className="relative shrink-0">
+              <img
+                className="block size-[44px] rounded-full object-cover"
+                src={moneiboltLogo}
+                alt=""
+                width="44"
+                height="44"
+              />
+              <span
+                className="animate-pulse-dot absolute right-0 bottom-0 size-[11px] rounded-full border-2 border-surface bg-brand"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-[14px] font-semibold text-white">
+                  MoneiBolt
+                </span>
+                <span className="shrink-0 text-[11px] font-medium text-brand">
+                  Live
+                </span>
               </div>
+              <p className="mt-0.5 truncate text-[12px] text-secondary">
+                Moniebolt Campaign is Live
+              </p>
             </div>
           </div>
         ) : (
@@ -79,21 +177,30 @@ export function DesktopSidebar({ onOpenLogin, currentUser }) {
         )}
       </div>
 
-      {/* Sidebar footer CTA (or signed-in profile summary) */}
+      {/* Sidebar footer CTA (or signed-in profile summary + Log out) */}
       <div className="shrink-0 border-t border-divider p-3">
         {currentUser ? (
-          <div className="flex items-center justify-between rounded-[12px] bg-surface px-3 py-2.5">
-            <div className="min-w-0">
-              <p className="truncate text-[13px] font-semibold text-white">
-                {currentUser.nickname || 'Member'}
-              </p>
-              <p className="truncate text-[11px] text-muted">
-                {currentUser.email}
-              </p>
+          <div className="flex items-center justify-between gap-2 rounded-[12px] bg-surface px-3 py-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">
+                {displayName.charAt(0).toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold text-white">
+                  {displayName}
+                </p>
+                <p className="truncate text-[11px] text-muted">
+                  {currentUser.email}
+                </p>
+              </div>
             </div>
-            <span className="ml-2 shrink-0 rounded-full bg-brand/20 px-2 py-0.5 text-[10px] font-semibold text-brand">
-              Signed in
-            </span>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="shrink-0 cursor-pointer rounded-[8px] bg-white/8 px-2.5 py-1 text-[11.5px] font-medium text-secondary transition-colors hover:bg-white/15 hover:text-white"
+            >
+              Log out
+            </button>
           </div>
         ) : (
           <button

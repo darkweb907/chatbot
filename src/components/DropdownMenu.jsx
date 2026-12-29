@@ -20,7 +20,13 @@ const SOCIAL_MENU_ITEMS = [
   { id: 'youtube', label: 'Youtube', Icon: YouTubeIcon },
 ]
 
-export function DropdownMenu({ menuView, setMenuView, onSelect, className = '' }) {
+export function DropdownMenu({
+  menuView,
+  setMenuView,
+  onSelect,
+  onLogout,
+  className = '',
+}) {
   if (!menuView) return null
 
   const isSocialsOpen = menuView === 'socials'
@@ -92,6 +98,17 @@ export function DropdownMenu({ menuView, setMenuView, onSelect, className = '' }
           ))}
         </div>
       </div>
+
+      {onLogout && (
+        <button
+          type="button"
+          role="menuitem"
+          onClick={onLogout}
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-semibold leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
+        >
+          <span>Log out</span>
+        </button>
+      )}
     </div>
   )
 }
