@@ -22,7 +22,7 @@ export function ChatInputBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-30 flex shrink-0 items-center gap-2 px-3 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] sm:gap-2.5 md:border-t md:border-divider md:bg-sidebar/95 md:px-5 md:py-3 md:backdrop-blur"
+      className="relative z-30 flex shrink-0 items-center gap-2 bg-black/95 px-3 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] backdrop-blur-md sm:gap-2.5 md:border-t md:border-divider md:bg-sidebar/95 md:px-5 md:py-3"
       data-node-id="116:97"
       data-name="Input field"
     >

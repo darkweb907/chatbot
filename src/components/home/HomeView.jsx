@@ -286,9 +286,25 @@ export function HomeView({
   }
 
   function handleAddBookmark(bookmark) {
-    setBookmarks((prev) => [bookmark, ...prev])
+    const normalized = bookmark.command.trim().toLowerCase()
+    setBookmarks((prev) => [
+      bookmark,
+      ...prev.filter((bm) => bm.command.trim().toLowerCase() !== normalized),
+    ])
     onToast(`Saved bookmark ${bookmark.command}`)
   }
+
+  function handleRemoveBookmark(command) {
+    const target = command.trim().toLowerCase()
+    setBookmarks((prev) =>
+      prev.filter((bm) => bm.command.trim().toLowerCase() !== target)
+    )
+    onToast(`Removed ${command} from bookmarks`)
+  }
+
+  const isDollarDropBookmarked = bookmarks.some(
+    (bm) => bm.command.trim().toLowerCase() === '/dollardrop'
+  )
 
   function handleSimulateInvite() {
     const name =
@@ -471,10 +487,16 @@ export function HomeView({
             timestamp={msg.timestamp}
             actions={[
               { label: 'Play', onClick: () => setActiveSheet('game') },
-              {
-                label: 'Add Bookmark',
-                onClick: () => setActiveSheet('bookmark'),
-              },
+              isDollarDropBookmarked
+                ? {
+                    label: 'Remove Bookmark',
+                    danger: true,
+                    onClick: () => handleRemoveBookmark('/dollardrop'),
+                  }
+                : {
+                    label: 'Add Bookmark',
+                    onClick: () => setActiveSheet('bookmark'),
+                  },
             ]}
           >
             <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
@@ -578,10 +600,10 @@ export function HomeView({
                 className="animate-float block h-auto w-[84px] object-contain drop-shadow-[0_0_24px_rgba(41,167,25,0.45)]"
               />
             </div>
-            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
-              <span className="font-semibold text-white">
-                $MONEY is Live on Solana.
-              </span>{' '}
+            <h3 className="px-3 text-[14px] font-semibold leading-[1.4] text-white md:text-[15px]">
+              $MONEY is Live on Solana.
+            </h3>
+            <p className="mt-1 px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
               $MONEY is the native utility token of Moniebolt, an AI chat-based
               wallet. It is used to unlock services and reduce fees. Claim and
               use it across the Moniebolt ecosystem.
@@ -603,25 +625,26 @@ export function HomeView({
 
   return (
     <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-      {/* Single continuous scrollable chat canvas */}
-      <main
-        ref={scrollRef}
-        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
-      >
-        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6">
-          <TestnetBanner />
-          {messages.map((msg, idx) => renderMessage(msg, idx))}
-        </div>
-      </main>
+      {/* Chat canvas wrapper clips command drawer so it slides straight up from behind the input bar */}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <main
+          ref={scrollRef}
+          className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
+        >
+          <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6">
+            <TestnetBanner />
+            {messages.map((msg, idx) => renderMessage(msg, idx))}
+          </div>
+        </main>
 
-      {/* Command list menu overlay (116:265) */}
-      {isCommandMenuOpen && (
+        {/* Telegram-style command list drawer (116:265) */}
         <CommandMenu
+          isOpen={isCommandMenuOpen}
           bookmarks={bookmarks}
           onSelectCommand={handleCommand}
           onClose={() => setIsCommandMenuOpen(false)}
         />
-      )}
+      </div>
 
       {/* Bottom chat input bar (116:97) */}
       <ChatInputBar

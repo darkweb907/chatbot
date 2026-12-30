@@ -91,7 +91,9 @@ export function BotMessageBubble({
                   key={action.label}
                   type="button"
                   onClick={action.onClick}
-                  className="flex h-[41px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[13.5px] font-semibold text-brand transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
+                  className={`flex h-[41px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[13.5px] font-normal transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
+                    action.danger ? 'text-[#ff6b6b]' : 'text-brand'
+                  }`}
                 >
                   {action.label}
                 </button>
