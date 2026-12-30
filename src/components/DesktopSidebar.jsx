@@ -209,7 +209,7 @@ export function DesktopSidebar({
                 <p className="truncate text-[13px] font-semibold text-white">
                   {displayName}
                 </p>
-                <p className="truncate text-[11px] text-muted">
+                <p className="truncate text-[11px] text-brand">
                   {currentUser.email}
                 </p>
               </div>

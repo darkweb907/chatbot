@@ -48,7 +48,7 @@ export function ProfileSheet({
             <p className="truncate text-[12px] text-muted">
               UID: 78964378590
             </p>
-            <p className="truncate text-[11.5px] text-secondary">
+            <p className="truncate text-[11.5px] text-brand">
               {user?.email}
             </p>
           </div>
