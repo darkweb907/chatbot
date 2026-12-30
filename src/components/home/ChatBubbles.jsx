@@ -51,7 +51,7 @@ export function BotMessageBubble({
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`animate-msg-left flex max-w-[92%] items-end justify-start gap-[8px] self-start sm:max-w-[86%] md:max-w-[78%] lg:max-w-[74%] ${className}`}
+      className={`animate-msg-left flex max-w-[82%] items-end justify-start gap-[9px] self-start sm:max-w-[74%] md:max-w-[400px] lg:max-w-[440px] xl:max-w-[460px] ${className}`}
     >
       {isCustomAvatar ? (
         avatar
@@ -67,7 +67,7 @@ export function BotMessageBubble({
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative w-fit min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
-        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[10px] bg-[#242625]">
+        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#242625]">
           <div className="flex h-[28px] items-center gap-[2px] bg-[#242625] px-3.5 sm:h-[30px]">
             <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[14px]">
               {sender}
@@ -75,7 +75,7 @@ export function BotMessageBubble({
             <VerifiedBadgeIcon className="size-[14px] shrink-0 sm:size-[15px]" />
           </div>
 
-          <div className="text-[15px] font-normal leading-[1.38] tracking-[-0.005em] text-[#f5f6f7] sm:text-[15.5px] [&>p:first-child]:pt-0">
+          <div className="text-[14.5px] font-normal leading-[1.4] tracking-[-0.005em] text-[#f5f6f7] sm:text-[15px] [&>p:first-child]:pt-0">
             {children}
             <div className="flex justify-end px-3.5 pt-0.5 pb-2">
               <span className="text-[11px] leading-none text-[#8696a0] tabular-nums">
@@ -121,8 +121,8 @@ export function UserMessageBubble({
       className="animate-msg-right flex w-full justify-end self-end pr-[6px]"
     >
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
-      <div className="relative min-w-0 w-fit max-w-[84%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[76%] md:max-w-[68%]">
-        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-br-[10px] bg-[#1f4d18] px-3.5 py-2 text-white">
+      <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[360px] lg:max-w-[400px]">
+        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
@@ -143,7 +143,7 @@ export function UserMessageBubble({
           )}
 
           <div className="flex items-end gap-3">
-            <p className="min-w-0 break-words text-[14.5px] font-normal leading-[1.42] tracking-[-0.005em] text-white sm:text-[15px]">
+            <p className="min-w-0 break-words text-[14.5px] font-normal leading-[1.4] tracking-[-0.005em] text-white sm:text-[15px]">
               {text}
             </p>
             <span className="flex shrink-0 items-center gap-1 text-[10.5px] leading-none text-white/80 tabular-nums">
