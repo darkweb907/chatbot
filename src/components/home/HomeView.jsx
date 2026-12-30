@@ -95,6 +95,7 @@ export function HomeView({
   onToast,
   user,
   onGameActiveChange,
+  clearChatRequest,
 }) {
   const [balance, setBalance] = useState(1.0) // +1.00 USDT welcome bonus
   const [playPasses, setPlayPasses] = useState(0) // starts at 0 like Figma; daily free play available below
@@ -123,6 +124,7 @@ export function HomeView({
   const scrollRef = useRef(null)
   const nextIdRef = useRef(1)
   const lastHandledRequestRef = useRef(null)
+  const lastHandledClearChatRef = useRef(clearChatRequest)
 
   const makeId = (prefix) => `${prefix}-${nextIdRef.current++}`
 
@@ -140,6 +142,14 @@ export function HomeView({
       if (isFullscreenActive) onGameActiveChange?.(false)
     }
   }, [activeSheet, onGameActiveChange])
+
+  useEffect(() => {
+    if (clearChatRequest === lastHandledClearChatRef.current) return
+    lastHandledClearChatRef.current = clearChatRequest
+    setMessages([])
+    setIsCommandMenuOpen(false)
+    setActiveSheet(null)
+  }, [clearChatRequest])
 
   // Smoothly scroll to the bottom whenever a new message joins
   useEffect(() => {

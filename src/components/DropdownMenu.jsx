@@ -22,7 +22,7 @@ export function DropdownMenu({
   menuView,
   setMenuView,
   onSelect,
-  onLogout,
+  onClearChat,
   className = '',
 }) {
   if (!menuView) return null
@@ -109,14 +109,17 @@ export function DropdownMenu({
         </div>
       </div>
 
-      {onLogout && (
+      {onClearChat && (
         <button
           type="button"
           role="menuitem"
-          onClick={onLogout}
-          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
+          onClick={() => {
+            onClearChat()
+            setMenuView(null)
+          }}
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
         >
-          <span>Log out</span>
+          <span>Clear chat</span>
         </button>
       )}
     </div>

@@ -58,7 +58,7 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
       label: 'Claimed',
       value: (20777211 + Math.round(totalClaimed * 100)).toLocaleString(),
     },
-    { label: 'total supply', value: '20,777,211' },
+    { label: 'Total supply', value: '20,777,211' },
   ]
 
   return (

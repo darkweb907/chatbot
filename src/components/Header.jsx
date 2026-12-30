@@ -9,8 +9,9 @@ export function Header({
   onMenuToggle,
   onMenuSelect,
   currentUser,
+  profilePhoto = userProfileImg,
   onOpenProfile,
-  onLogout,
+  onClearChat,
 }) {
   const displayName =
     currentUser?.nickname || currentUser?.email?.split('@')[0] || 'John'
@@ -36,7 +37,7 @@ export function Header({
             data-name="User profile"
           >
             <img
-              src={userProfileImg}
+              src={profilePhoto}
               alt={`${displayName}'s profile`}
               width="36"
               height="36"
@@ -100,7 +101,7 @@ export function Header({
           menuView={menuView}
           setMenuView={setMenuView}
           onSelect={onMenuSelect}
-          onLogout={currentUser ? onLogout : undefined}
+          onClearChat={currentUser ? onClearChat : undefined}
           className="absolute top-[calc(100%+10px)] right-0"
         />
       </div>

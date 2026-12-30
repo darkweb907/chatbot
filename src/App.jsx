@@ -6,6 +6,7 @@ import { Header } from './components/Header'
 import { HOME_PAGES, HomeView } from './components/home/HomeView'
 import { ProfileSheet } from './components/home/ProfileSheet'
 import { Wallpaper } from './components/Wallpaper'
+import userProfileImg from './assets/figma/user-profile.jpg'
 import { useVisualViewport } from './hooks/useVisualViewport'
 
 function App() {
@@ -16,9 +17,11 @@ function App() {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const [connectedWallet, setConnectedWallet] = useState(null)
   const [currentUser, setCurrentUser] = useState(null)
+  const [profilePhoto, setProfilePhoto] = useState(userProfileImg)
   const [isGameActive, setIsGameActive] = useState(false)
   const [activePage, setActivePage] = useState('home') // highlights active shortcut in desktop sidebar
   const [commandRequest, setCommandRequest] = useState(null)
+  const [clearChatRequest, setClearChatRequest] = useState(0)
   const commandSeqRef = useRef(1)
   const [toast, setToast] = useState(null)
 
@@ -83,6 +86,15 @@ function App() {
     setToast('Logged out')
   }
 
+  function handleClearChat() {
+    setClearChatRequest((request) => request + 1)
+    setToast('Chat cleared')
+  }
+
+  function handleProfilePhotoChange(photo) {
+    setProfilePhoto(photo)
+  }
+
   function handleToggleWallet(address) {
     setConnectedWallet(address)
     setToast(address ? `Wallet connected (${address})` : 'Wallet disconnected')
@@ -100,7 +112,8 @@ function App() {
         activePage={activePage}
         onSelectPage={handleSelectSidebarPage}
         onOpenProfile={() => setIsProfileOpen(true)}
-        onLogout={handleLogout}
+        onClearChat={handleClearChat}
+        profilePhoto={profilePhoto}
       />
 
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-black">
@@ -113,8 +126,9 @@ function App() {
             onMenuToggle={handleMenuToggle}
             onMenuSelect={handleMenuSelect}
             currentUser={currentUser}
+            profilePhoto={profilePhoto}
             onOpenProfile={() => setIsProfileOpen(true)}
-            onLogout={handleLogout}
+            onClearChat={handleClearChat}
           />
         )}
 
@@ -133,6 +147,7 @@ function App() {
             onToast={(msg) => setToast(msg)}
             user={currentUser}
             onGameActiveChange={setIsGameActive}
+            clearChatRequest={clearChatRequest}
           />
         ) : (
           <>
@@ -177,9 +192,12 @@ function App() {
       {isProfileOpen && currentUser && (
         <ProfileSheet
           user={currentUser}
+          profilePhoto={profilePhoto}
+          onProfilePhotoChange={handleProfilePhotoChange}
           connectedWallet={connectedWallet}
           onToggleWallet={handleToggleWallet}
           onLogout={handleLogout}
+          onToast={(msg) => setToast(msg)}
           onClose={() => setIsProfileOpen(false)}
         />
       )}

@@ -26,7 +26,8 @@ export function DesktopSidebar({
   activePage = 'home',
   onSelectPage,
   onOpenProfile,
-  onLogout,
+  onClearChat,
+  profilePhoto = userProfileImg,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
   const query = searchQuery.trim().toLowerCase()
@@ -188,7 +189,7 @@ export function DesktopSidebar({
         )}
       </div>
 
-      {/* Sidebar footer CTA (or signed-in profile summary + Log out) */}
+      {/* Sidebar footer CTA (or signed-in profile summary + Clear chat) */}
       <div className="shrink-0 border-t border-divider p-3">
         {currentUser ? (
           <div className="flex items-center justify-between gap-2 rounded-[12px] bg-surface px-2.5 py-2 transition-colors hover:bg-surface-hover">
@@ -199,7 +200,7 @@ export function DesktopSidebar({
               aria-label="Open profile"
             >
               <img
-                src={userProfileImg}
+                src={profilePhoto}
                 alt={`${displayName}'s profile`}
                 width="34"
                 height="34"
@@ -210,16 +211,16 @@ export function DesktopSidebar({
                   {displayName}
                 </p>
                 <p className="truncate text-[11px] text-brand">
-                  {currentUser.email}
+                  UID: 78964378590
                 </p>
               </div>
             </button>
             <button
               type="button"
-              onClick={onLogout}
+              onClick={onClearChat}
               className="shrink-0 cursor-pointer rounded-[8px] bg-white/8 px-2.5 py-1 text-[11.5px] font-medium text-secondary transition-colors hover:bg-white/15 hover:text-white"
             >
-              Log out
+              Clear chat
             </button>
           </div>
         ) : (
