@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CommandMenuIcon, MicIcon, SendIcon, SmileIcon } from './HomeIcons'
+import { CommandMenuIcon, MicIcon, SendIcon } from './HomeIcons'
 
 export function ChatInputBar({
   isMenuOpen,
@@ -48,20 +48,12 @@ export function ChatInputBar({
           onFocus={onFocus}
           placeholder="Message"
           aria-label="Message"
-          className={`h-[42px] w-full rounded-[22px] border pl-4 pr-10 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px] ${
+          className={`h-[42px] w-full rounded-[22px] border px-4 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px] ${
             isMenuOpen
               ? 'border-white/[0.08] bg-[#242428]/75'
               : 'border-transparent bg-surface'
           }`}
         />
-        <button
-          type="button"
-          onClick={() => onToast?.('Emoji picker coming soon')}
-          aria-label="Insert emoji"
-          className="absolute right-2 inline-flex size-[28px] cursor-pointer items-center justify-center rounded-full text-[#727272] transition-all hover:scale-110 hover:text-white active:scale-95"
-        >
-          <SmileIcon className="size-[19px]" />
-        </button>
       </div>
 
       {hasText ? (
@@ -85,7 +77,7 @@ export function ChatInputBar({
               : 'border-transparent bg-surface'
           }`}
         >
-          <MicIcon className="size-[20px]" />
+          <MicIcon className="size-[22px]" />
         </button>
       )}
     </form>

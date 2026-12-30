@@ -67,7 +67,7 @@ export function CommandMenu({
               }}
               className="flex h-[50px] w-full cursor-pointer items-center justify-between bg-transparent pl-[26px] pr-[16px] text-left transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
             >
-              <span className="text-[15px] font-medium text-white">
+              <span className="text-[15px] font-normal text-white">
                 {item.label}
               </span>
               <span className="text-[12.5px] font-normal text-[#7a7a80]">
@@ -97,11 +97,11 @@ export function CommandMenu({
           >
             <img src={arrowForward} alt="" width="13" height="13" />
           </span>
-          <span className="text-[15px] font-medium text-white">
+          <span className="text-[15px] font-normal text-white">
             Bookmark Commands
           </span>
           {bookmarks.length > 0 && (
-            <span className="ml-auto rounded-full bg-white/[0.09] px-2 py-0.5 text-[11px] font-medium text-secondary">
+            <span className="ml-auto rounded-full bg-white/[0.09] px-2 py-0.5 text-[11px] font-normal text-secondary">
               {bookmarks.length}
             </span>
           )}
@@ -141,7 +141,7 @@ export function CommandMenu({
                   <span className="truncate text-[14px] text-secondary">
                     {bm.name}
                   </span>
-                  <span className="ml-2 shrink-0 text-[12px] font-medium text-brand">
+                  <span className="ml-2 shrink-0 text-[12px] font-normal text-brand">
                     {bm.command}
                   </span>
                 </button>
