@@ -68,14 +68,14 @@ export function BotMessageBubble({
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
         <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#242625]">
-          <div className="flex h-[34px] items-center gap-[3px] bg-[#242625] px-3.5 sm:h-[36px]">
+          <div className="flex h-[34px] items-center gap-[2px] bg-[#242625] px-3.5 sm:h-[36px]">
             <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[14px]">
               {sender}
             </span>
             <VerifiedBadgeIcon className="size-[14px] shrink-0 sm:size-[15px]" />
           </div>
 
-          <div className="text-[14.5px] font-normal leading-[1.46] tracking-[-0.005em] text-[#f5f6f7] sm:text-[15px] [&>p:first-child]:pt-2.5">
+          <div className="text-[14.5px] font-normal leading-[1.46] tracking-[-0.005em] text-[#f5f6f7] sm:text-[15px] [&>p:first-child]:pt-0">
             {children}
             <div className="flex justify-end px-3.5 pt-1 pb-2">
               <span className="text-[11px] leading-none text-[#8696a0] tabular-nums">

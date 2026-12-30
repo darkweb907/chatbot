@@ -428,8 +428,8 @@ export function HomeView({
               You’ve received a welcome bonus of{' '}
               <span className="whitespace-nowrap font-semibold text-brand">
                 1 USDT
-              </span>. It has been credited to your campaign credit balance
-              for joining the campaign.
+              </span>. It has been credited to your balance as a reward for
+              joining the campaign.
             </p>
           </BotMessageBubble>
         )
