@@ -77,11 +77,13 @@ const SAMPLE_FRIEND_NAMES = [
 ]
 
 function getNowLabel() {
-  return new Date().toLocaleTimeString(undefined, {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  })
+  return new Date()
+    .toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    })
+    .toUpperCase()
 }
 
 const INITIAL_MESSAGES = [
@@ -452,7 +454,8 @@ export function HomeView({
               <span className="font-bold text-white">
                 {balance.toFixed(2)} USDT
               </span>
-              . You can earn more from playing game and joining tasks.
+              . You can earn more from playing the Dollar Drop game and
+              completing tasks.
             </p>
           </BotMessageBubble>
         )
