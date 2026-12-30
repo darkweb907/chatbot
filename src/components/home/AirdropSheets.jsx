@@ -376,7 +376,7 @@ export function MoneyClaimSheet({
               0.041
             </span>
             <span className="text-[11px] font-normal leading-tight text-[#9e9ea3] md:text-[12px]">
-              MONEY/hour
+              MONEY/hourhi
             </span>
           </div>
 

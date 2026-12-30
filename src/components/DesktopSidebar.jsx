@@ -27,6 +27,7 @@ export function DesktopSidebar({
   onSelectPage,
   onOpenProfile,
   onClearChat,
+  hasChatInList = true,
   profilePhoto = userProfileImg,
 }) {
   const [searchQuery, setSearchQuery] = useState('')
@@ -35,10 +36,11 @@ export function DesktopSidebar({
   const filteredPages = currentUser
     ? HOME_PAGES.filter(
         (page) =>
-          !query ||
+          (page.id !== 'home' || hasChatInList) &&
+        (!query ||
           page.label.toLowerCase().includes(query) ||
           page.preview.toLowerCase().includes(query) ||
-          (page.command && page.command.toLowerCase().includes(query))
+          (page.command && page.command.toLowerCase().includes(query)))
       )
     : []
 
@@ -218,7 +220,7 @@ export function DesktopSidebar({
             <button
               type="button"
               onClick={onClearChat}
-              className="shrink-0 cursor-pointer rounded-[8px] bg-white/8 px-2.5 py-1 text-[11.5px] font-medium text-secondary transition-colors hover:bg-white/15 hover:text-white"
+              className="shrink-0 cursor-pointer rounded-[8px] bg-[#ff6b6b]/10 px-2.5 py-1 text-[11.5px] font-medium text-[#ff6b6b] transition-colors hover:bg-[#ff6b6b]/20"
             >
               Clear chat
             </button>

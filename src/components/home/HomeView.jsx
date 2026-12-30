@@ -93,6 +93,7 @@ export function HomeView({
   onChangePage,
   commandRequest,
   onToast,
+  onChatPresenceChange,
   user,
   onGameActiveChange,
   clearChatRequest,
@@ -142,6 +143,10 @@ export function HomeView({
       if (isFullscreenActive) onGameActiveChange?.(false)
     }
   }, [activeSheet, onGameActiveChange])
+
+  useEffect(() => {
+    onChatPresenceChange?.(messages.length > 0)
+  }, [messages.length, onChatPresenceChange])
 
   useEffect(() => {
     if (clearChatRequest === lastHandledClearChatRef.current) return

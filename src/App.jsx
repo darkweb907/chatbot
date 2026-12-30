@@ -20,6 +20,7 @@ function App() {
   const [profilePhoto, setProfilePhoto] = useState(userProfileImg)
   const [isGameActive, setIsGameActive] = useState(false)
   const [activePage, setActivePage] = useState('home') // highlights active shortcut in desktop sidebar
+  const [hasChatInList, setHasChatInList] = useState(true)
   const [commandRequest, setCommandRequest] = useState(null)
   const [clearChatRequest, setClearChatRequest] = useState(0)
   const commandSeqRef = useRef(1)
@@ -63,6 +64,7 @@ function App() {
 
   function handleAuthSuccess(user) {
     setCurrentUser(user)
+    setHasChatInList(true)
     setActivePage('home')
     setCommandRequest(null)
   }
@@ -88,6 +90,7 @@ function App() {
 
   function handleClearChat() {
     setClearChatRequest((request) => request + 1)
+    setHasChatInList(false)
     setToast('Chat cleared')
   }
 
@@ -113,6 +116,7 @@ function App() {
         onSelectPage={handleSelectSidebarPage}
         onOpenProfile={() => setIsProfileOpen(true)}
         onClearChat={handleClearChat}
+        hasChatInList={hasChatInList}
         profilePhoto={profilePhoto}
       />
 
@@ -147,6 +151,7 @@ function App() {
             onToast={(msg) => setToast(msg)}
             user={currentUser}
             onGameActiveChange={setIsGameActive}
+            onChatPresenceChange={setHasChatInList}
             clearChatRequest={clearChatRequest}
           />
         ) : (
