@@ -52,7 +52,7 @@ export function LoginStep({ email, setEmail, onNext, onGoRegister, onGoAppeal })
           <PrimaryButton>Log In</PrimaryButton>
         </div>
 
-        <div className="flex flex-col items-start gap-[2px]" data-node-id="42:772">
+        <div className="flex font-light flex-col items-start gap-[2px]" data-node-id="42:772">
           <TextLinkButton onClick={onGoRegister}>
             Create a Moniebolt account
           </TextLinkButton>

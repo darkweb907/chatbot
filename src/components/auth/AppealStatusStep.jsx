@@ -210,7 +210,7 @@ export function AppealStatusStep({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex  font-light flex-wrap items-center justify-between gap-2">
         <TextLinkButton onClick={onStartNewAppeal}>
           Submit new appeal
         </TextLinkButton>

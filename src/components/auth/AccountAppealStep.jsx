@@ -63,7 +63,7 @@ export function AccountAppealStep({
           <PrimaryButton>Next</PrimaryButton>
         </div>
 
-        <div className="flex flex-col items-start gap-[2px]">
+        <div className="flex font-light flex-col items-start gap-[2px]">
           <TextLinkButton onClick={onCheckStatus}>
             Check appeal status
           </TextLinkButton>

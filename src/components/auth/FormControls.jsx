@@ -129,7 +129,7 @@ export function PasswordRules({ value }) {
             }`}
           >
             <CheckCircleIcon className="size-[14px] shrink-0" />
-            <span>{rule.label}</span>
+            <span className="whitespace-nowrap">{rule.label}</span>
           </li>
         )
       })}
@@ -228,7 +228,7 @@ export function TextLinkButton({ children, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="cursor-pointer bg-transparent p-0 text-left text-[14px] font-semibold leading-[32px] text-brand transition-opacity duration-150 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="cursor-pointer bg-transparent p-0 text-left text-[14px] font-normal leading-[32px] text-brand transition-opacity duration-150 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       {children}
     </button>

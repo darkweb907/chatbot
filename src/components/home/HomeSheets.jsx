@@ -63,7 +63,7 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-secondary">
                   <UsdtBadgeIcon className="size-[14px] shrink-0" />
-                  <span>{task.reward} USDT</span>
+                  <span className="whitespace-nowrap">{task.reward} USDT</span>
                 </div>
               </div>
 
