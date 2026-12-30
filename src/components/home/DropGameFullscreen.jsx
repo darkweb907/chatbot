@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import bombDropImg from '../../assets/figma/bomb-drop.png'
 import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import { Wallpaper } from '../Wallpaper'
@@ -158,9 +159,9 @@ export function DropGameFullscreen({ onFinish, onClose }) {
 
   const formattedTime = `00:${String(timeLeft).padStart(2, '0')}`
 
-  return (
+  return createPortal(
     <div
-      className={`animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-50 flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none ${
+      className={`animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[100] flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none ${
         isShaking ? 'animate-shake' : ''
       }`}
       role="dialog"
@@ -278,13 +279,14 @@ export function DropGameFullscreen({ onFinish, onClose }) {
         <span
           key={burst.id}
           style={{ left: burst.x, top: burst.y }}
-          className={`animate-burst pointer-events-none fixed z-50 text-[20px] font-extrabold whitespace-nowrap drop-shadow-lg ${
+          className={`animate-burst pointer-events-none fixed z-[110] text-[20px] font-extrabold whitespace-nowrap drop-shadow-lg ${
             burst.isBomb ? 'text-[#ff4d6d]' : 'text-[#8bf57f]'
           }`}
         >
           {burst.label}
         </span>
       ))}
-    </div>
+    </div>,
+    document.body
   )
 }

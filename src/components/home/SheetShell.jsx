@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import closeIcon from '../../assets/figma/close-icon.svg'
 import { BackArrowIcon } from '../Icons'
 
@@ -10,9 +11,9 @@ export function SheetShell({
   nodeId,
   maxWidth = 'md:max-w-[430px]',
 }) {
-  return (
+  return createPortal(
     <div
-      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-40 flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/65 backdrop-blur-[2px] md:items-center md:p-4"
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[110] flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/65 backdrop-blur-[2px] md:items-center md:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -59,6 +60,7 @@ export function SheetShell({
 
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

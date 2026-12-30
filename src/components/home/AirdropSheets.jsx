@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import closeIcon from '../../assets/figma/close-icon.svg'
 import exchangeBinance from '../../assets/figma/exchange-binance.png'
 import exchangeBitget from '../../assets/figma/exchange-bitget.png'
@@ -162,6 +163,20 @@ export function MoneyClaimSheet({
     return () => window.clearInterval(timer)
   }, [setAccruedMoney])
 
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        if (subView !== 'claim') {
+          setSubView('claim')
+        } else {
+          onClose()
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [subView, onClose])
+
   const canClaim = accruedMoney >= 0.1
 
   function handleClaimClick() {
@@ -313,99 +328,99 @@ export function MoneyClaimSheet({
     )
   }
 
-  return (
+  return createPortal(
     <div
-      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-50 flex h-[var(--app-height,100dvh)] items-center justify-center bg-black/80 md:p-4"
+      data-node-id="287:253"
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[100] flex h-[var(--app-height,100dvh)] w-full flex-col overflow-hidden bg-black"
       role="dialog"
       aria-modal="true"
       aria-label="$MONEY Claim"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
     >
+      {/* Full-viewport seamless matrix binary rain background (tiled horizontally on desktop so it never blurs or stretches) */}
       <div
-        data-node-id="287:253"
-        className="animate-scale-in relative flex h-full w-full flex-col justify-between overflow-hidden bg-black md:h-[min(812px,calc(var(--app-height,100dvh)-32px))] md:max-w-[960px] md:rounded-[20px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black"
+        aria-hidden="true"
       >
-        {/* Matrix binary rain background (cropped slightly to hide bottom watermark & darkened to pure black) */}
         <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black"
-          aria-hidden="true"
-        >
-          <img
-            src={matrixBg}
-            alt=""
-            className="absolute inset-x-0 -top-[2%] h-[108%] w-full object-cover object-top"
-            style={{ filter: 'contrast(2.6) brightness(0.48) saturate(1.45)' }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/75" />
+          className="absolute inset-x-0 -top-[2%] h-[108%] w-full bg-repeat-x"
+          style={{
+            backgroundImage: `url(${matrixBg})`,
+            backgroundSize: 'auto 100%',
+            backgroundPosition: 'center top',
+            filter: 'contrast(2.6) brightness(0.48) saturate(1.45)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/80" />
+      </div>
+
+      {/* Centered responsive stage (no app header, full-height edge-to-edge matrix backdrop) */}
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[460px] flex-col justify-between md:max-w-[560px]">
+        {/* Floating close button (290:649) */}
+        <div className="flex shrink-0 justify-end px-3.5 pt-[max(16px,env(safe-area-inset-top))] md:px-5 md:pt-6">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close $MONEY Claim"
+            className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/90 backdrop-blur-sm transition-all hover:bg-[#323236] active:scale-90 md:size-[38px]"
+          >
+            <img src={closeIcon} alt="" width="18" height="18" />
+          </button>
         </div>
 
-        {/* Floating close button (290:649) */}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close $MONEY Claim"
-          className="relative z-20 mt-[max(18px,env(safe-area-inset-top))] mr-3.5 ml-auto inline-flex size-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#242426]/90 backdrop-blur-sm transition-all hover:bg-[#323236] active:scale-90 md:mr-6"
-        >
-          <img src={closeIcon} alt="" width="18" height="18" />
-        </button>
-
-        {/* Centered accruing orb (287:260) */}
-        <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center">
-          <div className="animate-orb-glow flex size-[122px] shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] border-brand bg-[#262628]/95 text-center shadow-[0_0_28px_rgba(41,167,25,0.28)] md:size-[176px]">
-            <span className="text-[12px] font-normal leading-tight text-[#9e9ea3]">
+        {/* Centered accruing orb (287:260) + vertically stacked side action buttons (287:277) */}
+        <div className="relative flex min-h-0 flex-1 items-center justify-center">
+          <div className="animate-orb-glow flex size-[122px] shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] border-brand bg-[#262628]/95 text-center shadow-[0_0_28px_rgba(41,167,25,0.28)] sm:size-[136px] md:size-[152px]">
+            <span className="text-[12px] font-normal leading-tight text-[#9e9ea3] md:text-[13px]">
               Accruing
             </span>
-            <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums md:text-[30px]">
+            <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums sm:text-[25px] md:text-[28px]">
               0.041
             </span>
-            <span className="text-[11px] font-normal leading-tight text-[#9e9ea3]">
+            <span className="text-[11px] font-normal leading-tight text-[#9e9ea3] md:text-[12px]">
               MONEY/hour
             </span>
           </div>
 
-          {/* Right-side floating action buttons (287:277) */}
-          <div className="absolute right-3.5 bottom-4 flex flex-col gap-3.5 md:right-8 md:bottom-6 md:flex-row">
+          <div className="absolute right-3.5 bottom-5 flex flex-col gap-3.5 md:right-5 md:bottom-7">
             <button
               type="button"
               onClick={() => setSubView('about')}
               aria-label="About airdrop"
               title="How to claim"
-              className="flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 sm:size-[54px]"
+              className="flex size-[52px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 md:size-[56px]"
             >
-              <InfoItalicIcon className="size-[22px]" />
+              <InfoItalicIcon className="size-[22px] md:size-[24px]" />
             </button>
             <button
               type="button"
               onClick={() => setSubView('history')}
               aria-label="Claim history"
               title="Claim history"
-              className="flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 sm:size-[54px]"
+              className="flex size-[52px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 md:size-[56px]"
             >
-              <HistoryIcon className="size-[24px]" />
+              <HistoryIcon className="size-[23px] md:size-[25px]" />
             </button>
           </div>
         </div>
 
         {/* Bottom Claim panel (287:266) */}
-        <div className="relative z-10 shrink-0 px-3 pb-[max(22px,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
-          <div className="mx-auto max-w-[720px] rounded-[18px] bg-[#161618]/95 px-2.5 pt-2.5 pb-3 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md md:px-4 md:pt-4 md:pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5 sm:flex-nowrap md:px-4 md:py-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-brand">
+        <div className="shrink-0 px-3 pb-[max(22px,env(safe-area-inset-bottom))] md:px-5 md:pb-8">
+          <div className="rounded-[18px] bg-[#161618]/95 px-2.5 pt-2.5 pb-3 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md md:px-3.5 md:pt-3.5 md:pb-3.5">
+            <div className="flex items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5 md:px-4 md:py-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-brand md:size-[32px]">
                   <img
                     src={moneyTokenImg}
                     alt=""
                     width="20"
                     height="12"
-                    className={`block h-auto w-[20px] object-contain brightness-0 invert ${
+                    className={`block h-auto w-[20px] object-contain brightness-0 invert md:w-[22px] ${
                       justClaimed ? 'animate-pop' : ''
                     }`}
                   />
                 </span>
-                <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
-                  <span className="text-[22px] font-bold leading-none tracking-tight text-white tabular-nums md:text-[26px]">
+                <div className="flex min-w-0 items-baseline gap-1.5">
+                  <span className="text-[22px] font-bold leading-none tracking-tight text-white tabular-nums md:text-[24px]">
                     {accruedMoney.toFixed(2)}
                   </span>
                   <span className="text-[13px] font-medium text-[#b5b5b9]">
@@ -418,13 +433,13 @@ export function MoneyClaimSheet({
                 type="button"
                 disabled={!canClaim}
                 onClick={handleClaimClick}
-                className="inline-flex h-[38px] min-w-[88px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-muted sm:ml-auto md:h-[44px]"
+                className="inline-flex h-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-muted md:h-[40px] md:px-6"
               >
                 {justClaimed ? 'claimed' : 'claim'}
               </button>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] font-medium text-[#d96b27] tabular-nums sm:text-[12px]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11.5px] font-medium text-[#d96b27] tabular-nums md:text-[12.5px]">
               <span>Expires in {formatCountdown(expiresIn)}</span>
               <span className="h-[11px] w-px bg-[#d96b27]/60" aria-hidden="true" />
               <span>Claim from 0.1</span>
@@ -432,6 +447,7 @@ export function MoneyClaimSheet({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

@@ -132,10 +132,11 @@ export function HomeView({
   const referralLink = `https://moneibolt.app/r/${referralCode || 'member'}`
 
   useEffect(() => {
-    const isGameActive = activeSheet === 'game-play'
-    onGameActiveChange?.(isGameActive)
+    const isFullscreenActive =
+      activeSheet === 'game-play' || activeSheet === 'claim'
+    onGameActiveChange?.(isFullscreenActive)
     return () => {
-      if (isGameActive) onGameActiveChange?.(false)
+      if (isFullscreenActive) onGameActiveChange?.(false)
     }
   }, [activeSheet, onGameActiveChange])
 
