@@ -426,7 +426,7 @@ export function HomeView({
           <BotMessageBubble key={msg.id} timestamp={msg.timestamp} delay={delay}>
             <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               You’ve received a welcome bonus of{' '}
-              <span className="whitespace-nowrap font-semibold text-brand">
+              <span className="whitespace-nowrap font-bold text-white">
                 1 USDT
               </span>. It has been credited to your balance as a reward for
               joining the campaign.
