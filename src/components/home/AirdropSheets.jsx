@@ -5,10 +5,10 @@ import exchangeBinance from '../../assets/figma/exchange-binance.png'
 import exchangeBitget from '../../assets/figma/exchange-bitget.png'
 import exchangeBybit from '../../assets/figma/exchange-bybit.png'
 import exchangeKucoin from '../../assets/figma/exchange-kucoin.png'
-import matrixBg from '../../assets/figma/matrix-bg.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
 import { CopyIcon, HistoryIcon } from './HomeIcons'
+import { MatrixRain } from './MatrixRain'
 import { SheetShell } from './SheetShell'
 
 const CONTRACT_ADDRESS = '764578834hjnfhyru738jfj'
@@ -336,21 +336,13 @@ export function MoneyClaimSheet({
       aria-modal="true"
       aria-label="$MONEY Claim"
     >
-      {/* Full-viewport seamless matrix binary rain background (tiled horizontally on desktop so it never blurs or stretches) */}
+      {/* Live cascading Matrix binary rain background */}
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black"
         aria-hidden="true"
       >
-        <div
-          className="absolute inset-x-0 -top-[2%] h-[108%] w-full bg-repeat-x"
-          style={{
-            backgroundImage: `url(${matrixBg})`,
-            backgroundSize: 'auto 100%',
-            backgroundPosition: 'center top',
-            filter: 'contrast(2.6) brightness(0.48) saturate(1.45)',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/80" />
+        <MatrixRain />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/65" />
       </div>
 
       {/* Centered responsive stage (no app header, full-height edge-to-edge matrix backdrop) */}
