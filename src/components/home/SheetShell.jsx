@@ -8,6 +8,7 @@ export function SheetShell({
   onClose,
   onBack,
   children,
+  background,
   nodeId,
   maxWidth = 'md:max-w-[430px]',
 }) {
@@ -23,14 +24,22 @@ export function SheetShell({
     >
       <div
         data-node-id={nodeId}
-        className={`animate-sheet md:animate-modal relative max-h-[calc(var(--app-height,100dvh)-16px)] w-full overflow-y-auto overscroll-contain rounded-t-[18px] bg-black px-4 pt-12 pb-[max(24px,env(safe-area-inset-bottom))] md:max-h-[calc(var(--app-height,100dvh)-32px)] md:rounded-[18px] md:border md:border-white/10 md:px-6 md:pt-12 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${maxWidth}`}
+        className={`animate-sheet md:animate-modal relative max-h-[calc(var(--app-height,100dvh)-16px)] w-full overflow-y-auto overscroll-contain rounded-t-[18px] bg-black px-4 ${
+          onBack ? 'pt-16 md:pt-16' : 'pt-12 md:pt-12'
+        } pb-[max(24px,env(safe-area-inset-bottom))] md:max-h-[calc(var(--app-height,100dvh)-32px)] md:rounded-[18px] md:border md:border-white/10 md:px-6 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${maxWidth}`}
       >
+        {background && (
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            {background}
+          </div>
+        )}
+
         {onBack && (
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="absolute top-4 left-4 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface text-white transition-all hover:bg-surface-hover active:scale-90"
+            className="absolute top-4 left-4 z-20 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface text-white transition-all hover:bg-surface-hover active:scale-90"
           >
             <BackArrowIcon className="size-[18px]" />
           </button>
@@ -40,25 +49,27 @@ export function SheetShell({
           type="button"
           onClick={onClose}
           aria-label={`Close ${title}`}
-          className="absolute top-4 right-4 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface transition-all hover:bg-surface-hover active:scale-90"
+          className="absolute top-4 right-4 z-20 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface transition-all hover:bg-surface-hover active:scale-90"
         >
           <img src={closeIcon} alt="" width="18" height="18" />
         </button>
 
-        {title && (
-          <div className="mb-5">
-            <h2 className="text-[20px] font-bold leading-snug text-white">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-1 text-[13px] leading-[1.45] text-muted">
-                {subtitle}
-              </p>
-            )}
-          </div>
-        )}
+        <div className="relative z-10">
+          {title && (
+            <div className="mb-5">
+              <h2 className="text-[20px] font-bold leading-snug text-white">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="mt-1 text-[13px] leading-[1.45] text-muted">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          )}
 
-        {children}
+          {children}
+        </div>
       </div>
     </div>,
     document.body
