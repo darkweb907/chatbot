@@ -65,6 +65,7 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
       subtitle="Update on the $MONEY airdrop"
       onClose={onClose}
       nodeId="294:377"
+      maxWidth="md:max-w-[760px]"
     >
       <div className="flex flex-col gap-7 pt-1">
         {/* Metrics row matching Figma (green numbers, gray labels) */}
@@ -85,8 +86,8 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
 
         {/* Contract Address matching Figma (green address, gray label) */}
         <div className="animate-msg-left flex flex-col items-center gap-1.5 text-center">
-          <div className="flex items-center justify-center gap-2">
-            <span className="break-all text-[15px] font-medium text-brand">
+          <div className="flex w-full min-w-0 items-center justify-center gap-2">
+            <span className="min-w-0 break-all text-[15px] font-medium text-brand">
               {CONTRACT_ADDRESS}
             </span>
             <button
@@ -182,6 +183,7 @@ export function MoneyClaimSheet({
         onBack={() => setSubView('claim')}
         onClose={onClose}
         nodeId="294:286"
+        maxWidth="md:max-w-[760px]"
       >
         <div className="animate-step-in flex flex-col gap-5 text-[13.5px] leading-[1.6]">
           <div>
@@ -230,6 +232,7 @@ export function MoneyClaimSheet({
         onBack={() => setSubView('claim')}
         onClose={onClose}
         nodeId="294:358"
+        maxWidth="md:max-w-[760px]"
       >
         <div className="animate-step-in flex flex-col gap-4">
           {/* Filter tabs */}
@@ -322,7 +325,7 @@ export function MoneyClaimSheet({
     >
       <div
         data-node-id="287:253"
-        className="animate-scale-in relative flex h-full w-full flex-col justify-between overflow-hidden bg-black md:h-[min(812px,calc(var(--app-height,100dvh)-32px))] md:max-w-[393px] md:rounded-[20px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+        className="animate-scale-in relative flex h-full w-full flex-col justify-between overflow-hidden bg-black md:h-[min(812px,calc(var(--app-height,100dvh)-32px))] md:max-w-[960px] md:rounded-[20px] md:border md:border-white/10 md:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
       >
         {/* Matrix binary rain background (cropped slightly to hide bottom watermark & darkened to pure black) */}
         <div
@@ -343,18 +346,18 @@ export function MoneyClaimSheet({
           type="button"
           onClick={onClose}
           aria-label="Close $MONEY Claim"
-          className="relative z-20 mt-[max(18px,env(safe-area-inset-top))] mr-3.5 ml-auto inline-flex size-[32px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/90 backdrop-blur-sm transition-all hover:bg-[#323236] active:scale-90"
+          className="relative z-20 mt-[max(18px,env(safe-area-inset-top))] mr-3.5 ml-auto inline-flex size-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#242426]/90 backdrop-blur-sm transition-all hover:bg-[#323236] active:scale-90 md:mr-6"
         >
           <img src={closeIcon} alt="" width="18" height="18" />
         </button>
 
         {/* Centered accruing orb (287:260) */}
-        <div className="relative z-10 flex flex-1 items-center justify-center">
-          <div className="animate-orb-glow flex size-[122px] flex-col items-center justify-center rounded-full border-[1.5px] border-brand bg-[#262628]/95 text-center shadow-[0_0_28px_rgba(41,167,25,0.28)]">
+        <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center">
+          <div className="animate-orb-glow flex size-[122px] shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] border-brand bg-[#262628]/95 text-center shadow-[0_0_28px_rgba(41,167,25,0.28)] md:size-[176px]">
             <span className="text-[12px] font-normal leading-tight text-[#9e9ea3]">
               Accruing
             </span>
-            <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums">
+            <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums md:text-[30px]">
               0.041
             </span>
             <span className="text-[11px] font-normal leading-tight text-[#9e9ea3]">
@@ -363,13 +366,13 @@ export function MoneyClaimSheet({
           </div>
 
           {/* Right-side floating action buttons (287:277) */}
-          <div className="absolute right-3.5 bottom-4 flex flex-col gap-3.5">
+          <div className="absolute right-3.5 bottom-4 flex flex-col gap-3.5 md:right-8 md:bottom-6 md:flex-row">
             <button
               type="button"
               onClick={() => setSubView('about')}
               aria-label="About airdrop"
               title="How to claim"
-              className="flex size-[54px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90"
+              className="flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 sm:size-[54px]"
             >
               <InfoItalicIcon className="size-[22px]" />
             </button>
@@ -378,7 +381,7 @@ export function MoneyClaimSheet({
               onClick={() => setSubView('history')}
               aria-label="Claim history"
               title="Claim history"
-              className="flex size-[54px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90"
+              className="flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-[#242426]/95 text-brand shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-all hover:scale-105 hover:bg-[#2f2f32] active:scale-90 sm:size-[54px]"
             >
               <HistoryIcon className="size-[24px]" />
             </button>
@@ -386,9 +389,9 @@ export function MoneyClaimSheet({
         </div>
 
         {/* Bottom Claim panel (287:266) */}
-        <div className="relative z-10 px-3 pb-[max(22px,env(safe-area-inset-bottom))]">
-          <div className="rounded-[18px] bg-[#161618]/95 px-2.5 pt-2.5 pb-3 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
-            <div className="flex items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5">
+        <div className="relative z-10 shrink-0 px-3 pb-[max(22px,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
+          <div className="mx-auto max-w-[720px] rounded-[18px] bg-[#161618]/95 px-2.5 pt-2.5 pb-3 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md md:px-4 md:pt-4 md:pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5 sm:flex-nowrap md:px-4 md:py-3">
               <div className="flex min-w-0 items-center gap-2">
                 <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-brand">
                   <img
@@ -401,8 +404,8 @@ export function MoneyClaimSheet({
                     }`}
                   />
                 </span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-[22px] font-bold leading-none tracking-tight text-white tabular-nums">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
+                  <span className="text-[22px] font-bold leading-none tracking-tight text-white tabular-nums md:text-[26px]">
                     {accruedMoney.toFixed(2)}
                   </span>
                   <span className="text-[13px] font-medium text-[#b5b5b9]">
@@ -415,13 +418,13 @@ export function MoneyClaimSheet({
                 type="button"
                 disabled={!canClaim}
                 onClick={handleClaimClick}
-                className="inline-flex h-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-muted"
+                className="inline-flex h-[38px] min-w-[88px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:bg-white/12 disabled:text-muted sm:ml-auto md:h-[44px]"
               >
                 {justClaimed ? 'claimed' : 'claim'}
               </button>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-center gap-2 text-[12px] font-medium text-[#d96b27] tabular-nums">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] font-medium text-[#d96b27] tabular-nums sm:text-[12px]">
               <span>Expires in {formatCountdown(expiresIn)}</span>
               <span className="h-[11px] w-px bg-[#d96b27]/60" aria-hidden="true" />
               <span>Claim from 0.1</span>

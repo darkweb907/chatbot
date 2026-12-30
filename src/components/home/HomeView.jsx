@@ -93,6 +93,7 @@ export function HomeView({
   commandRequest,
   onToast,
   user,
+  onGameActiveChange,
 }) {
   const [balance, setBalance] = useState(1.0) // +1.00 USDT welcome bonus
   const [playPasses, setPlayPasses] = useState(0) // starts at 0 like Figma; daily free play available below
@@ -129,6 +130,14 @@ export function HomeView({
     .replace(/[^a-z0-9]/g, '')
     .slice(0, 10)
   const referralLink = `https://moneibolt.app/r/${referralCode || 'member'}`
+
+  useEffect(() => {
+    const isGameActive = activeSheet === 'game-play'
+    onGameActiveChange?.(isGameActive)
+    return () => {
+      if (isGameActive) onGameActiveChange?.(false)
+    }
+  }, [activeSheet, onGameActiveChange])
 
   // Smoothly scroll to the bottom whenever a new message joins the continuous chat
   useEffect(() => {

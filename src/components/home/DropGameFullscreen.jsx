@@ -179,21 +179,15 @@ export function DropGameFullscreen({ onFinish, onClose }) {
         />
       )}
 
-      {/* Top pure-black strip matching Figma */}
-      <div
-        className="relative z-20 h-[max(14px,env(safe-area-inset-top))] w-full shrink-0 bg-black"
-        aria-hidden="true"
-      />
-
-      {/* Top HUD matching Figma (307:533): ONLY timer pill (left) and score (right) */}
-      <div className="relative z-20 flex items-center justify-between px-4 pt-3 pb-2 sm:px-6">
-        <div className="inline-flex h-[40px] min-w-[66px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3.5 text-[14px] font-bold tracking-wide text-[#ef4444] tabular-nums shadow-[0_0_12px_rgba(239,68,68,0.22)]">
+      {/* Top HUD: ONLY timer pill (left) and score (right); no app header or logo */}
+      <div className="relative z-20 flex items-center justify-between px-3 pt-[max(12px,calc(env(safe-area-inset-top)+8px))] pb-2 sm:px-5 md:px-8 md:pt-4">
+        <div className="inline-flex h-[36px] min-w-[62px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3 text-[13px] font-bold tracking-wide text-[#ef4444] tabular-nums shadow-[0_0_12px_rgba(239,68,68,0.22)] sm:h-[40px] sm:min-w-[66px] sm:px-3.5 sm:text-[14px]">
           {formattedTime}
         </div>
 
         <span
           key={score}
-          className="animate-pop min-w-[24px] text-right text-[28px] font-bold leading-none text-[#86ef74] tabular-nums"
+          className="animate-pop min-w-[24px] text-right text-[24px] font-bold leading-none text-[#86ef74] tabular-nums sm:text-[28px]"
         >
           {score}
         </span>
@@ -217,7 +211,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
                 top: 0,
                 animation: `token-fall ${item.duration}s linear ${item.delay}s forwards`,
               }}
-              className="absolute flex size-[72px] -translate-x-1/2 cursor-pointer items-center justify-center touch-manipulation bg-transparent p-1 transition-transform active:scale-75"
+              className="absolute flex size-[72px] -translate-x-1/2 cursor-pointer items-center justify-center touch-manipulation bg-transparent p-1 transition-transform active:scale-75 sm:size-[84px]"
             >
               <img
                 src={item.type === 'bomb' ? bombDropImg : dollarDropImg}
@@ -225,7 +219,7 @@ export function DropGameFullscreen({ onFinish, onClose }) {
                 width="50"
                 height="68"
                 draggable={false}
-                className={`pointer-events-none block h-[68px] w-[50px] object-contain ${
+                className={`pointer-events-none block h-[68px] w-[50px] object-contain sm:h-[84px] sm:w-[62px] ${
                   item.type === 'bomb'
                     ? 'drop-shadow-[0_6px_14px_rgba(225,29,72,0.5)]'
                     : 'drop-shadow-[0_6px_14px_rgba(41,167,25,0.45)]'

@@ -16,6 +16,7 @@ function App() {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const [connectedWallet, setConnectedWallet] = useState(null)
   const [currentUser, setCurrentUser] = useState(null)
+  const [isGameActive, setIsGameActive] = useState(false)
   const [activePage, setActivePage] = useState('home') // highlights active shortcut in desktop sidebar
   const [commandRequest, setCommandRequest] = useState(null)
   const commandSeqRef = useRef(1)
@@ -105,15 +106,17 @@ function App() {
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-black">
         <Wallpaper />
 
-        <Header
-          menuView={menuView}
-          setMenuView={setMenuView}
-          onMenuToggle={handleMenuToggle}
-          onMenuSelect={handleMenuSelect}
-          currentUser={currentUser}
-          onOpenProfile={() => setIsProfileOpen(true)}
-          onLogout={handleLogout}
-        />
+        {!isGameActive && (
+          <Header
+            menuView={menuView}
+            setMenuView={setMenuView}
+            onMenuToggle={handleMenuToggle}
+            onMenuSelect={handleMenuSelect}
+            currentUser={currentUser}
+            onOpenProfile={() => setIsProfileOpen(true)}
+            onLogout={handleLogout}
+          />
+        )}
 
         {menuView !== null && (
           <div
@@ -129,6 +132,7 @@ function App() {
             commandRequest={commandRequest}
             onToast={(msg) => setToast(msg)}
             user={currentUser}
+            onGameActiveChange={setIsGameActive}
           />
         ) : (
           <>
