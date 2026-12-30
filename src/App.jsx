@@ -133,6 +133,7 @@ function App() {
             profilePhoto={profilePhoto}
             onOpenProfile={() => setIsProfileOpen(true)}
             onClearChat={handleClearChat}
+            hasChatInList={hasChatInList}
           />
         )}
 

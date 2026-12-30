@@ -217,13 +217,15 @@ export function DesktopSidebar({
                 </p>
               </div>
             </button>
-            <button
-              type="button"
-              onClick={onClearChat}
-              className="shrink-0 cursor-pointer rounded-[8px] bg-[#ff6b6b]/10 px-2.5 py-1 text-[11.5px] font-medium text-[#ff6b6b] transition-colors hover:bg-[#ff6b6b]/20"
-            >
-              Clear chat
-            </button>
+            {hasChatInList && (
+              <button
+                type="button"
+                onClick={onClearChat}
+                className="shrink-0 cursor-pointer rounded-[8px] bg-[#ff6b6b]/10 px-2.5 py-1 text-[11.5px] font-normal text-[#ff6b6b] transition-colors hover:bg-[#ff6b6b]/20"
+              >
+                Clear chat
+              </button>
+            )}
           </div>
         ) : (
           <button

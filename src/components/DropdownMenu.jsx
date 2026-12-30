@@ -117,7 +117,7 @@ export function DropdownMenu({
             onClearChat()
             setMenuView(null)
           }}
-          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-medium leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-[#ff6b6b]/10 active:bg-[#ff6b6b]/15"
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[16px] font-light leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-[#ff6b6b]/10 active:bg-[#ff6b6b]/15"
         >
           <span>Clear chat</span>
         </button>

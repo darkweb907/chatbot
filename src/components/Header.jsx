@@ -12,6 +12,7 @@ export function Header({
   profilePhoto = userProfileImg,
   onOpenProfile,
   onClearChat,
+  hasChatInList,
 }) {
   const displayName =
     currentUser?.nickname || currentUser?.email?.split('@')[0] || 'John'
@@ -101,7 +102,7 @@ export function Header({
           menuView={menuView}
           setMenuView={setMenuView}
           onSelect={onMenuSelect}
-          onClearChat={currentUser ? onClearChat : undefined}
+          onClearChat={currentUser && hasChatInList ? onClearChat : undefined}
           className="absolute top-[calc(100%+10px)] right-0"
         />
       </div>
