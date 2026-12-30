@@ -22,7 +22,11 @@ export function ChatInputBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-30 flex shrink-0 items-center gap-2 bg-black/95 px-3 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] backdrop-blur-md sm:gap-2.5 md:border-t md:border-divider md:bg-sidebar/95 md:px-5 md:py-3"
+      className={`relative z-20 flex shrink-0 items-center gap-2 border-t px-3 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2.5 md:px-5 md:py-3 ${
+        isMenuOpen
+          ? 'border-transparent bg-[#141416]'
+          : 'border-transparent bg-black md:border-divider md:bg-sidebar/95'
+      }`}
       data-node-id="116:97"
       data-name="Input field"
     >
@@ -31,13 +35,9 @@ export function ChatInputBar({
         onClick={onToggleMenu}
         aria-label={isMenuOpen ? 'Close commands menu' : 'Open commands menu'}
         aria-expanded={isMenuOpen}
-        className={`inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 active:scale-90 sm:size-[44px] ${
-          isMenuOpen
-            ? 'rotate-90 bg-brand text-white shadow-[0_0_18px_rgba(41,167,25,0.45)]'
-            : 'bg-surface text-white hover:bg-surface-hover'
-        }`}
+        className="relative inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand text-white transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-90 sm:size-[44px]"
       >
-        <CommandMenuIcon className="size-[20px]" />
+        <CommandMenuIcon isOpen={isMenuOpen} className="h-[14px] w-[18px]" />
       </button>
 
       <div className="relative flex min-w-0 flex-1 items-center">
@@ -48,7 +48,11 @@ export function ChatInputBar({
           onFocus={onFocus}
           placeholder="Message"
           aria-label="Message"
-          className="h-[42px] w-full rounded-[22px] border border-transparent bg-surface pl-4 pr-10 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px]"
+          className={`h-[42px] w-full rounded-[22px] border pl-4 pr-10 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px] ${
+            isMenuOpen
+              ? 'border-white/[0.06] bg-[#1e1e21]'
+              : 'border-transparent bg-surface'
+          }`}
         />
         <button
           type="button"
@@ -75,7 +79,11 @@ export function ChatInputBar({
           type="button"
           onClick={() => onToast?.('Voice messages are disabled in preview')}
           aria-label="Voice message"
-          className="animate-pop inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface text-white transition-all hover:bg-surface-hover active:scale-90 sm:size-[44px]"
+          className={`animate-pop inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full border text-white transition-all hover:bg-surface-hover active:scale-90 sm:size-[44px] ${
+            isMenuOpen
+              ? 'border-white/[0.06] bg-[#1e1e21]'
+              : 'border-transparent bg-surface'
+          }`}
         >
           <MicIcon className="size-[20px]" />
         </button>

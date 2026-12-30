@@ -39,21 +39,32 @@ export function InfoCircleIcon({ className = 'size-[12px]' }) {
   )
 }
 
-export function CommandMenuIcon({ className = 'size-[20px]' }) {
+export function CommandMenuIcon({ isOpen = false, className = 'w-[18px] h-[14px]' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
+    <span
+      className={`relative inline-block ${className}`}
       aria-hidden="true"
     >
-      <path d="M4 7h16" />
-      <path d="M4 12h16" />
-      <path d="M4 17h10" />
-    </svg>
+      <span
+        className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen
+            ? 'top-1/2 -translate-y-1/2 rotate-45'
+            : 'top-[1px] translate-y-0 rotate-0'
+        }`}
+      />
+      <span
+        className={`absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 rounded-full bg-current transition-all duration-200 ease-out ${
+          isOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
+        }`}
+      />
+      <span
+        className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen
+            ? 'top-1/2 -translate-y-1/2 -rotate-45'
+            : 'bottom-[1px] translate-y-0 rotate-0'
+        }`}
+      />
+    </span>
   )
 }
 

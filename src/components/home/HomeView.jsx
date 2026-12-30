@@ -140,7 +140,7 @@ export function HomeView({
     }
   }, [activeSheet, onGameActiveChange])
 
-  // Smoothly scroll to the bottom whenever a new message joins the continuous chat
+  // Smoothly scroll to the bottom whenever a new message joins
   useEffect(() => {
     const el = scrollRef.current
     if (!el) return
@@ -625,43 +625,46 @@ export function HomeView({
 
   return (
     <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-      {/* Chat canvas wrapper clips command drawer so it slides straight up from behind the input bar */}
-      <div className="relative min-h-0 flex-1 overflow-hidden">
-        <main
-          ref={scrollRef}
-          className="h-full overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
-        >
-          <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6">
-            <TestnetBanner />
-            {messages.map((msg, idx) => renderMessage(msg, idx))}
-          </div>
-        </main>
+      {/* Scrollable chat canvas — pushed smoothly up when command drawer opens */}
+      <main
+        ref={scrollRef}
+        onClick={() => {
+          if (isCommandMenuOpen) setIsCommandMenuOpen(false)
+        }}
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pl-2 pr-3 pt-4 pb-5 sm:px-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 xl:px-20"
+      >
+        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 md:gap-5 lg:gap-6">
+          <TestnetBanner />
+          {messages.map((msg, idx) => renderMessage(msg, idx))}
+        </div>
+      </main>
 
-        {/* Telegram-style command list drawer (116:265) */}
+      {/* Bottom anchor: command drawer slides out cleanly from behind the input bar */}
+      <div className="relative z-20 shrink-0">
         <CommandMenu
           isOpen={isCommandMenuOpen}
           bookmarks={bookmarks}
           onSelectCommand={handleCommand}
           onClose={() => setIsCommandMenuOpen(false)}
         />
-      </div>
 
-      {/* Bottom chat input bar (116:97) */}
-      <ChatInputBar
-        isMenuOpen={isCommandMenuOpen}
-        onToggleMenu={() => setIsCommandMenuOpen((prev) => !prev)}
-        onSend={handleCommand}
-        onFocus={() => {
-          setIsCommandMenuOpen(false)
-          window.setTimeout(() => {
-            scrollRef.current?.scrollTo({
-              top: scrollRef.current.scrollHeight,
-              behavior: 'smooth',
-            })
-          }, 180)
-        }}
-        onToast={onToast}
-      />
+        {/* Bottom chat input bar (116:97) */}
+        <ChatInputBar
+          isMenuOpen={isCommandMenuOpen}
+          onToggleMenu={() => setIsCommandMenuOpen((prev) => !prev)}
+          onSend={handleCommand}
+          onFocus={() => {
+            setIsCommandMenuOpen(false)
+            window.setTimeout(() => {
+              scrollRef.current?.scrollTo({
+                top: scrollRef.current.scrollHeight,
+                behavior: 'smooth',
+              })
+            }, 180)
+          }}
+          onToast={onToast}
+        />
+      </div>
 
       {/* Interactive sheets & full-screen experiences */}
       {activeSheet === 'tasks' && (
