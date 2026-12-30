@@ -67,8 +67,8 @@ export function BotMessageBubble({
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
-        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
-          <div className="flex h-[34px] items-center gap-[5px] border-b border-white/[0.06] bg-[#242625] px-3.5 sm:h-[36px]">
+        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#242625]">
+          <div className="flex h-[34px] items-center gap-[8px] border-b border-white/[0.06] bg-[#242625] px-3.5 sm:h-[36px]">
             <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[14px]">
               {sender}
             </span>
@@ -103,7 +103,7 @@ export function BotMessageBubble({
         </div>
 
         {/* Subtle iMessage-style bottom-left tail */}
-        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[5px] z-0 text-[#1c1c1e]" />
+        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[5px] z-0 text-[#242625]" />
       </div>
     </div>
   )
