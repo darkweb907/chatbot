@@ -67,18 +67,18 @@ export function BotMessageBubble({
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
-        <div className="relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
-          <div className="flex h-[30px] items-center gap-[2px] px-[10px]">
-            <span className="text-[12.5px] font-semibold leading-tight text-brand sm:text-[13px]">
+        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#1c1c1e]">
+          <div className="flex h-[34px] items-center gap-[5px] border-b border-white/[0.06] bg-[#242625] px-3.5 sm:h-[36px]">
+            <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[14px]">
               {sender}
             </span>
-            <VerifiedBadgeIcon className="size-[13px] shrink-0" />
+            <VerifiedBadgeIcon className="size-[14px] shrink-0 sm:size-[15px]" />
           </div>
 
-          <div className="text-[12.5px] leading-[1.5] text-white/95 sm:text-[13px] md:text-[13.5px]">
+          <div className="text-[14.5px] font-normal leading-[1.46] tracking-[-0.005em] text-[#f5f6f7] sm:text-[15px] [&>p:first-child]:pt-2.5">
             {children}
-            <div className="flex justify-end px-3 pt-1 pb-2">
-              <span className="text-[10.5px] leading-none text-muted">
+            <div className="flex justify-end px-3.5 pt-1 pb-2">
+              <span className="text-[11px] leading-none text-[#8696a0] tabular-nums">
                 {timestamp}
               </span>
             </div>
@@ -91,7 +91,7 @@ export function BotMessageBubble({
                   key={action.label}
                   type="button"
                   onClick={action.onClick}
-                  className={`flex h-[41px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[13.5px] font-normal transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
+                  className={`flex h-[41px] w-full cursor-pointer items-center justify-center border-t border-white/10 bg-transparent px-3 text-[14.5px] font-medium transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
                     action.danger ? 'text-[#ff6b6b]' : 'text-brand'
                   }`}
                 >
@@ -122,17 +122,17 @@ export function UserMessageBubble({
     >
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[360px] lg:max-w-[400px]">
-        <div className="relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
+        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
           {replyTo && (
             <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-[2px]">
-                  <span className="text-[11px] font-semibold text-[#8bf57f]">
+                <div className="flex items-center gap-[4px]">
+                  <span className="text-[12px] font-semibold text-white">
                     {replyTo.sender || 'MoneiBolt'}
                   </span>
-                  <VerifiedBadgeIcon className="size-[11px] shrink-0" />
+                  <VerifiedBadgeIcon className="size-[12px] shrink-0" />
                 </div>
-                <p className="truncate text-[11px] text-white/80">
+                <p className="truncate text-[12px] text-white/85">
                   {replyTo.text}
                 </p>
               </div>
@@ -143,10 +143,10 @@ export function UserMessageBubble({
           )}
 
           <div className="flex items-end gap-3">
-            <p className="min-w-0 break-words text-[13px] leading-[1.4] text-white sm:text-[13.5px]">
+            <p className="min-w-0 break-words text-[14.5px] font-normal leading-[1.42] tracking-[-0.005em] text-white sm:text-[15px]">
               {text}
             </p>
-            <span className="flex shrink-0 items-center gap-1 text-[10px] leading-none text-white/75">
+            <span className="flex shrink-0 items-center gap-1 text-[10.5px] leading-none text-white/80 tabular-nums">
               <span>{timestamp}</span>
               <DoubleCheckIcon className="size-[13px] text-[#8bf57f]" />
             </span>

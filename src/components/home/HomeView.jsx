@@ -410,7 +410,7 @@ export function HomeView({
                 />
               </div>
             </div>
-            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-[#f5f6f7] sm:text-[15px]">
               Welcome to the Moniebolt Campaign on Testnet. Join tasks and games
               to participate and potentially earn up to 2,000 USDT in account
               credits as campaign incentives. The campaign credits shown in your
@@ -424,7 +424,7 @@ export function HomeView({
       case 'bonus':
         return (
           <BotMessageBubble key={msg.id} timestamp={msg.timestamp} delay={delay}>
-            <p className="px-3 text-[13px] leading-[1.5] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               You’ve received a welcome bonus of{' '}
               <span className="whitespace-nowrap font-semibold text-brand">
                 1 USDT
@@ -447,7 +447,7 @@ export function HomeView({
               },
             ]}
           >
-            <p className="px-3 text-[13px] leading-[1.52] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               Your credit balance is{' '}
               <span className="font-bold text-brand">
                 {balance.toFixed(2)} USDT
@@ -466,7 +466,7 @@ export function HomeView({
               { label: 'Dollar Drop', onClick: handleShowDollarDrop },
             ]}
           >
-            <p className="px-3 text-[13px] leading-[1.5] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               A game you may play to participate in the campaign and earn
               campaign rewards.
             </p>
@@ -513,7 +513,7 @@ export function HomeView({
                 className="animate-float block size-[90px] object-contain"
               />
             </div>
-            <p className="px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-[#f5f6f7] sm:text-[15px]">
               The Dollar Drop Game Challenge (Campaign) is a free promotional
               game running ahead of Moniebolt’s public launch. Users tap falling
               $-style tokens on their screen for 30 seconds to collect as many
@@ -531,11 +531,11 @@ export function HomeView({
               { label: 'Do Tasks', onClick: () => setActiveSheet('tasks') },
             ]}
           >
-            <p className="px-3 text-[13px] leading-[1.52] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               Complete tasks to participate in the campaign and earn campaign
               rewards, including Play Pass and USDT credits.
             </p>
-            <div className="mx-3 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12px]">
+            <div className="mx-3.5 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12.5px]">
               <div className="flex items-center justify-between">
                 <span className="text-muted">Completed</span>
                 <span className="font-semibold text-brand">
@@ -564,12 +564,12 @@ export function HomeView({
               },
             ]}
           >
-            <p className="px-3 text-[13px] leading-[1.52] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               Invite friends to earn play passes. You will receive{' '}
               <span className="font-semibold text-brand">+1 🎟 play pass</span>{' '}
               for each friend who joins successfully through your invite link.
             </p>
-            <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12px]">
+            <div className="mx-3.5 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12.5px]">
               <span className="text-muted">Friends joined</span>
               <span className="font-semibold text-white">
                 {friends.length} {friends.length === 1 ? 'Friend' : 'Friends'}
@@ -605,10 +605,10 @@ export function HomeView({
                 className="animate-float block h-auto w-[84px] object-contain drop-shadow-[0_0_24px_rgba(41,167,25,0.45)]"
               />
             </div>
-            <h3 className="px-3 text-[14px] font-semibold leading-[1.4] text-white md:text-[15px]">
+            <h3 className="px-3.5 text-[15.5px] font-semibold leading-[1.35] text-white sm:text-[16px]">
               $MONEY is Live on Solana.
             </h3>
-            <p className="mt-1 px-3 text-[12.5px] leading-[1.52] text-secondary md:text-[13px]">
+            <p className="mt-1 px-3.5 text-[14.5px] leading-[1.46] text-[#f5f6f7] sm:text-[15px]">
               $MONEY is the native utility token of Moniebolt, an AI chat-based
               wallet. It is used to unlock services and reduce fees. Claim and
               use it across the Moniebolt ecosystem.
@@ -620,7 +620,7 @@ export function HomeView({
       default:
         return (
           <BotMessageBubble key={msg.id} timestamp={msg.timestamp}>
-            <p className="px-3 text-[13px] leading-[1.5] text-white">
+            <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               {msg.text}
             </p>
           </BotMessageBubble>
