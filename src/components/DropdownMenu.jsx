@@ -41,7 +41,7 @@ export function DropdownMenu({
           key={id}
           type="button"
           role="menuitem"
-          className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between border-b border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-semibold leading-[1.35] text-white transition-all duration-200 hover:bg-white/[0.06] active:bg-white/[0.1] ${
+          className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between border-b border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-all duration-200 hover:bg-white/[0.06] active:bg-white/[0.1] ${
             isSocialsOpen ? 'opacity-40' : 'opacity-100'
           }`}
           onClick={() => onSelect(label)}
@@ -61,7 +61,7 @@ export function DropdownMenu({
         type="button"
         role="menuitem"
         aria-expanded={isSocialsOpen}
-        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-start gap-[10px] px-[18px] py-[12px] text-left text-[15px] font-semibold leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
+        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-start gap-[10px] px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
           isSocialsOpen ? 'border-b border-white/10 bg-white/[0.05]' : 'bg-transparent'
         }`}
         onClick={() => setMenuView(isSocialsOpen ? 'main' : 'socials')}
@@ -91,7 +91,7 @@ export function DropdownMenu({
               type="button"
               role="menuitem"
               tabIndex={isSocialsOpen ? 0 : -1}
-              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent py-[12px] pr-[18px] pl-[42px] text-left text-[15px] font-semibold leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
+              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent py-[12px] pr-[18px] pl-[42px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
                 idx < SOCIAL_MENU_ITEMS.length - 1 ? 'border-b border-white/10' : ''
               }`}
               onClick={() => onSelect(label)}
@@ -114,7 +114,7 @@ export function DropdownMenu({
           type="button"
           role="menuitem"
           onClick={onLogout}
-          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-semibold leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-white/10 bg-transparent px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-[#ff6b6b] transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
         >
           <span>Log out</span>
         </button>
