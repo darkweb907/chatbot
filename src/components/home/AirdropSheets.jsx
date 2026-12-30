@@ -12,6 +12,7 @@ import { MatrixRain } from './MatrixRain'
 import { SheetShell } from './SheetShell'
 
 const CONTRACT_ADDRESS = '764578834hjnfhyru738jfj'
+const AIRDROP_RESET_SECONDS = 24 * 60 * 60
 
 const EXCHANGE_BADGES = [
   { id: 'bitget', alt: 'Bitget', src: exchangeBitget },
@@ -151,13 +152,13 @@ export function MoneyClaimSheet({
   onClose,
 }) {
   const [subView, setSubView] = useState('claim') // 'claim' | 'about' | 'history'
-  const [expiresIn, setExpiresIn] = useState(3599)
+  const [expiresIn, setExpiresIn] = useState(AIRDROP_RESET_SECONDS)
   const [historyTab, setHistoryTab] = useState('all') // 'all' | 'pending' | 'settled'
   const [justClaimed, setJustClaimed] = useState(false)
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setExpiresIn((s) => (s > 0 ? s - 1 : 3599))
+      setExpiresIn((s) => (s > 0 ? s - 1 : AIRDROP_RESET_SECONDS))
       setAccruedMoney((val) => Number((val + 0.001).toFixed(3)))
     }, 1000)
     return () => window.clearInterval(timer)
@@ -182,7 +183,7 @@ export function MoneyClaimSheet({
   function handleClaimClick() {
     if (!canClaim) return
     onClaim(accruedMoney)
-    setExpiresIn(3599)
+    setExpiresIn(AIRDROP_RESET_SECONDS)
     setJustClaimed(true)
     window.setTimeout(() => setJustClaimed(false), 1200)
   }
