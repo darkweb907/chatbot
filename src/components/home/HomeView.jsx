@@ -449,7 +449,7 @@ export function HomeView({
           >
             <p className="px-3.5 text-[14.5px] leading-[1.46] text-white sm:text-[15px]">
               Your credit balance is{' '}
-              <span className="font-bold text-brand">
+              <span className="font-bold text-white">
                 {balance.toFixed(2)} USDT
               </span>
               . You can earn more from playing game and joining tasks.
