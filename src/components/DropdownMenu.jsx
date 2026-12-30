@@ -31,7 +31,7 @@ export function DropdownMenu({
 
   return (
     <div
-      className={`animate-dropdown z-30 w-[268px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[16px] border border-white/10 bg-[#202023]/95 backdrop-blur-xl shadow-[0_20px_56px_rgba(0,0,0,0.75)] sm:w-[288px] ${className}`}
+      className={`animate-dropdown z-30 w-[240px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[16px] border border-white/10 bg-[#202023]/95 backdrop-blur-xl shadow-[0_20px_56px_rgba(0,0,0,0.75)] sm:w-[260px] ${className}`}
       role="menu"
       aria-label="Navigation menu"
       data-node-id={isSocialsOpen ? '24:83' : '24:295'}
@@ -61,12 +61,13 @@ export function DropdownMenu({
         type="button"
         role="menuitem"
         aria-expanded={isSocialsOpen}
-        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-start gap-[10px] px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
+        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1] ${
           isSocialsOpen ? 'border-b border-white/10 bg-white/[0.05]' : 'bg-transparent'
         }`}
         onClick={() => setMenuView(isSocialsOpen ? 'main' : 'socials')}
         data-node-id="24:317"
       >
+        <span>Socials</span>
         <span
           className={`inline-flex size-[14px] shrink-0 items-center justify-center transition-transform duration-200 ${
             isSocialsOpen ? 'rotate-90' : 'rotate-0'
@@ -75,7 +76,6 @@ export function DropdownMenu({
         >
           <img src={arrowForward} alt="" width="14" height="14" />
         </span>
-        <span>Socials</span>
       </button>
 
       <div
@@ -91,7 +91,7 @@ export function DropdownMenu({
               type="button"
               role="menuitem"
               tabIndex={isSocialsOpen ? 0 : -1}
-              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent py-[12px] pr-[18px] pl-[42px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
+              className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between bg-transparent px-[18px] py-[12px] text-left text-[15px] font-light leading-[1.35] text-white transition-colors duration-150 hover:bg-white/[0.07] active:bg-white/[0.12] ${
                 idx < SOCIAL_MENU_ITEMS.length - 1 ? 'border-b border-white/10' : ''
               }`}
               onClick={() => onSelect(label)}
