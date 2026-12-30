@@ -454,18 +454,6 @@ export function HomeView({
               </span>
               . You can earn more from playing game and joining tasks.
             </p>
-            <div className="mx-3 mt-2.5 grid grid-cols-2 gap-2">
-              <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
-                <p className="text-[10.5px] text-muted">Play Pass</p>
-                <p className="text-[15px] font-bold text-white">{playPasses}</p>
-              </div>
-              <div className="rounded-[10px] bg-black/40 px-3 py-2 transition-colors hover:bg-black/55">
-                <p className="text-[10.5px] text-muted">Tasks Done</p>
-                <p className="text-[15px] font-bold text-white">
-                  {completedTasks.length}/5
-                </p>
-              </div>
-            </div>
           </BotMessageBubble>
         )
 
