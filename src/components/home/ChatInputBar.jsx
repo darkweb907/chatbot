@@ -22,10 +22,10 @@ export function ChatInputBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`relative z-20 flex shrink-0 items-center gap-2 border-t px-3 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2.5 md:px-5 md:py-3 ${
+      className={`relative z-20 flex shrink-0 items-center gap-2 border-t px-3 pb-[max(14px,env(safe-area-inset-bottom))] transition-[background-color,border-color,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2.5 md:px-5 ${
         isMenuOpen
-          ? 'border-transparent bg-[#141416]'
-          : 'border-transparent bg-black md:border-divider md:bg-sidebar/95'
+          ? 'border-transparent bg-[#1A1A1ACC] pt-3 backdrop-blur-xl md:pt-4 md:pb-3.5'
+          : 'border-transparent bg-black pt-2.5 md:border-divider md:bg-sidebar/95 md:py-3'
       }`}
       data-node-id="116:97"
       data-name="Input field"
@@ -50,7 +50,7 @@ export function ChatInputBar({
           aria-label="Message"
           className={`h-[42px] w-full rounded-[22px] border pl-4 pr-10 text-[16px] text-white outline-none transition-all placeholder:text-[#727272] focus:border-brand/70 focus:ring-2 focus:ring-brand/20 sm:h-[44px] md:text-[14px] ${
             isMenuOpen
-              ? 'border-white/[0.06] bg-[#1e1e21]'
+              ? 'border-white/[0.08] bg-[#242428]/75'
               : 'border-transparent bg-surface'
           }`}
         />
@@ -81,7 +81,7 @@ export function ChatInputBar({
           aria-label="Voice message"
           className={`animate-pop inline-flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-full border text-white transition-all hover:bg-surface-hover active:scale-90 sm:size-[44px] ${
             isMenuOpen
-              ? 'border-white/[0.06] bg-[#1e1e21]'
+              ? 'border-white/[0.08] bg-[#242428]/75'
               : 'border-transparent bg-surface'
           }`}
         >

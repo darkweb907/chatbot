@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import arrowForward from '../../assets/figma/arrow-forward.svg'
 
 export const BOT_COMMANDS = [
@@ -16,6 +16,28 @@ export function CommandMenu({
   onClose,
 }) {
   const [showBookmarks, setShowBookmarks] = useState(false)
+  const prevCountRef = useRef(bookmarks.length)
+  const menuRef = useRef(null)
+
+  // Auto-expand Bookmark Commands whenever a new bookmark is added
+  useEffect(() => {
+    if (bookmarks.length > prevCountRef.current) {
+      setShowBookmarks(true)
+    }
+    prevCountRef.current = bookmarks.length
+  }, [bookmarks.length])
+
+  // Keep newly expanded bookmarks scrolled into view when menu opens or expands
+  useEffect(() => {
+    if (!isOpen || !showBookmarks) return
+    const timer = window.setTimeout(() => {
+      const el = menuRef.current
+      if (el) {
+        el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+      }
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [isOpen, showBookmarks, bookmarks.length])
 
   return (
     <div
@@ -23,12 +45,13 @@ export function CommandMenu({
       className="pointer-events-none absolute inset-x-0 bottom-full z-10 overflow-hidden md:left-5 md:right-auto md:w-[360px]"
     >
       <div
+        ref={menuRef}
         role="menu"
         aria-label="Command menu"
         data-node-id="133:113"
-        className={`max-h-[48dvh] w-full overflow-y-auto overscroll-contain rounded-t-[16px] border-t border-white/[0.06] bg-[#141416] pt-1.5 pb-1 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-x md:border-white/[0.06] ${
+        className={`max-h-[60dvh] w-full overflow-y-auto overscroll-contain rounded-t-[16px] border-t border-white/[0.08] bg-[#1A1A1ACC] pt-1.5 pb-3.5 backdrop-blur-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-x md:border-white/[0.08] ${
           isOpen
-            ? 'pointer-events-auto translate-y-0 opacity-100 shadow-[0_-12px_32px_rgba(0,0,0,0.55)]'
+            ? 'pointer-events-auto translate-y-0 opacity-100 shadow-[0_-12px_32px_rgba(0,0,0,0.45)]'
             : 'pointer-events-none translate-y-full opacity-0 shadow-none'
         }`}
       >
@@ -42,12 +65,12 @@ export function CommandMenu({
                 onSelectCommand(item.command)
                 onClose()
               }}
-              className="flex h-[50px] w-full cursor-pointer items-center justify-between bg-transparent pl-[26px] pr-[16px] text-left transition-colors duration-150 hover:bg-white/[0.05] active:bg-white/[0.09]"
+              className="flex h-[50px] w-full cursor-pointer items-center justify-between bg-transparent pl-[26px] pr-[16px] text-left transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
             >
               <span className="text-[15px] font-medium text-white">
                 {item.label}
               </span>
-              <span className="text-[12.5px] font-normal text-[#68686d]">
+              <span className="text-[12.5px] font-normal text-[#7a7a80]">
                 {item.command}
               </span>
             </button>
@@ -64,7 +87,7 @@ export function CommandMenu({
           aria-expanded={showBookmarks}
           tabIndex={isOpen ? 0 : -1}
           onClick={() => setShowBookmarks((prev) => !prev)}
-          className="flex h-[50px] w-full cursor-pointer items-center gap-[6px] bg-transparent pl-[10px] pr-[16px] text-left transition-colors duration-150 hover:bg-white/[0.05] active:bg-white/[0.09]"
+          className="flex h-[50px] w-full cursor-pointer items-center gap-[6px] bg-transparent pl-[10px] pr-[16px] text-left transition-colors duration-150 hover:bg-white/[0.06] active:bg-white/[0.1]"
         >
           <span
             className={`inline-flex size-[14px] shrink-0 items-center justify-center transition-transform duration-200 ease-out ${
@@ -77,6 +100,11 @@ export function CommandMenu({
           <span className="text-[15px] font-medium text-white">
             Bookmark Commands
           </span>
+          {bookmarks.length > 0 && (
+            <span className="ml-auto rounded-full bg-white/[0.09] px-2 py-0.5 text-[11px] font-medium text-secondary">
+              {bookmarks.length}
+            </span>
+          )}
         </button>
 
         <div
@@ -87,7 +115,7 @@ export function CommandMenu({
           }`}
           aria-hidden={!showBookmarks}
         >
-          <div className="overflow-hidden border-t border-white/[0.08] bg-black/25">
+          <div className="overflow-hidden border-t border-white/[0.08] bg-black/20">
             {bookmarks.length === 0 ? (
               <p className="px-[26px] py-3 text-[12px] text-muted">
                 No bookmarked commands yet. Tap “Add Bookmark” on a game card to
@@ -104,16 +132,16 @@ export function CommandMenu({
                     onSelectCommand(bm.command)
                     onClose()
                   }}
-                  className={`flex h-[46px] w-full cursor-pointer items-center justify-between bg-transparent pl-[26px] pr-[16px] text-left transition-colors hover:bg-white/[0.05] active:bg-white/[0.09] ${
+                  className={`flex h-[46px] w-full cursor-pointer items-center justify-between bg-transparent pl-[26px] pr-[16px] text-left transition-colors hover:bg-white/[0.06] active:bg-white/[0.1] ${
                     idx < bookmarks.length - 1
                       ? 'border-b border-white/[0.08]'
                       : ''
                   }`}
                 >
-                  <span className="truncate text-[13.5px] text-secondary">
+                  <span className="truncate text-[14px] text-secondary">
                     {bm.name}
                   </span>
-                  <span className="ml-2 shrink-0 text-[12px] text-brand">
+                  <span className="ml-2 shrink-0 text-[12px] font-medium text-brand">
                     {bm.command}
                   </span>
                 </button>
