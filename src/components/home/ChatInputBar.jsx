@@ -77,7 +77,7 @@ export function ChatInputBar({
               : 'border-transparent bg-surface'
           }`}
         >
-          <MicIcon className="size-[22px]" />
+          <MicIcon className="size-[20px]" />
         </button>
       )}
     </form>

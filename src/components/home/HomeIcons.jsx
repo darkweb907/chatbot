@@ -46,19 +46,19 @@ export function CommandMenuIcon({ isOpen = false, className = 'w-[18px] h-[14px]
       aria-hidden="true"
     >
       <span
-        className={`absolute left-0 h-[3px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen
             ? 'top-1/2 -translate-y-1/2 rotate-45'
             : 'top-[1px] translate-y-0 rotate-0'
         }`}
       />
       <span
-        className={`absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 rounded-full bg-current transition-all duration-200 ease-out ${
+        className={`absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 rounded-full bg-current transition-all duration-200 ease-out ${
           isOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
         }`}
       />
       <span
-        className={`absolute left-0 h-[3px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen
             ? 'top-1/2 -translate-y-1/2 -rotate-45'
             : 'bottom-[1px] translate-y-0 rotate-0'
@@ -93,10 +93,16 @@ export function MicIcon({ className = 'size-[20px]' }) {
     <svg
       className={className}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm7-3a1 1 0 0 0-2 0 5 5 0 1 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.93V21h-2a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-2v-2.07A7 7 0 0 0 19 12Z" />
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v3" />
     </svg>
   )
 }
