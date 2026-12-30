@@ -336,6 +336,18 @@
     }
   }
 
+  .wallpaper-pattern {
+    -webkit-mask-size: 360px 408px;
+    mask-size: 360px 408px;
+  }
+
+  @media (min-width: 768px) {
+    .wallpaper-pattern {
+      -webkit-mask-size: 420px 476px;
+      mask-size: 420px 476px;
+    }
+  }
+
   /* Subtle dark scrollbars */
   * {
     scrollbar-width: thin;
