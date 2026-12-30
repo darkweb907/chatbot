@@ -268,11 +268,11 @@ export function HomeView({
     )
   }
 
-  function handleBalanceDollarDrop() {
-    onChangePage?.('games')
+  function handleBalanceFollowUp(pageId, userLabel, botType) {
+    onChangePage?.(pageId)
     appendExchange(
-      'Dollar Drop',
-      { type: 'dollar-drop' },
+      userLabel,
+      { type: botType },
       {
         sender: 'MoneiBolt',
         text: `Your credit balance is ${balance.toFixed(2)} USDT. You can earn more by playing the Dollar Drop game and completing tasks.`,
@@ -456,11 +456,13 @@ export function HomeView({
             actions={[
               {
                 label: 'Dollar Drop',
-                onClick: handleBalanceDollarDrop,
+                onClick: () =>
+                  handleBalanceFollowUp('games', 'Dollar Drop', 'dollar-drop'),
               },
               {
                 label: 'Earn from Tasks',
-                onClick: () => handleCommand('/tasks'),
+                onClick: () =>
+                  handleBalanceFollowUp('tasks', 'Earn from Tasks', 'tasks'),
               },
             ]}
           >
