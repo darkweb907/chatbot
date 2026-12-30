@@ -68,7 +68,7 @@ export function BotMessageBubble({
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative w-fit min-w-0 max-w-full drop-shadow-[0_6px_18px_rgba(0,0,0,0.42)]">
         <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-bl-[12px] bg-[#242625]">
-          <div className="flex h-[28px] items-center gap-[2px] bg-[#242625] px-3.5 pt-1 sm:h-[30px]">
+          <div className="flex h-[32px] items-center gap-[2px] bg-[#242625] px-3.5 py-1 sm:h-[34px]">
             <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[14px]">
               {sender}
             </span>
