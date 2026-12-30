@@ -222,11 +222,11 @@ export function HomeView({
       ) {
         onChangePage?.('games')
         appendExchange(
-          '/dollardrop',
+          cmd === 'dollar drop' ? 'Dollar Drop' : '/dollardrop',
           { type: 'dollar-drop' },
           {
             sender: 'MoneiBolt',
-            text: 'A game you may play to participate in the campaign...',
+            text: 'A game you may play to participate in the campaign and earn campaign rewards.',
           }
         )
         return
@@ -263,7 +263,19 @@ export function HomeView({
       { type: 'dollar-drop' },
       {
         sender: 'MoneiBolt',
-        text: 'A game you may play to participate in the campaign...',
+        text: 'A game you may play to participate in the campaign and earn campaign rewards.',
+      }
+    )
+  }
+
+  function handleBalanceDollarDrop() {
+    onChangePage?.('games')
+    appendExchange(
+      'Dollar Drop',
+      { type: 'dollar-drop' },
+      {
+        sender: 'MoneiBolt',
+        text: `Your credit balance is ${balance.toFixed(2)} USDT. You can earn more by playing the Dollar Drop game and completing tasks.`,
       }
     )
   }
@@ -444,7 +456,7 @@ export function HomeView({
             actions={[
               {
                 label: 'Dollar Drop',
-                onClick: () => handleCommand('/dollardrop'),
+                onClick: handleBalanceDollarDrop,
               },
               {
                 label: 'Earn from Tasks',

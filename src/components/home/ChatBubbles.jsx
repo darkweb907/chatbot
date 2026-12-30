@@ -122,17 +122,21 @@ export function UserMessageBubble({
     >
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
       <div className="relative min-w-0 w-fit max-w-[72%] drop-shadow-[0_6px_18px_rgba(0,0,0,0.38)] sm:max-w-[66%] md:max-w-[360px] lg:max-w-[400px]">
-        <div className="font-ios relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] px-3.5 py-2 text-white">
+        <div
+          className={`font-ios relative z-10 overflow-hidden rounded-[18px] rounded-br-[12px] bg-[#1f4d18] text-white ${
+            replyTo ? 'p-[4px] pb-2' : 'px-3.5 py-2'
+          }`}
+        >
           {replyTo && (
-            <div className="mb-1.5 flex items-center gap-2 rounded-[8px] border-l-2 border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
+            <div className="mb-1.5 flex w-full items-center gap-2 rounded-[14px] border-l-[4px] border-[#6ee75f] bg-black/25 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-[4px]">
-                  <span className="text-[12px] font-semibold text-white">
+                  <span className="text-[12.5px] font-semibold leading-tight text-white">
                     {replyTo.sender || 'MoneiBolt'}
                   </span>
                   <VerifiedBadgeIcon className="size-[12px] shrink-0" />
                 </div>
-                <p className="truncate text-[12px] text-white/85">
+                <p className="mt-0.5 line-clamp-3 text-[12.5px] leading-[1.35] text-white/85">
                   {replyTo.text}
                 </p>
               </div>
@@ -142,7 +146,11 @@ export function UserMessageBubble({
             </div>
           )}
 
-          <div className="flex items-end gap-3">
+          <div
+            className={`flex w-full items-end justify-between gap-3 ${
+              replyTo ? 'px-2.5 pt-0.5' : ''
+            }`}
+          >
             <p className="min-w-0 break-words text-[14.5px] font-normal leading-[1.4] tracking-[-0.005em] text-white sm:text-[15px]">
               {text}
             </p>
