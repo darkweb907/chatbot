@@ -9,7 +9,12 @@ import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
 import { RocketIcon } from './HomeIcons'
-import { AddBookmarkSheet, DropGameSheet, TasksSheet } from './HomeSheets'
+import {
+  AddBookmarkSheet,
+  CampaignRulesSheet,
+  DropGameSheet,
+  TasksSheet,
+} from './HomeSheets'
 import {
   GetMorePlayPassSheet,
   InviteFriendsSheet,
@@ -91,6 +96,9 @@ const INITIAL_MESSAGES = [
   { id: 'init-bonus', type: 'bonus', timestamp: '9:41 AM' },
 ]
 
+const WELCOME_MESSAGE =
+  'Welcome to the Moniebolt Campaign on Testnet. Join tasks and games to participate and potentially earn up to 2,000 USDT in account credits as campaign incentives. The campaign credits shown in your campaign balance will be applied to your account, subject to eligibility, verification, and campaign terms. Full platform features will be introduced at launch.'
+
 export function HomeView({
   onChangePage,
   commandRequest,
@@ -107,7 +115,7 @@ export function HomeView({
   const [completedTasks, setCompletedTasks] = useState([])
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false)
-  // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats'
+  // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats' | 'campaign-rules'
   const [activeSheet, setActiveSheet] = useState(null)
   const [bookmarks, setBookmarks] = useState([
     { id: 'default-games', name: 'Dollar Drop', command: '/dollardrop' },
@@ -280,6 +288,14 @@ export function HomeView({
     )
   }
 
+  function handleWelcomeFollowUp(pageId, userLabel, botEntry) {
+    onChangePage?.(pageId)
+    appendExchange(userLabel, botEntry, {
+      sender: 'MoneiBolt',
+      text: WELCOME_MESSAGE,
+    })
+  }
+
   function handleCompleteTask(task) {
     if (completedTasks.includes(task.id)) return
     setCompletedTasks((prev) => [...prev, task.id])
@@ -391,14 +407,19 @@ export function HomeView({
             timestamp={msg.timestamp}
             delay={delay}
             actions={[
-              { label: 'Game', onClick: () => handleCommand('/games') },
-              { label: 'Tasks', onClick: () => handleCommand('/tasks') },
+              {
+                label: 'Game',
+                onClick: () =>
+                  handleWelcomeFollowUp('games', 'Game', { type: 'games' }),
+              },
+              {
+                label: 'Tasks',
+                onClick: () =>
+                  handleWelcomeFollowUp('tasks', 'Tasks', { type: 'tasks' }),
+              },
               {
                 label: 'Campaign Rules',
-                onClick: () =>
-                  onToast(
-                    'Credits apply at launch, subject to verification & terms.'
-                  ),
+                onClick: () => setActiveSheet('campaign-rules'),
               },
             ]}
           >
@@ -425,12 +446,7 @@ export function HomeView({
               </div>
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">
-              Welcome to the Moniebolt Campaign on Testnet. Join tasks and games
-              to participate and potentially earn up to 2,000 USDT in account
-              credits as campaign incentives. The campaign credits shown in your
-              campaign balance will be applied to your account, subject to
-              eligibility, verification, and campaign terms. Full platform
-              features will be introduced at launch.
+              {WELCOME_MESSAGE}
             </p>
           </BotMessageBubble>
         )
@@ -698,6 +714,10 @@ export function HomeView({
           onCompleteTask={handleCompleteTask}
           onClose={() => setActiveSheet(null)}
         />
+      )}
+
+      {activeSheet === 'campaign-rules' && (
+        <CampaignRulesSheet onClose={() => setActiveSheet(null)} />
       )}
 
       {activeSheet === 'game' && (

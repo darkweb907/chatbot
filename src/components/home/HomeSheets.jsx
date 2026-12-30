@@ -16,6 +16,22 @@ export const INITIAL_TASKS = [
   { id: 'invite', title: 'Invite 5 friends', reward: 5, iconType: 'users' },
 ]
 
+export function CampaignRulesSheet({ onClose }) {
+  return (
+    <SheetShell
+      title="Campaign Rules"
+      subtitle="Important information about campaign rewards"
+      onClose={onClose}
+    >
+      <p className="text-[14px] leading-[1.6] text-secondary">
+        Campaign credits earned on Testnet (up to 2,000 USDT) will be applied to
+        your account at launch, subject to eligibility, verification, and
+        campaign terms.
+      </p>
+    </SheetShell>
+  )
+}
+
 export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
   return (
     <SheetShell
