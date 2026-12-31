@@ -157,20 +157,6 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
         shakeTimerRef.current = window.setTimeout(() => setIsShaking(false), 380)
       })
 
-      const burstId = `b-${Date.now()}-${Math.random()}`
-      setBursts((prev) => [
-        ...prev.slice(-6),
-        {
-          id: burstId,
-          x: e.clientX,
-          y: e.clientY,
-          label: 'RESET! 0',
-          isBomb: true,
-        },
-      ])
-      window.setTimeout(() => {
-        setBursts((prev) => prev.filter((b) => b.id !== burstId))
-      }, 700)
       return
     }
 
@@ -185,7 +171,6 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
         x: e.clientX,
         y: e.clientY,
         label: '+1',
-        isBomb: false,
       },
     ])
     window.setTimeout(() => {
@@ -377,9 +362,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
         <span
           key={burst.id}
           style={{ left: burst.x, top: burst.y }}
-          className={`animate-burst pointer-events-none fixed z-[110] text-[20px] font-extrabold whitespace-nowrap drop-shadow-lg ${
-            burst.isBomb ? 'text-[#ff4d6d]' : 'text-[#8bf57f]'
-          }`}
+          className="animate-burst pointer-events-none fixed z-[110] text-[20px] font-extrabold whitespace-nowrap text-[#8bf57f] drop-shadow-lg"
         >
           {burst.label}
         </span>

@@ -5,14 +5,14 @@ function BubbleTailLeft({ className = '' }) {
   return (
     <svg
       className={className}
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M8 0H24V24C17.8 23.8 13.2 22.2 9.8 19.3C7.2 21.6 3.6 23.4 0.7 23.2C0 23.2 0 22.5 0.5 22C4.3 18.8 7.2 14.2 8 8V0Z"
+        d="M8 0H22V22C16.5 21.8 12 20.3 8.8 17.5C6.5 19.8 3.2 21.5 0.6 21.2C0 21.2 0 20.5 0.5 20C4 16.8 6.8 12.4 8 7V0Z"
         fill="currentColor"
       />
     </svg>
@@ -105,7 +105,7 @@ export function BotMessageBubble({
         </div>
 
         {/* Subtle iMessage-style bottom-left tail */}
-        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[11px] z-0 text-[#242625]" />
+        <BubbleTailLeft className="pointer-events-none absolute bottom-0 -left-[7px] z-0 text-[#242625]" />
       </div>
     </div>
   )
