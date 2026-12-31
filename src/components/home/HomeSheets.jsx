@@ -120,7 +120,7 @@ export function DropGameSheet({
     >
       <div className="mt-4 flex flex-col gap-3.5">
         {/* Main Dollar Drop card matching Figma (270:566) */}
-        <div className="overflow-hidden rounded-[16px] bg-[#31252B]">
+        <div className="overflow-hidden rounded-[16px] bg-surface">
           <div className="flex flex-col items-center gap-3 px-4 pt-4 pb-3.5">
            <img
                           src={airdropParachuteImg}
