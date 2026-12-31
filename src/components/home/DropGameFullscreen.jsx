@@ -347,10 +347,10 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
             </button>
           ))}
 
-        {/* Finished summary card */}
+        {/* Finished summary card sitting directly over the chat wallpaper */}
         {finished && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/60 px-4 backdrop-blur-xs">
-            <div className="animate-scale-in flex w-full max-w-[360px] flex-col items-center gap-4 rounded-[22px] border border-white/10 bg-surface/95 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.8)]">
+          <div className="absolute inset-0 flex items-center justify-center px-4">
+            <div className="animate-scale-in flex w-full max-w-[360px] flex-col items-center gap-4 rounded-[22px] border border-white/8 bg-surface/95 p-6 text-center shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-sm">
               <img
                 src={dollarDropImg}
                 alt="Dollar Drop"
