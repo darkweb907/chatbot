@@ -313,7 +313,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
                   </p>
                 ) : (
                   <p className="mt-1 text-[13px] font-medium text-[#d99f26]">
-                    No USDT collected. Collect at least 10 points.
+                    No USDT reward. Collect at least 10 points.
                   </p>
                 )}
                 {bombsHit > 0 && (

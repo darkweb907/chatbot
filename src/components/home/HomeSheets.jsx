@@ -36,7 +36,7 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
   return (
     <SheetShell
       title="Tasks"
-      subtitle="Complete tasks to earn campaign USDT credits"
+     
       onClose={onClose}
       nodeId="263:1106"
     >

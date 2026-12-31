@@ -44,7 +44,7 @@ export function Header({
               height="36"
               className="block size-[36px] shrink-0 rounded-full object-cover object-[center_58%]"
             />
-            <span className="truncate text-[17px] font-normal leading-none text-white">
+            <span className="truncate text-[17px] font-normal leading-[1.25] text-white">
               {displayName}
             </span>
           </button>

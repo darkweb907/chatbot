@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
-import dollarDropImg from '../../assets/figma/dollar-drop.png'
+import airdropParachuteImg from '../../assets/figma/airdrop-parachute.jpg'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
@@ -20,6 +20,10 @@ import {
   InviteFriendsSheet,
 } from './InviteAndPassSheets'
 import { TestnetBanner } from './TestnetBanner'
+
+const AIRDROP_INITIAL_AMOUNT = 0.04
+const AIRDROP_RESET_SECONDS = 24 * 60 * 60
+const AIRDROP_INCREMENT_PER_SECOND = 0.001
 
 export const HOME_PAGES = [
   {
@@ -121,7 +125,14 @@ export function HomeView({
     { id: 'default-games', name: 'Dollar Drop', command: '/dollardrop' },
   ])
   const [friends, setFriends] = useState([])
-  const [accruedMoney, setAccruedMoney] = useState(0.14)
+  const [airdropNow, setAirdropNow] = useState(() => Date.now())
+  const [airdropCycle, setAirdropCycle] = useState(() => {
+    const startedAt = Date.now()
+    return {
+      startedAt,
+      expiresAt: startedAt + AIRDROP_RESET_SECONDS * 1000,
+    }
+  })
   const [totalMoneyClaimed, setTotalMoneyClaimed] = useState(0)
   const [claimHistory, setClaimHistory] = useState([
     {
@@ -136,6 +147,39 @@ export function HomeView({
   const nextIdRef = useRef(1)
   const lastHandledRequestRef = useRef(null)
   const lastHandledClearChatRef = useRef(clearChatRequest)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const now = Date.now()
+      setAirdropNow(now)
+      setAirdropCycle((cycle) =>
+        now >= cycle.expiresAt
+          ? {
+              startedAt: now,
+              expiresAt: now + AIRDROP_RESET_SECONDS * 1000,
+            }
+          : cycle
+      )
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const cycleExpired = airdropNow >= airdropCycle.expiresAt
+  const elapsedSeconds = cycleExpired
+    ? 0
+    : Math.max(
+        0,
+        Math.min(
+          AIRDROP_RESET_SECONDS,
+          Math.floor((airdropNow - airdropCycle.startedAt) / 1000)
+        )
+      )
+  const accruedMoney = Number(
+    (AIRDROP_INITIAL_AMOUNT + elapsedSeconds * AIRDROP_INCREMENT_PER_SECOND).toFixed(3)
+  )
+  const airdropExpiresIn = cycleExpired
+    ? AIRDROP_RESET_SECONDS
+    : Math.max(0, Math.ceil((airdropCycle.expiresAt - airdropNow) / 1000))
 
   const makeId = (prefix) => `${prefix}-${nextIdRef.current++}`
 
@@ -367,7 +411,12 @@ export function HomeView({
 
   function handleClaimMoney(amount) {
     const nowLabel = getNowLabel()
-    setAccruedMoney(0)
+    const now = Date.now()
+    setAirdropNow(now)
+    setAirdropCycle({
+      startedAt: now,
+      expiresAt: now + AIRDROP_RESET_SECONDS * 1000,
+    })
     setTotalMoneyClaimed((t) => Number((t + amount).toFixed(3)))
     setClaimHistory((prev) => [
       {
@@ -517,7 +566,7 @@ export function HomeView({
             avatar={
               <span className="mb-[2px] flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
                 <img
-                  src={dollarDropImg}
+                  src={moneiboltLogo}
                   alt=""
                   width="24"
                   height="24"
@@ -542,11 +591,11 @@ export function HomeView({
           >
             <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
               <img
-                src={dollarDropImg}
-                alt="Dollar Drop"
-                width="90"
-                height="90"
-                className="animate-float block size-[90px] object-contain"
+                src={airdropParachuteImg}
+                alt="Airdrop parachute"
+                width="138"
+                height="138"
+                className="animate-float block size-[138px] object-cover"
               />
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">
@@ -571,7 +620,7 @@ export function HomeView({
               Complete tasks to participate in the campaign and earn campaign
               rewards, including Play Pass and USDT credits.
             </p>
-            <div className="mx-3.5 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12.5px]">
+            {/* <div className="mx-3.5 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12.5px]">
               <div className="flex items-center justify-between">
                 <span className="text-muted">Completed</span>
                 <span className="font-semibold text-brand">
@@ -584,7 +633,7 @@ export function HomeView({
                   style={{ width: `${(completedTasks.length / 5) * 100}%` }}
                 />
               </div>
-            </div>
+            </div> */}
           </BotMessageBubble>
         )
 
@@ -602,15 +651,15 @@ export function HomeView({
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               Invite friends to earn play passes. You will receive{' '}
-              <span className="font-semibold text-brand">+1 🎟 play pass</span>{' '}
+              <span className="font-semibold">+1 🎟 play pass</span>{' '}
               for each friend who joins successfully through your invite link.
             </p>
-            <div className="mx-3.5 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12.5px]">
+            {/* <div className="mx-3.5 mt-2.5 flex items-center justify-between rounded-[10px] bg-black/40 px-3 py-2 text-[12.5px]">
               <span className="text-muted">Friends joined</span>
               <span className="font-semibold text-white">
                 {friends.length} {friends.length === 1 ? 'Friend' : 'Friends'}
               </span>
-            </div>
+            </div> */}
           </BotMessageBubble>
         )
 
@@ -775,7 +824,7 @@ export function HomeView({
       {activeSheet === 'claim' && (
         <MoneyClaimSheet
           accruedMoney={accruedMoney}
-          setAccruedMoney={setAccruedMoney}
+          expiresIn={airdropExpiresIn}
           claimHistory={claimHistory}
           onClaim={handleClaimMoney}
           onClose={() => setActiveSheet(null)}
