@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BackArrowIcon, CheckIcon } from '../Icons'
-import { UsersIcon, CopyIcon, TicketIcon } from './HomeIcons'
+import { UsersIcon, CopyIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export function InviteFriendsSheet({
@@ -30,19 +30,19 @@ export function InviteFriendsSheet({
     >
       <div className="flex flex-col gap-4">
         {/* Referral link card */}
-        <div className="animate-msg-left flex flex-col gap-2 rounded-[14px] border border-white/8 bg-surface p-3.5">
-          <span className="text-[12px] font-medium text-muted">
+        <div className="animate-msg-left flex flex-col gap-2.5 rounded-[14px] border border-white/8 bg-surface p-4">
+          <span className="text-[12.5px] font-medium text-muted">
             Your invite link
           </span>
           <div className="flex items-center gap-2">
-            <span className="min-w-0 flex-1 truncate rounded-[10px] bg-black/45 px-3 py-2 text-[12.5px] text-secondary">
+            <span className="flex h-[42px] min-w-0 flex-1 items-center truncate rounded-[10px] bg-black/45 px-3 text-[12.5px] text-secondary">
               {referralLink}
             </span>
             <button
               type="button"
               onClick={handleCopy}
               aria-label="Copy invite link"
-              className="inline-flex h-[36px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] bg-white/10 px-3 text-[12.5px] font-semibold text-white transition-all hover:bg-white/18 active:scale-95"
+              className="inline-flex h-[42px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] bg-white/10 px-4 text-[13px] font-semibold text-white transition-all hover:bg-white/18 active:scale-95"
             >
               {copied ? (
                 <>
@@ -93,7 +93,7 @@ export function InviteFriendsSheet({
                   </div>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
-                  <TicketIcon className="size-[12px]" />
+                  <span aria-hidden="true" className="text-[14px] leading-none">🎟️</span>
                   +1
                 </span>
               </li>
@@ -181,14 +181,14 @@ export function GetMorePlayPassSheet({
           <div
             key={opt.id}
             style={{ animationDelay: `${idx * 50}ms` }}
-            className="animate-msg-left flex items-center justify-between gap-3 rounded-[14px] bg-surface px-3.5 py-3 transition-colors hover:bg-surface-hover"
+            className="animate-msg-left flex min-h-[68px] items-center justify-between gap-3 rounded-[14px] bg-surface px-3.5 py-3 transition-colors hover:bg-surface-hover"
           >
             <div className="min-w-0">
               <p className="truncate text-[14.5px] font-medium text-white">
                 {opt.title}
               </p>
               <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-secondary">
-                <TicketIcon className="size-[14px] text-brand" />
+                <span aria-hidden="true" className="text-[14px] leading-none">🎟️</span>
                 <span>{opt.reward}</span>
               </div>
             </div>
@@ -205,7 +205,7 @@ export function GetMorePlayPassSheet({
         {/* Watch Ads row */}
         <div
           style={{ animationDelay: '100ms' }}
-          className="animate-msg-left flex flex-col gap-2.5 rounded-[14px] bg-surface px-3.5 py-3 transition-colors hover:bg-surface-hover"
+          className="animate-msg-left flex min-h-[68px] flex-col justify-center gap-2.5 rounded-[14px] bg-surface px-3.5 py-3 transition-colors hover:bg-surface-hover"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -213,7 +213,7 @@ export function GetMorePlayPassSheet({
                 Watch Ads
               </p>
               <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-secondary">
-                <TicketIcon className="size-[14px] text-brand" />
+                <span aria-hidden="true" className="text-[14px] leading-none">🎟️</span>
                 <span>1/ad</span>
               </div>
             </div>
@@ -221,7 +221,7 @@ export function GetMorePlayPassSheet({
               type="button"
               disabled={adProgress !== null}
               onClick={handleWatchAd}
-              className="inline-flex h-[34px] min-w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-3.5 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-[38px] min-w-[56px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {adProgress !== null ? `${adProgress}%` : 'Go'}
             </button>
@@ -241,7 +241,7 @@ export function GetMorePlayPassSheet({
           <button
             type="button"
             onClick={onBack}
-            className="mt-1 inline-flex cursor-pointer items-center justify-center gap-1.5 bg-transparent py-1 text-[13px] font-medium text-secondary transition-colors hover:text-white"
+            className="mt-4 inline-flex cursor-pointer items-center justify-center gap-1.5 bg-transparent py-1 text-[13px] font-medium text-secondary transition-colors hover:text-white"
           >
             <BackArrowIcon className="size-[14px]" />
             <span>Back to Dollar Drop</span>

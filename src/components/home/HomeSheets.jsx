@@ -5,7 +5,7 @@ import socialYoutube from '../../assets/figma/social-youtube.png'
 import dollarDropImg from '../../assets/figma/dollar-drop.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
-import { TicketIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
+import { UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
@@ -135,9 +135,7 @@ export function DropGameSheet({
                   Dollar Drop
                 </p>
                 <div className="mt-1 flex items-center gap-1.5 text-[14px] font-medium text-white">
-                  <span className="inline-flex size-[18px] items-center justify-center rounded-[4px] bg-[#f472b6]/25 text-[#f472b6]">
-                    <TicketIcon className="size-[13px]" />
-                  </span>
+                  <span aria-hidden="true" className="text-[18px] leading-none">🎟️</span>
                   <span>{playPasses}</span>
                 </div>
               </div>
@@ -168,9 +166,7 @@ export function DropGameSheet({
         ) : (
           <div className="flex h-[52px] items-center justify-between gap-2 rounded-[14px] bg-white pl-3.5 pr-1.5">
             <div className="flex min-w-0 items-center gap-2 text-[14px] font-medium text-black">
-              <span className="inline-flex size-[20px] shrink-0 items-center justify-center rounded-[4px] bg-[#f472b6]/25 text-[#e11d74]">
-                <TicketIcon className="size-[14px]" />
-              </span>
+              <span aria-hidden="true" className="shrink-0 text-[18px] leading-none">🎟️</span>
               <span className="truncate">1 free play pass</span>
             </div>
             <button
