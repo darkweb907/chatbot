@@ -176,8 +176,17 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
         if (cancelled) return
         const id = nextIdRef.current++
         const lane = takeNextLane()
-        const nextItem = createDropItem(id, timeLeftRef.current, lane)
-        setItems((prev) => [...prev, nextItem])
+        setItems((prev) => {
+          // Only allow at most 1 bomb on screen at a time
+          const hasActiveBomb = prev.some((item) => item.type === 'bomb')
+          const nextItem = createDropItem(
+            id,
+            timeLeftRef.current,
+            lane,
+            hasActiveBomb ? { forceType: 'dollar' } : undefined
+          )
+          return [...prev, nextItem]
+        })
         scheduleNext()
       }, spawnDelay)
     }
