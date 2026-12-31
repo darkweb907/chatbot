@@ -2,7 +2,7 @@ import { useState } from 'react'
 import socialX from '../../assets/figma/social-x.png'
 import socialTelegram from '../../assets/figma/social-telegram.png'
 import socialYoutube from '../../assets/figma/social-youtube.png'
-import dollarDropImg from '../../assets/figma/dropDollar.png'
+import airdropParachuteImg from '../../assets/figma/dropDollar.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
 import { UsdtBadgeIcon, UsersIcon } from './HomeIcons'
@@ -123,11 +123,11 @@ export function DropGameSheet({
         <div className="overflow-hidden rounded-[16px] bg-[#211d21]">
           <div className="flex flex-col items-center gap-3 px-4 pt-4 pb-3.5">
             <img
-              src={dollarDropImg}
-              alt="Dollar Drop"
-              width="80"
-              height="80"
-              className="animate-float block size-[80px] object-cover"
+              src={airdropParachuteImg}
+              alt="Airdrop Parachute"
+              width="112"
+              height="112"
+              className="animate-float block size-[112px] object-contain"
             />
             <div className="flex w-full items-center justify-between pt-1">
               <div>

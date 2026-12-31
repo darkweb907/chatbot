@@ -574,7 +574,7 @@ export function HomeView({
             avatar={
               <span className="mb-[2px] flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
                 <img
-                  src={moneiboltLogo}
+                  src={airdropParachuteImg}
                   alt=""
                   width="24"
                   height="24"
