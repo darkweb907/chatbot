@@ -125,9 +125,9 @@ export function DropGameSheet({
             <img
               src={dollarDropImg}
               alt="Dollar Drop"
-              width="90"
-              height="90"
-              className="animate-float block size-[90px] object-contain"
+              width="80"
+              height="80"
+              className="animate-float block size-[80px] object-cover"
             />
             <div className="flex w-full items-center justify-between pt-1">
               <div>
