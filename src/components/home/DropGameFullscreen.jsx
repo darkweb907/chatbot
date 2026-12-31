@@ -35,10 +35,10 @@ function getDifficulty(remainingSeconds) {
     1,
     Math.max(0, (ROUND_SECONDS - remainingSeconds) / ROUND_SECONDS)
   )
-  // Smooth, steady rhythm with no abrupt speed jumps or random jitter
-  const fallDuration = Number((3.2 - progress * 0.95).toFixed(2)) // 3.20s -> 2.25s
-  const spawnDelay = Math.round(660 - progress * 260) // 660ms -> 400ms
-  const bombChance = 0.18 + progress * 0.08
+  // Smooth, steady rhythm with generous drop density so 50+ is very achievable
+  const fallDuration = Number((3.3 - progress * 0.85).toFixed(2)) // 3.30s -> 2.45s
+  const spawnDelay = Math.round(380 - progress * 140) // 380ms -> 240ms
+  const bombChance = 0.14 + progress * 0.06
   return { progress, fallDuration, spawnDelay, bombChance }
 }
 
@@ -64,11 +64,11 @@ function createDropItem(id, remainingSeconds, laneIndex, options = {}) {
 
 function createOpeningWave() {
   const lanes = shuffleArray([0, 1, 2, 3, 4])
-  const types = shuffleArray(['dollar', 'dollar', 'dollar', 'bomb'])
+  const types = shuffleArray(['dollar', 'dollar', 'dollar', 'dollar', 'bomb'])
   const items = types.map((type, idx) =>
     createDropItem(idx + 1, ROUND_SECONDS, lanes[idx], {
       forceType: type,
-      delay: Number((idx * 0.24).toFixed(2)),
+      delay: Number((idx * 0.16).toFixed(2)),
     })
   )
   return {

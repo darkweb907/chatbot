@@ -144,7 +144,7 @@ export function HomeView({
   const [friends, setFriends] = useState([])
   const [airdropNow, setAirdropNow] = useState(() => Date.now())
   const [airdropCycle, setAirdropCycle] = useState(() => {
-    const startedAt = Date.now() - 60 * 60 * 1000
+    const startedAt = Date.now()
     return {
       startedAt,
       expiresAt: startedAt + AIRDROP_RESET_SECONDS * 1000,
