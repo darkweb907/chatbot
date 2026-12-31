@@ -228,9 +228,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
 
   return createPortal(
     <div
-      className={`animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[100] flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none ${
-        isShaking ? 'animate-shake' : ''
-      }`}
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[100] flex h-[var(--app-height,100dvh)] flex-col overflow-hidden bg-black select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Dollar Drop Game"
@@ -268,7 +266,11 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
       </div>
 
       {/* Falling parachutes play area — equal medium size (50×68) for all assets */}
-      <div className="relative z-10 flex-1 overflow-hidden">
+      <div
+        className={`relative z-10 flex-1 overflow-hidden ${
+          isShaking ? 'animate-shake' : ''
+        }`}
+      >
         {!finished &&
           items.map((item) => (
             <button
@@ -326,7 +328,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
                   </p>
                 ) : (
                   <p className="mt-1 text-[13px] font-medium text-[#d99f26]">
-                    No USDT reward — collect at least 10 points for 0.01 USDT.
+                    No USDT collected. Collect at least 10 points.
                   </p>
                 )}
                 {bombsHit > 0 && (
