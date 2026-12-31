@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
-import airdropParachuteImg from '../../assets/figma/airdrop-parachute.jpg'
+import airdropParachuteImg from '../../assets/figma/drop.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'

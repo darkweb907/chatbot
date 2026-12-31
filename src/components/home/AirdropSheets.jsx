@@ -362,7 +362,7 @@ export function MoneyClaimSheet({
               Accruing
             </span>
             <span className="my-0.5 text-[23px] font-bold leading-tight tracking-tight text-brand tabular-nums sm:text-[25px] md:text-[28px]">
-              {accruedMoney.toFixed(3)}
+              0.041
             </span>
             <span className="text-[11px] font-normal leading-tight text-[#9e9ea3] md:text-[12px]">
               MONEY/hour

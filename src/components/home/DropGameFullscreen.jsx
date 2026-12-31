@@ -231,6 +231,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
       )}
 
       {/* Top HUD: ONLY timer pill (left) and score (right); no app header or logo */}
+     {!finished &&
       <div className="relative z-20 flex items-center justify-between px-3 pt-[max(12px,calc(env(safe-area-inset-top)+8px))] pb-2 sm:px-5 md:px-8 md:pt-4">
         <div
           className={`inline-flex h-[36px] min-w-[62px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3 text-[13px] font-bold tracking-wide text-[#ef4444] tabular-nums transition-shadow sm:h-[40px] sm:min-w-[66px] sm:px-3.5 sm:text-[14px] ${
@@ -249,7 +250,8 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
           {score}
         </span>
       </div>
-
+ 
+     }
       {/* Falling parachutes play area — equal medium size (50×68) for all assets */}
       <div
         className={`relative z-10 flex-1 overflow-hidden ${
