@@ -4,6 +4,7 @@ import airdropParachuteImg from '../../assets/figma/dropDollar.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
+import { BotProfileSheet } from './BotProfileSheet'
 import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
@@ -87,6 +88,26 @@ const SAMPLE_FRIEND_NAMES = [
   'Tunde A.',
 ]
 
+const BOT_PROFILES = {
+  moneibolt: {
+    id: 'moneibolt',
+    name: 'MoneiBolt',
+    bid: '1004829104',
+    avatar: moneiboltLogo,
+    avatarClassName: 'object-cover',
+    verified: true,
+  },
+  'dollar-drop': {
+    id: 'dollar-drop',
+    name: 'Dollar Drop',
+    bid: '4786443785',
+    avatar: airdropParachuteImg,
+    avatarBg: 'bg-surface',
+    avatarClassName: 'object-contain',
+    verified: true,
+  },
+}
+
 function getNowLabel() {
   return new Date()
     .toLocaleTimeString('en-US', {
@@ -121,8 +142,10 @@ export function HomeView({
   const [completedTasks, setCompletedTasks] = useState([])
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false)
-  // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats' | 'campaign-rules'
+  // null | 'tasks' | 'game' | 'get-more' | 'game-play' | 'bookmark' | 'friends' | 'claim' | 'stats' | 'campaign-rules' | 'bot-profile'
   const [activeSheet, setActiveSheet] = useState(null)
+  const [selectedBot, setSelectedBot] = useState(null)
+  const [flaggedBots, setFlaggedBots] = useState(() => ({}))
   const [bookmarks, setBookmarks] = useState([
     { id: 'default-games', name: 'Dollar Drop', command: '/dollardrop' },
   ])
@@ -211,6 +234,7 @@ export function HomeView({
     setMessages([])
     setIsCommandMenuOpen(false)
     setActiveSheet(null)
+    setSelectedBot(null)
   }, [clearChatRequest])
 
   // Smoothly scroll to the bottom whenever a new message joins
@@ -443,6 +467,19 @@ export function HomeView({
     onToast('Ad complete! +1 Play Pass added')
   }
 
+  function handleOpenBotProfile(bot) {
+    setSelectedBot(bot)
+    setActiveSheet('bot-profile')
+  }
+
+  function handleFlagBot(bot, flagDetails) {
+    setFlaggedBots((prev) => ({
+      ...prev,
+      [bot.id]: flagDetails,
+    }))
+    onToast(`Flagged ${bot.name} for review`)
+  }
+
   function renderMessage(msg, idx) {
     const delay = idx < 2 ? idx * 120 : 0
 
@@ -463,6 +500,7 @@ export function HomeView({
             key={msg.id}
             timestamp={msg.timestamp}
             delay={delay}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Game',
@@ -510,7 +548,12 @@ export function HomeView({
 
       case 'bonus':
         return (
-          <BotMessageBubble key={msg.id} timestamp={msg.timestamp} delay={delay}>
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            delay={delay}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
+          >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               You’ve received a welcome bonus of{' '}
               <span className="whitespace-nowrap font-bold text-white">
@@ -526,6 +569,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Dollar Drop',
@@ -555,6 +599,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Dollar Drop', onClick: handleShowDollarDrop },
             ]}
@@ -571,8 +616,9 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             sender="Dollar Drop"
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES['dollar-drop'])}
             avatar={
-              <span className="mb-[2px] flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
+              <span className="flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
                 <img
                   src={airdropParachuteImg}
                   alt=""
@@ -620,6 +666,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Do Tasks', onClick: () => setActiveSheet('tasks') },
             ]}
@@ -650,6 +697,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Invite Friends',
@@ -676,6 +724,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Claim $MONEY', onClick: () => setActiveSheet('claim') },
               { label: 'Stats', onClick: () => setActiveSheet('stats') },
@@ -712,7 +761,11 @@ export function HomeView({
       case 'bot-text':
       default:
         return (
-          <BotMessageBubble key={msg.id} timestamp={msg.timestamp}>
+          <BotMessageBubble
+            key={msg.id}
+            timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
+          >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               {msg.text}
             </p>
@@ -845,6 +898,18 @@ export function HomeView({
           totalClaimed={totalMoneyClaimed}
           onToast={onToast}
           onClose={() => setActiveSheet(null)}
+        />
+      )}
+
+      {activeSheet === 'bot-profile' && selectedBot && (
+        <BotProfileSheet
+          bot={selectedBot}
+          flagInfo={flaggedBots[selectedBot.id] || null}
+          onFlag={handleFlagBot}
+          onClose={() => {
+            setActiveSheet(null)
+            setSelectedBot(null)
+          }}
         />
       )}
     </div>

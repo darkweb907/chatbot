@@ -435,3 +435,16 @@ export function LogoutIcon({ className = 'size-[18px]' }) {
   )
 }
 
+export function FlagIcon({ className = 'size-[18px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5 3a1 1 0 0 1 1 1v1h12.2a.8.8 0 0 1 .64 1.28L16.3 9.7l2.54 3.42a.8.8 0 0 1-.64 1.28H6v6a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Z" />
+    </svg>
+  )
+}
+

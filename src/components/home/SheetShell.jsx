@@ -5,6 +5,7 @@ import { BackArrowIcon } from '../Icons'
 export function SheetShell({
   title,
   subtitle,
+  ariaLabel,
   onClose,
   onBack,
   children,
@@ -12,12 +13,14 @@ export function SheetShell({
   nodeId,
   maxWidth = 'md:max-w-[430px]',
 }) {
+  const accessibleLabel = ariaLabel || title || 'Sheet'
+
   return createPortal(
     <div
       className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[110] flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/65 backdrop-blur-[2px] md:items-center md:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-label={accessibleLabel}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -48,7 +51,7 @@ export function SheetShell({
         <button
           type="button"
           onClick={onClose}
-          aria-label={`Close ${title}`}
+          aria-label={`Close ${accessibleLabel}`}
           className="absolute top-4 right-4 z-20 inline-flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-surface transition-all hover:bg-surface-hover active:scale-90"
         >
           <img src={closeIcon} alt="" width="18" height="18" />

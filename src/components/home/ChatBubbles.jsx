@@ -43,26 +43,42 @@ export function BotMessageBubble({
   timestamp = '9:41 AM',
   actions = [],
   delay = 0,
+  onAvatarClick,
   children,
   className = '',
 }) {
   const isCustomAvatar = avatar && typeof avatar !== 'string'
+  const avatarNode = isCustomAvatar ? (
+    avatar
+  ) : (
+    <img
+      src={avatar || moneiboltLogo}
+      alt=""
+      width="24"
+      height="24"
+      className="block size-[24px] shrink-0 rounded-full object-cover"
+    />
+  )
 
   return (
     <div
       style={delay ? { animationDelay: `${delay}ms` } : undefined}
       className={`animate-msg-left flex max-w-[82%] items-end justify-start gap-[9px] self-start sm:max-w-[74%] md:max-w-[400px] lg:max-w-[440px] xl:max-w-[460px] ${className}`}
     >
-      {isCustomAvatar ? (
-        avatar
+      {onAvatarClick ? (
+        <button
+          type="button"
+          onClick={onAvatarClick}
+          aria-label={`View ${sender} bot profile`}
+          title={`${sender} profile`}
+          className="mb-[2px] inline-flex size-[24px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-95"
+        >
+          {avatarNode}
+        </button>
       ) : (
-        <img
-          src={avatar || moneiboltLogo}
-          alt=""
-          width="24"
-          height="24"
-          className="mb-[2px] block size-[24px] shrink-0 rounded-full object-cover"
-        />
+        <span className="mb-[2px] inline-flex size-[24px] shrink-0 items-center justify-center overflow-hidden rounded-full">
+          {avatarNode}
+        </span>
       )}
 
       {/* Wrapper carries drop-shadow so bubble + tail read as one seamless shape */}
