@@ -603,7 +603,7 @@ export function HomeView({
                 alt="Airdrop parachute"
                 width="138"
                 height="138"
-                className="animate-float block size-[138px] object-cover"
+                className="animate-float block size-[90px] object-cover"
               />
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">
