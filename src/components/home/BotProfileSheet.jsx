@@ -14,6 +14,7 @@ const FLAG_REASONS = [
 export function BotProfileSheet({
   bot,
   flagInfo = null,
+  canFlag = true,
   onFlag,
   onClose,
 }) {
@@ -41,6 +42,7 @@ export function BotProfileSheet({
 
   function handleSubmitFlag(e) {
     e.preventDefault()
+    if (!canFlag) return
     onFlag?.(bot, {
       reason,
       details: details.trim(),
@@ -150,28 +152,32 @@ export function BotProfileSheet({
           BID: {bot.bid}
         </p>
 
-        <button
-          type="button"
-          disabled={isFlagged}
-          onClick={() => setStep('flag')}
-          className={`relative mt-7 flex h-[48px] w-full items-center justify-center rounded-[12px] border px-4 text-[15.5px] font-medium transition-all ${
-            isFlagged
-              ? 'cursor-default border-[#ff6b6b]/35 bg-[#ff6b6b]/10 text-[#ff6b6b]'
-              : 'cursor-pointer border-white/15 bg-transparent text-white hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.98]'
-          }`}
-        >
-          <FlagIcon
-            className={`absolute left-4 size-[17px] ${
-              isFlagged ? 'text-[#ff6b6b]' : 'text-white'
-            }`}
-          />
-          <span>{isFlagged ? 'Flagged' : 'Flag'}</span>
-        </button>
+        {canFlag && (
+          <>
+            <button
+              type="button"
+              disabled={isFlagged}
+              onClick={() => setStep('flag')}
+              className={`relative mt-7 flex h-[48px] w-full items-center justify-center rounded-[12px] border px-4 text-[15.5px] font-medium transition-all ${
+                isFlagged
+                  ? 'cursor-default border-[#ff6b6b]/35 bg-[#ff6b6b]/10 text-[#ff6b6b]'
+                  : 'cursor-pointer border-white/15 bg-transparent text-white hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.98]'
+              }`}
+            >
+              <FlagIcon
+                className={`absolute left-4 size-[17px] ${
+                  isFlagged ? 'text-[#ff6b6b]' : 'text-white'
+                }`}
+              />
+              <span>{isFlagged ? 'Flagged' : 'Flag'}</span>
+            </button>
 
-        {isFlagged && (
-          <p className="mt-2.5 text-[12px] text-muted">
-            Reported for {flagInfo.reason.toLowerCase()}.
-          </p>
+            {isFlagged && (
+              <p className="mt-2.5 text-[12px] text-muted">
+                Reported for {flagInfo.reason.toLowerCase()}.
+              </p>
+            )}
+          </>
         )}
       </div>
     </SheetShell>

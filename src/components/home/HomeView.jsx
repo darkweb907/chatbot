@@ -89,6 +89,14 @@ const SAMPLE_FRIEND_NAMES = [
 ]
 
 const BOT_PROFILES = {
+  moneibolt: {
+    id: 'moneibolt',
+    name: 'MoneiBolt',
+    bid: '1004829104',
+    avatar: moneiboltLogo,
+    avatarClassName: 'object-cover',
+    verified: true,
+  },
   'dollar-drop': {
     id: 'dollar-drop',
     name: 'Dollar Drop',
@@ -161,6 +169,7 @@ export function HomeView({
   ])
 
   const scrollRef = useRef(null)
+  const previousMessagesLengthRef = useRef(messages.length)
   const nextIdRef = useRef(1)
   const lastHandledRequestRef = useRef(null)
   const lastHandledClearChatRef = useRef(clearChatRequest)
@@ -193,7 +202,7 @@ export function HomeView({
       )
   const accruedMoney = Math.min(
     AIRDROP_MAX_24H_AMOUNT,
-    Number(((elapsedSeconds * AIRDROP_HOURLY_RATE) / 3600).toFixed(6))
+    Number((AIRDROP_HOURLY_RATE * (1 + elapsedSeconds / 3600)).toFixed(6))
   )
   const airdropExpiresIn = cycleExpired
     ? AIRDROP_RESET_SECONDS
@@ -231,6 +240,9 @@ export function HomeView({
 
   // Smoothly scroll to the bottom whenever a new message joins
   useEffect(() => {
+    if (messages.length === previousMessagesLengthRef.current) return
+    previousMessagesLengthRef.current = messages.length
+
     const el = scrollRef.current
     if (!el) return
     el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
@@ -492,6 +504,7 @@ export function HomeView({
             key={msg.id}
             timestamp={msg.timestamp}
             delay={delay}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Game',
@@ -543,6 +556,7 @@ export function HomeView({
             key={msg.id}
             timestamp={msg.timestamp}
             delay={delay}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               You’ve received a welcome bonus of{' '}
@@ -559,6 +573,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Dollar Drop',
@@ -588,6 +603,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Dollar Drop', onClick: handleShowDollarDrop },
             ]}
@@ -654,6 +670,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Do Tasks', onClick: () => setActiveSheet('tasks') },
             ]}
@@ -684,6 +701,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Invite Friends',
@@ -710,6 +728,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Claim $MONEY', onClick: () => setActiveSheet('claim') },
               { label: 'Stats', onClick: () => setActiveSheet('stats') },
@@ -749,6 +768,7 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
+            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               {msg.text}
@@ -889,6 +909,7 @@ export function HomeView({
         <BotProfileSheet
           bot={selectedBot}
           flagInfo={flaggedBots[selectedBot.id] || null}
+          canFlag={selectedBot.id !== 'moneibolt'}
           onFlag={handleFlagBot}
           onClose={() => {
             setActiveSheet(null)
