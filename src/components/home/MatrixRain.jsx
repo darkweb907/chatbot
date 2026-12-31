@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Live HTML5 canvas Matrix binary rain matching the jagged cascading
- * green 0/1 curtain animation in the user's reference video.
+ * Live HTML5 canvas Matrix binary rain that pours down to fill the viewport
+ * and keeps every row/column permanently populated with shimmering green 0/1
+ * digits (never wiping back to black) while bright cascade heads sweep down.
  */
 export function MatrixRain({ className = '' }) {
   const canvasRef = useRef(null)
@@ -22,32 +23,47 @@ export function MatrixRain({ className = '' }) {
     let cols = 0
     let rows = 0
     let colWidth = 10
-    let rowHeight = 13
+    let rowHeight = 12
     let columns = []
+    let hasFilledOnce = false
     let rafId = null
     let lastTime = 0
 
-    function makeColumn(initial = false) {
+    function randomShade() {
+      return 0.42 + Math.pow(Math.random(), 1.1) * 0.58
+    }
+
+    function ensureColumnLength(col, minLen) {
+      if (col.chars.length >= minLen) return
+      const prevLen = col.chars.length
+      const nextShades = new Float32Array(minLen)
+      nextShades.set(col.shades)
+      for (let r = prevLen; r < minLen; r++) {
+        col.chars.push(Math.random() < 0.5 ? '0' : '1')
+        nextShades[r] = randomShade()
+      }
+      col.shades = nextShades
+    }
+
+    function makeColumn(initialFilled = false) {
       const len = Math.max(rows + 8, 60)
       const chars = new Array(len)
       const shades = new Float32Array(len)
       for (let r = 0; r < len; r++) {
         chars[r] = Math.random() < 0.5 ? '0' : '1'
-        // Organic bright/dim clustering like the reference video
-        shades[r] = 0.22 + Math.pow(Math.random(), 1.35) * 0.78
+        shades[r] = randomShade()
       }
-      // Initial mount starts with a jagged top curtain already pouring down
-      const startHead = initial
-        ? Math.floor(Math.random() * Math.max(12, Math.floor(rows * 0.34)))
-        : -Math.floor(Math.random() * 14) - 2
+      const head = initialFilled
+        ? Math.random() * Math.max(rows, 1)
+        : Math.random() * Math.max(8, Math.floor(rows * 0.35))
       return {
-        head: startHead,
-        speed: 3.4 + Math.random() * 6.4, // rows per second (uneven skyline)
+        head,
+        // Consistent brisk pour-in speed, then varied glowing pulse speeds
+        fillSpeed: 16 + Math.random() * 10,
+        pulseSpeed: 5.5 + Math.random() * 6.5,
         chars,
         shades,
-        // After reaching bottom, reset on a cycle with varying gaps
-        maxTravel: rows + Math.floor(8 + Math.random() * 26),
-        settled: false,
+        filled: initialFilled,
       }
     }
 
@@ -70,12 +86,25 @@ export function MatrixRain({ className = '' }) {
       cols = Math.ceil(width / colWidth) + 1
       rows = Math.ceil(height / rowHeight) + 2
 
-      columns = Array.from({ length: cols }, () => makeColumn(true))
-      if (reducedMotion) {
-        // Fill full viewport for static reduced-motion snapshot
+      // Preserve existing filled columns across mobile address-bar resizes
+      // so the matrix never resets back to black
+      if (columns.length === 0) {
+        columns = Array.from({ length: cols }, () =>
+          makeColumn(reducedMotion)
+        )
+      } else {
         for (let i = 0; i < columns.length; i++) {
-          columns[i].head = rows - Math.floor(Math.random() * 6)
+          ensureColumnLength(columns[i], rows + 8)
         }
+        while (columns.length < cols) {
+          columns.push(makeColumn(hasFilledOnce || reducedMotion))
+        }
+        if (columns.length > cols) {
+          columns.length = cols
+        }
+      }
+
+      if (reducedMotion) {
         drawFrame(0, false)
       }
     }
@@ -88,41 +117,43 @@ export function MatrixRain({ className = '' }) {
       ctx.textBaseline = 'top'
       ctx.textAlign = 'center'
 
+      let allFilled = true
+
       for (let c = 0; c < columns.length; c++) {
         const col = columns[c]
         const x = c * colWidth + colWidth * 0.5
 
         if (animate) {
-          col.head += col.speed * dt
-          // Once a column passes well below the bottom, restart a fresh stream
-          if (col.head > col.maxTravel) {
-            col.head = -Math.floor(Math.random() * 10)
-            col.speed = 3.6 + Math.random() * 6.8
-            col.maxTravel = rows + Math.floor(12 + Math.random() * 34)
-            col.settled = true
+          const speed = col.filled ? col.pulseSpeed : col.fillSpeed
+          col.head += speed * dt
+
+          if (!col.filled && col.head >= rows - 1) {
+            col.filled = true
+          }
+
+          // After filling, only loop the bright falling head — keep all digits visible
+          if (col.filled && col.head > rows + 8) {
+            col.head = -Math.random() * 6
+            col.pulseSpeed = 5.5 + Math.random() * 6.5
           }
         }
 
+        if (!col.filled) allFilled = false
+
         const headRow = Math.floor(col.head)
-        const visibleBottom = Math.min(rows - 1, headRow)
+        const visibleBottom = col.filled
+          ? rows - 1
+          : Math.min(rows - 1, headRow)
 
-        // Subtle dark tail fade length once cycling so rain keeps cascading vividly
-        const tailLimit = col.settled
-          ? Math.max(0, headRow - Math.floor(rows * 0.92))
-          : 0
-
-        for (let r = tailLimit; r <= visibleBottom; r++) {
-          if (r < 0) continue
-
-          // Ensure grid arrays stay in bounds on extreme window resizes
+        for (let r = 0; r <= visibleBottom; r++) {
           const idx = r % col.chars.length
 
           // Occasional live digit flip & brightness shimmer
-          if (animate && Math.random() < 0.024) {
+          if (animate && Math.random() < 0.022) {
             col.chars[idx] = col.chars[idx] === '0' ? '1' : '0'
           }
-          if (animate && Math.random() < 0.018) {
-            col.shades[idx] = 0.2 + Math.pow(Math.random(), 1.3) * 0.8
+          if (animate && Math.random() < 0.016) {
+            col.shades[idx] = randomShade()
           }
 
           const distFromHead = headRow - r
@@ -130,27 +161,28 @@ export function MatrixRain({ className = '' }) {
 
           if (distFromHead === 0) {
             // Crisp bright falling tip
-            ctx.fillStyle = '#c8ffce'
+            ctx.fillStyle = '#e0ffe4'
           } else if (distFromHead === 1) {
-            ctx.fillStyle = '#6dff82'
-          } else if (distFromHead <= 3) {
-            ctx.fillStyle = `rgba(45, 224, 68, ${Math.min(1, baseShade + 0.25)})`
+            ctx.fillStyle = '#7bff90'
+          } else if (distFromHead >= 2 && distFromHead <= 4) {
+            ctx.fillStyle = `rgba(48, 232, 74, ${Math.min(1, baseShade + 0.28)})`
+          } else if (distFromHead >= 5 && distFromHead <= 9) {
+            const boost = (10 - distFromHead) / 14
+            ctx.fillStyle = `rgba(34, 210, 62, ${Math.min(0.98, baseShade + boost)})`
           } else {
-            // Slight tail fade near the very top edge when cycling
-            const topFade = col.settled
-              ? Math.min(1, (r - tailLimit + 1) / 8)
-              : 1
-            const alpha = Math.max(0.14, baseShade * 0.92 * topFade)
-            // Mix emerald shades for authentic matrix depth
-            const green = Math.floor(145 + baseShade * 95)
-            const red = Math.floor(baseShade * 32)
-            const blue = Math.floor(20 + baseShade * 28)
+            // Stay vividly populated in emerald green — never fade back to black
+            const alpha = Math.max(0.34, Math.min(0.92, baseShade * 0.9))
+            const green = Math.floor(155 + baseShade * 90)
+            const red = Math.floor(baseShade * 28)
+            const blue = Math.floor(20 + baseShade * 24)
             ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`
           }
 
           ctx.fillText(col.chars[idx], x, r * rowHeight)
         }
       }
+
+      if (allFilled) hasFilledOnce = true
     }
 
     function loop(now) {

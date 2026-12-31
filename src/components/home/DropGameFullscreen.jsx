@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import bombDropImg from '../../assets/figma/bomb-drop.png'
-import dollarDropImg from '../../assets/figma/dollar-drop.png'
+import dollarDropImg from '../../assets/figma/dropDollar.png'
 import { Wallpaper } from '../Wallpaper'
 
 /**
@@ -16,28 +16,65 @@ function calculateUsdtReward(points) {
 }
 
 const ROUND_SECONDS = 30
+// Five evenly spaced lanes spanning left -> center -> right so drops stay balanced
+const LANE_CENTERS = [12, 31, 50, 69, 88]
 
-function getDifficulty(remainingSeconds) {
-  const progress = Math.min(1, Math.max(0, (ROUND_SECONDS - remainingSeconds) / ROUND_SECONDS))
-  // Smoothly ramp fall duration from ~3.5s at start down to ~1.35s in final rush
-  const fallBase = 3.5 - progress * 2.15
-  // Spawn interval speeds up from 760ms down to 280ms
-  const spawnDelay = Math.round(760 - progress * 480)
-  // Bomb probability climbs gently from 18% to 28% for adrenaline
-  const bombChance = 0.18 + progress * 0.1
-  return { progress, fallBase, spawnDelay, bombChance }
+function shuffleArray(list) {
+  const arr = [...list]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const tmp = arr[i]
+    arr[i] = arr[j]
+    arr[j] = tmp
+  }
+  return arr
 }
 
-function createDropItem(id, remainingSeconds = ROUND_SECONDS, forceType) {
-  const { fallBase, bombChance } = getDifficulty(remainingSeconds)
+function getDifficulty(remainingSeconds) {
+  const progress = Math.min(
+    1,
+    Math.max(0, (ROUND_SECONDS - remainingSeconds) / ROUND_SECONDS)
+  )
+  // Smooth, steady rhythm with no abrupt speed jumps or random jitter
+  const fallDuration = Number((3.2 - progress * 0.95).toFixed(2)) // 3.20s -> 2.25s
+  const spawnDelay = Math.round(660 - progress * 260) // 660ms -> 400ms
+  const bombChance = 0.18 + progress * 0.08
+  return { progress, fallDuration, spawnDelay, bombChance }
+}
+
+function getLanePosition(laneIndex) {
+  const center = LANE_CENTERS[laneIndex]
+  // Tiny intra-lane offset so drops feel organic while never clustering one side
+  const offset = (Math.random() - 0.5) * 4
+  return Number(Math.max(9, Math.min(91, center + offset)).toFixed(2))
+}
+
+function createDropItem(id, remainingSeconds, laneIndex, options = {}) {
+  const { fallDuration, bombChance } = getDifficulty(remainingSeconds)
+  const { forceType, delay = 0 } = options
   const isBomb = forceType ? forceType === 'bomb' : Math.random() < bombChance
-  const jitter = (Math.random() - 0.5) * 0.5
   return {
     id,
     type: isBomb ? 'bomb' : 'dollar',
-    left: 12 + Math.random() * 76, // percent inside viewport
-    duration: Math.max(1.15, Number((fallBase + jitter).toFixed(2))),
-    delay: 0,
+    left: getLanePosition(laneIndex),
+    duration: fallDuration,
+    delay,
+  }
+}
+
+function createOpeningWave() {
+  const lanes = shuffleArray([0, 1, 2, 3, 4])
+  const types = shuffleArray(['dollar', 'dollar', 'dollar', 'bomb'])
+  const items = types.map((type, idx) =>
+    createDropItem(idx + 1, ROUND_SECONDS, lanes[idx], {
+      forceType: type,
+      delay: Number((idx * 0.24).toFixed(2)),
+    })
+  )
+  return {
+    items,
+    remainingLanes: lanes.slice(types.length),
+    lastLane: lanes[types.length - 1],
   }
 }
 
@@ -50,15 +87,13 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
   const [isSharing, setIsSharing] = useState(false)
   const [isShaking, setIsShaking] = useState(false)
   const [flashKey, setFlashKey] = useState(0)
-  const [items, setItems] = useState(() => [
-    createDropItem(1, ROUND_SECONDS, 'dollar'),
-    createDropItem(2, ROUND_SECONDS, 'dollar'),
-    createDropItem(3, ROUND_SECONDS, 'dollar'),
-    createDropItem(4, ROUND_SECONDS, 'bomb'),
-  ])
+  const [openingWave] = useState(() => createOpeningWave())
+  const [items, setItems] = useState(() => openingWave.items)
   const [bursts, setBursts] = useState([])
 
-  const nextIdRef = useRef(5)
+  const nextIdRef = useRef(openingWave.items.length + 1)
+  const laneBagRef = useRef(openingWave.remainingLanes)
+  const lastLaneRef = useRef(openingWave.lastLane)
   const scoreRef = useRef(0)
   const timeLeftRef = useRef(ROUND_SECONDS)
   const completedRef = useRef(false)
@@ -111,11 +146,28 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
     return () => window.clearInterval(timer)
   }, [finished])
 
-  // Escalating spawner: starts calm (760ms) and accelerates to 280ms as time winds down
+  // Balanced, rhythmic spawner using a shuffled 5-lane bag across the full width
   useEffect(() => {
     if (finished) return
     let timeoutId = null
     let cancelled = false
+
+    function takeNextLane() {
+      if (laneBagRef.current.length === 0) {
+        const nextBag = shuffleArray([0, 1, 2, 3, 4])
+        // Avoid spawning back-to-back in the exact same lane
+        if (nextBag[0] === lastLaneRef.current) {
+          const swapIdx = 1 + Math.floor(Math.random() * (nextBag.length - 1))
+          const tmp = nextBag[0]
+          nextBag[0] = nextBag[swapIdx]
+          nextBag[swapIdx] = tmp
+        }
+        laneBagRef.current = nextBag
+      }
+      const lane = laneBagRef.current.shift()
+      lastLaneRef.current = lane
+      return lane
+    }
 
     function scheduleNext() {
       if (cancelled) return
@@ -123,10 +175,9 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
       timeoutId = window.setTimeout(() => {
         if (cancelled) return
         const id = nextIdRef.current++
-        setItems((prev) => [
-          ...prev.slice(-13),
-          createDropItem(id, timeLeftRef.current),
-        ])
+        const lane = takeNextLane()
+        const nextItem = createDropItem(id, timeLeftRef.current, lane)
+        setItems((prev) => [...prev, nextItem])
         scheduleNext()
       }, spawnDelay)
     }
@@ -137,6 +188,10 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
       if (timeoutId) window.clearTimeout(timeoutId)
     }
   }, [finished])
+
+  function handleItemExit(id) {
+    setItems((prev) => prev.filter((item) => item.id !== id))
+  }
 
   function handleTapItem(item, e) {
     if (finished) return
@@ -231,28 +286,28 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
       )}
 
       {/* Top HUD: ONLY timer pill (left) and score (right); no app header or logo */}
-     {!finished &&
-      <div className="relative z-20 flex items-center justify-between px-3 pt-[max(12px,calc(env(safe-area-inset-top)+8px))] pb-2 sm:px-5 md:px-8 md:pt-4">
-        <div
-          className={`inline-flex h-[36px] min-w-[62px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3 text-[13px] font-bold tracking-wide text-[#ef4444] tabular-nums transition-shadow sm:h-[40px] sm:min-w-[66px] sm:px-3.5 sm:text-[14px] ${
-            !finished && timeLeft <= 10
-              ? 'animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.55)]'
-              : 'shadow-[0_0_12px_rgba(239,68,68,0.22)]'
-          }`}
-        >
-          {formattedTime}
-        </div>
+      {!finished && (
+        <div className="relative z-20 flex items-center justify-between px-3 pt-[max(12px,calc(env(safe-area-inset-top)+8px))] pb-2 sm:px-5 md:px-8 md:pt-4">
+          <div
+            className={`inline-flex h-[36px] min-w-[62px] items-center justify-center rounded-full border-[1.5px] border-[#ef4444] bg-black/75 px-3 text-[13px] font-bold tracking-wide text-[#ef4444] tabular-nums transition-shadow sm:h-[40px] sm:min-w-[66px] sm:px-3.5 sm:text-[14px] ${
+              timeLeft <= 10
+                ? 'animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.55)]'
+                : 'shadow-[0_0_12px_rgba(239,68,68,0.22)]'
+            }`}
+          >
+            {formattedTime}
+          </div>
 
-        <span
-          key={score}
-          className="animate-pop min-w-[24px] text-right text-[24px] font-bold leading-none text-[#86ef74] tabular-nums sm:text-[28px]"
-        >
-          {score}
-        </span>
-      </div>
- 
-     }
-      {/* Falling parachutes play area — equal medium size (50×68) for all assets */}
+          <span
+            key={score}
+            className="animate-pop min-w-[24px] text-right text-[24px] font-bold leading-none text-[#86ef74] tabular-nums sm:text-[28px]"
+          >
+            {score}
+          </span>
+        </div>
+      )}
+
+      {/* Falling parachutes play area */}
       <div
         className={`relative z-10 flex-1 overflow-hidden ${
           isShaking ? 'animate-shake' : ''
@@ -264,6 +319,7 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
               key={item.id}
               type="button"
               onClick={(e) => handleTapItem(item, e)}
+              onAnimationEnd={() => handleItemExit(item.id)}
               aria-label={
                 item.type === 'bomb'
                   ? 'Avoid bomb parachute'
@@ -272,20 +328,20 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
               style={{
                 left: `${item.left}%`,
                 top: 0,
-                animation: `token-fall ${item.duration}s linear ${item.delay}s forwards`,
+                animation: `token-fall ${item.duration}s linear ${item.delay}s both`,
               }}
-              className="absolute flex size-[72px] -translate-x-1/2 cursor-pointer items-center justify-center touch-manipulation bg-transparent p-1 transition-transform active:scale-75 sm:size-[84px]"
+              className="absolute flex size-[82px] -translate-x-1/2 cursor-pointer items-center justify-center touch-manipulation bg-transparent p-1 transition-transform active:scale-75 sm:size-[96px]"
             >
               <img
                 src={item.type === 'bomb' ? bombDropImg : dollarDropImg}
                 alt=""
-                width="50"
-                height="68"
+                width={item.type === 'bomb' ? 50 : 78}
+                height={item.type === 'bomb' ? 68 : 78}
                 draggable={false}
-                className={`pointer-events-none block h-[68px] w-[50px] object-contain sm:h-[84px] sm:w-[62px] ${
+                className={`pointer-events-none block object-contain ${
                   item.type === 'bomb'
-                    ? 'drop-shadow-[0_6px_14px_rgba(225,29,72,0.5)]'
-                    : 'drop-shadow-[0_6px_14px_rgba(41,167,25,0.45)]'
+                    ? 'h-[68px] w-[50px] drop-shadow-[0_6px_14px_rgba(225,29,72,0.5)] sm:h-[84px] sm:w-[62px]'
+                    : 'size-[78px] drop-shadow-[0_6px_14px_rgba(41,167,25,0.45)] sm:size-[92px]'
                 }`}
               />
             </button>
@@ -298,9 +354,10 @@ export function DropGameFullscreen({ onFinish, onClose, onToast }) {
               <img
                 src={dollarDropImg}
                 alt="Dollar Drop"
-                width="80"
-                height="80"
-                className="animate-float block size-[80px] object-contain"
+                width="112"
+                height="112"
+                draggable={false}
+                className="animate-float block size-[112px] object-contain"
               />
               <div>
                 <h2 className="text-[22px] font-bold text-white">Time’s Up!</h2>

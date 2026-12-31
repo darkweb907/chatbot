@@ -89,14 +89,6 @@ const SAMPLE_FRIEND_NAMES = [
 ]
 
 const BOT_PROFILES = {
-  moneibolt: {
-    id: 'moneibolt',
-    name: 'MoneiBolt',
-    bid: '1004829104',
-    avatar: moneiboltLogo,
-    avatarClassName: 'object-cover',
-    verified: true,
-  },
   'dollar-drop': {
     id: 'dollar-drop',
     name: 'Dollar Drop',
@@ -152,7 +144,7 @@ export function HomeView({
   const [friends, setFriends] = useState([])
   const [airdropNow, setAirdropNow] = useState(() => Date.now())
   const [airdropCycle, setAirdropCycle] = useState(() => {
-    const startedAt = Date.now()
+    const startedAt = Date.now() - 60 * 60 * 1000
     return {
       startedAt,
       expiresAt: startedAt + AIRDROP_RESET_SECONDS * 1000,
@@ -500,7 +492,6 @@ export function HomeView({
             key={msg.id}
             timestamp={msg.timestamp}
             delay={delay}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Game',
@@ -552,7 +543,6 @@ export function HomeView({
             key={msg.id}
             timestamp={msg.timestamp}
             delay={delay}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               You’ve received a welcome bonus of{' '}
@@ -569,7 +559,6 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Dollar Drop',
@@ -599,7 +588,6 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Dollar Drop', onClick: handleShowDollarDrop },
             ]}
@@ -666,7 +654,6 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Do Tasks', onClick: () => setActiveSheet('tasks') },
             ]}
@@ -697,7 +684,6 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               {
                 label: 'Invite Friends',
@@ -724,14 +710,13 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
             actions={[
               { label: 'Claim $MONEY', onClick: () => setActiveSheet('claim') },
               { label: 'Stats', onClick: () => setActiveSheet('stats') },
-              {
-                label: 'Hub',
-                onClick: () => onToast('Opening MoneiBolt Hub (preview)'),
-              },
+              // {
+              //   label: 'Hub',
+              //   onClick: () => onToast('Opening MoneiBolt Hub (preview)'),
+              // },
               {
                 label: 'Read Whitepaper',
                 onClick: () => onToast('Opening $MONEY Whitepaper (preview)'),
@@ -764,7 +749,6 @@ export function HomeView({
           <BotMessageBubble
             key={msg.id}
             timestamp={msg.timestamp}
-            onAvatarClick={() => handleOpenBotProfile(BOT_PROFILES.moneibolt)}
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               {msg.text}
