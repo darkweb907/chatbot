@@ -41,12 +41,13 @@ function createDropItem(id, remainingSeconds = ROUND_SECONDS, forceType) {
   }
 }
 
-export function DropGameFullscreen({ onFinish, onClose }) {
+export function DropGameFullscreen({ onFinish, onClose, onToast }) {
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS)
   const [score, setScore] = useState(0)
   const [bombsHit, setBombsHit] = useState(0)
   const [finished, setFinished] = useState(false)
   const [lastReward, setLastReward] = useState(0)
+  const [isSharing, setIsSharing] = useState(false)
   const [isShaking, setIsShaking] = useState(false)
   const [flashKey, setFlashKey] = useState(0)
   const [items, setItems] = useState(() => [
@@ -192,6 +193,37 @@ export function DropGameFullscreen({ onFinish, onClose }) {
     }, 650)
   }
 
+  async function handleShareScore() {
+    const shareText = `I collected ${score} ${score === 1 ? 'point' : 'points'} and earned ${lastReward.toFixed(2)} USDT playing Dollar Drop in the MonieBolt campaign!`
+    const campaignUrl = 'https://moneibolt.app'
+
+    setIsSharing(true)
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'My Dollar Drop score',
+          text: shareText,
+          url: campaignUrl,
+        })
+        return
+      }
+
+      if (!navigator.clipboard?.writeText) {
+        onToast?.('Sharing is not available in this browser')
+        return
+      }
+
+      await navigator.clipboard.writeText(`${shareText} ${campaignUrl}`)
+      onToast?.('Score copied. Share it on social media!')
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        onToast?.('Unable to share your score. Please try again.')
+      }
+    } finally {
+      setIsSharing(false)
+    }
+  }
+
   const formattedTime = `00:${String(timeLeft).padStart(2, '0')}`
 
   return createPortal(
@@ -303,6 +335,29 @@ export function DropGameFullscreen({ onFinish, onClose }) {
                   </p>
                 )}
               </div>
+              <button
+                type="button"
+                onClick={handleShareScore}
+                disabled={isSharing}
+                className="flex h-[47px] w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-white/12 bg-white/[0.06] text-[15px] font-semibold text-white transition-all hover:bg-white/[0.1] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
+              >
+                <svg
+                  className="size-[17px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4" />
+                </svg>
+                {isSharing ? 'Sharing…' : 'Share score'}
+              </button>
               <button
                 type="button"
                 onClick={onClose}

@@ -751,6 +751,7 @@ export function HomeView({
         <DropGameFullscreen
           onFinish={handleFinishGame}
           onClose={() => setActiveSheet(null)}
+          onToast={onToast}
         />
       )}
 

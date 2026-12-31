@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BackArrowIcon, CheckIcon } from '../Icons'
+import { CheckIcon } from '../Icons'
 import { UsersIcon, CopyIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
@@ -195,7 +195,7 @@ export function GetMorePlayPassSheet({
             <button
               type="button"
               onClick={opt.onClick}
-              className="inline-flex h-[34px] min-w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-3.5 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90"
+              className="inline-flex h-[38px] min-w-[56px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-4 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90"
             >
               {opt.actionLabel}
             </button>
@@ -237,16 +237,6 @@ export function GetMorePlayPassSheet({
           )}
         </div>
 
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            className="mt-4 inline-flex cursor-pointer items-center justify-center gap-1.5 bg-transparent py-1 text-[13px] font-medium text-secondary transition-colors hover:text-white"
-          >
-            <BackArrowIcon className="size-[14px]" />
-            <span>Back to Dollar Drop</span>
-          </button>
-        )}
       </div>
     </SheetShell>
   )
