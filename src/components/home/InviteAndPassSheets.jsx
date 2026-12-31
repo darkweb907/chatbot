@@ -24,7 +24,7 @@ export function InviteFriendsSheet({
   return (
     <SheetShell
       title={`${friends.length} ${friends.length === 1 ? 'Friend' : 'Friends'}`}
-      subtitle="Receive +1 Play Pass for every friend who joins"
+      subtitle="Receive +1 🎟️ Play Pass for every friend who joins"
       onClose={onClose}
       nodeId="263:1343"
     >

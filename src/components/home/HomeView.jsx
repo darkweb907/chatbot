@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignBag from '../../assets/figma/campaign-bag.png'
-import airdropParachuteImg from '../../assets/figma/drop.png'
+import airdropParachuteImg from '../../assets/figma/dropDollar.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
@@ -21,9 +21,11 @@ import {
 } from './InviteAndPassSheets'
 import { TestnetBanner } from './TestnetBanner'
 
-const AIRDROP_INITIAL_AMOUNT = 0.04
+const AIRDROP_HOURLY_RATE = 0.04
 const AIRDROP_RESET_SECONDS = 24 * 60 * 60
-const AIRDROP_INCREMENT_PER_SECOND = 0.001
+const AIRDROP_MAX_24H_AMOUNT = Number(
+  (AIRDROP_HOURLY_RATE * (AIRDROP_RESET_SECONDS / 3600)).toFixed(2)
+)
 
 export const HOME_PAGES = [
   {
@@ -174,8 +176,9 @@ export function HomeView({
           Math.floor((airdropNow - airdropCycle.startedAt) / 1000)
         )
       )
-  const accruedMoney = Number(
-    (AIRDROP_INITIAL_AMOUNT + elapsedSeconds * AIRDROP_INCREMENT_PER_SECOND).toFixed(3)
+  const accruedMoney = Math.min(
+    AIRDROP_MAX_24H_AMOUNT,
+    Number(((elapsedSeconds * AIRDROP_HOURLY_RATE) / 3600).toFixed(6))
   )
   const airdropExpiresIn = cycleExpired
     ? AIRDROP_RESET_SECONDS
@@ -410,6 +413,11 @@ export function HomeView({
   }
 
   function handleClaimMoney(amount) {
+    const claimAmount = Math.min(
+      AIRDROP_MAX_24H_AMOUNT,
+      Math.max(0, Number(amount) || 0)
+    )
+    if (claimAmount < 0.1) return
     const nowLabel = getNowLabel()
     const now = Date.now()
     setAirdropNow(now)
@@ -417,17 +425,17 @@ export function HomeView({
       startedAt: now,
       expiresAt: now + AIRDROP_RESET_SECONDS * 1000,
     })
-    setTotalMoneyClaimed((t) => Number((t + amount).toFixed(3)))
+    setTotalMoneyClaimed((t) => Number((t + claimAmount).toFixed(6)))
     setClaimHistory((prev) => [
       {
         id: `c-${Date.now()}`,
-        amount,
+        amount: claimAmount,
         status: 'Pending',
         time: `Today, ${nowLabel}`,
       },
       ...prev,
     ])
-    onToast(`Claimed +${amount.toFixed(2)} MONEY`)
+    onToast(`Claimed +${claimAmount.toFixed(2)} MONEY`)
   }
 
   function handleWatchAdReward() {
@@ -824,6 +832,7 @@ export function HomeView({
       {activeSheet === 'claim' && (
         <MoneyClaimSheet
           accruedMoney={accruedMoney}
+          hourlyRate={AIRDROP_HOURLY_RATE}
           expiresIn={airdropExpiresIn}
           claimHistory={claimHistory}
           onClaim={handleClaimMoney}
