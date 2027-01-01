@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import campaignBag from '../../assets/figma/Dicon.png'
+import campaignBag from '../../assets/figma/campaign-bag.png'
 import airdropParachuteImg from '../../assets/figma/dropDollar.png'
-import moneiboltLogo from '../../assets/figma/cash.png'
-import moneyTokenImg from '../../assets/figma/money-token.png'
+import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
 import { BotProfileSheet } from './BotProfileSheet'
 import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
-import  RocketIcon  from '../../assets/figma/Rocket.png'
+import RocketIcon from '../../assets/figma/Rocket.png'
+import { MoneyTokenIcon } from './HomeIcons'
 import {
   AddBookmarkSheet,
   CampaignRulesSheet,
@@ -749,13 +749,7 @@ export function HomeView({
             ]}
           >
             <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-[#121312]">
-              <img
-                src={moneyTokenImg}
-                alt="$MONEY"
-                width="84"
-                height="49"
-                className="animate-float block h-auto w-[84px] object-contain drop-shadow-[0_0_24px_rgba(41,167,25,0.45)]"
-              />
+              <MoneyTokenIcon className="animate-float block h-auto w-[84px] text-brand drop-shadow-[0_0_24px_rgba(41,167,25,0.45)]" />
             </div>
             <h3 className="px-3.5 text-[15.5px] font-semibold leading-[1.35] text-white sm:text-[16px]">
               $MONEY is Live on Solana.

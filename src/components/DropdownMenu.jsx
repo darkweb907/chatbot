@@ -1,21 +1,23 @@
-import menuWeb from '../assets/figma/menu-web.png'
-import menuDocs from '../assets/figma/menu-docs.png'
-import menuPrivacy from '../assets/figma/menu-privacy.png'
-import socialX from '../assets/figma/social-x.png'
-import socialTelegram from '../assets/figma/social-telegram.png'
-import socialYoutube from '../assets/figma/social-youtube.png'
-import arrowForward from '../assets/figma/arrow-forward.svg'
+import {
+  ChevronRightIcon,
+  DocsIcon,
+  GlobeIcon,
+  PrivacyIcon,
+  TelegramIcon,
+  XSocialIcon,
+  YouTubeIcon,
+} from './Icons'
 
 const MAIN_MENU_ITEMS = [
-  { id: 'website', label: 'Visit Website', icon: menuWeb },
-  { id: 'docs', label: 'Moniebolt Docs', icon: menuDocs },
-  { id: 'privacy', label: 'Privacy Policy', icon: menuPrivacy },
+  { id: 'website', label: 'Visit Website', Icon: GlobeIcon },
+  { id: 'docs', label: 'Moniebolt Docs', Icon: DocsIcon },
+  { id: 'privacy', label: 'Privacy Policy', Icon: PrivacyIcon },
 ]
 
 const SOCIAL_MENU_ITEMS = [
-  { id: 'x', label: 'X', icon: socialX },
-  { id: 'telegram', label: 'Telegram', icon: socialTelegram },
-  { id: 'youtube', label: 'Youtube', icon: socialYoutube },
+  { id: 'x', label: 'X', Icon: XSocialIcon },
+  { id: 'telegram', label: 'Telegram', Icon: TelegramIcon },
+  { id: 'youtube', label: 'Youtube', Icon: YouTubeIcon },
 ]
 
 export function DropdownMenu({
@@ -36,7 +38,7 @@ export function DropdownMenu({
       aria-label="Navigation menu"
       data-node-id={isSocialsOpen ? '24:83' : '24:295'}
     >
-      {MAIN_MENU_ITEMS.map(({ id, label, icon }) => (
+      {MAIN_MENU_ITEMS.map(({ id, label, Icon }) => (
         <button
           key={id}
           type="button"
@@ -47,13 +49,7 @@ export function DropdownMenu({
           onClick={() => onSelect(label)}
         >
           <span>{label}</span>
-          <img
-            src={icon}
-            alt=""
-            width="18"
-            height="18"
-            className="block size-[18px] shrink-0 object-contain"
-          />
+          <Icon className="block size-[18px] shrink-0 text-white" />
         </button>
       ))}
 
@@ -74,7 +70,7 @@ export function DropdownMenu({
           }`}
           aria-hidden="true"
         >
-          <img src={arrowForward} alt="" width="14" height="14" />
+          <ChevronRightIcon className="block size-[15px] text-white" />
         </span>
       </button>
 
@@ -85,7 +81,7 @@ export function DropdownMenu({
         aria-hidden={!isSocialsOpen}
       >
         <div className="overflow-hidden bg-white/[0.04]">
-          {SOCIAL_MENU_ITEMS.map(({ id, label, icon }, idx) => (
+          {SOCIAL_MENU_ITEMS.map(({ id, label, Icon }, idx) => (
             <button
               key={id}
               type="button"
@@ -97,13 +93,7 @@ export function DropdownMenu({
               onClick={() => onSelect(label)}
             >
               <span>{label}</span>
-              <img
-                src={icon}
-                alt=""
-                width="18"
-                height="18"
-                className="block size-[18px] shrink-0 object-contain"
-              />
+              <Icon className="block size-[18px] shrink-0 text-white" />
             </button>
           ))}
         </div>

@@ -448,3 +448,106 @@ export function FlagIcon({ className = 'size-[18px]' }) {
   )
 }
 
+export function MoneyTokenIcon({ className = 'h-auto w-[20px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 64 38"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 15.5h5.2C11.4 8.2 17 3 23.6 3c1.6 0 2.9 1.3 2.9 2.9v3.6c0 1.4-1 2.5-2.4 2.7-3.4.5-6 3.3-6 6.8s2.6 6.3 6 6.8c.5.1 1 .3 1.3.7l5.8 5.2c1.1 1 .9 2.7-.4 3.4-1.9 1-4.1 1.5-6.4 1.5-7 0-12.8-5.1-14-12.1H5c-1.7 0-3-1.3-3-3v-3c0-1.7 1.3-3 3-3Z"
+        fill="currentColor"
+      />
+      <path
+        d="M59 22.5h-5.2C52.6 29.8 47 35 40.4 35c-1.6 0-2.9-1.3-2.9-2.9v-3.6c0-1.4 1-2.5 2.4-2.7 3.4-.5 6-3.3 6-6.8s-2.6-6.3-6-6.8c-.5-.1-1-.3-1.3-.7l-5.8-5.2c-1.1-1-.9-2.7.4-3.4 1.9-1 4.1-1.5 6.4-1.5 7 0 12.8 5.1 14 12.1H59c1.7 0 3 1.3 3 3v3c0 1.7-1.3 3-3 3Z"
+        fill="currentColor"
+      />
+      <path
+        d="M19.5 16.2 31.2 11.4 29.6 17.8 44.5 21.8 32.8 26.6 34.4 20.2 19.5 16.2Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+export function BitgetBadgeIcon({ className = 'size-[22px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="12" fill="#00F0FF" />
+      <path
+        d="M12.6 6.2H9.3l3.6 3.7-3.6 3.7h3.3l3.6-3.7-3.6-3.7Zm-1.2 11.6h3.3l-3.6-3.7 3.6-3.7h-3.3l-3.6 3.7 3.6 3.7Z"
+        fill="#0B0E11"
+      />
+    </svg>
+  )
+}
+
+export function BinanceBadgeIcon({ className = 'size-[22px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="12" fill="#F0B90B" />
+      <path
+        d="M12 5.4 8.7 8.7l1.3 1.3L12 8l2 2 1.3-1.3L12 5.4Zm-4.6 4.6L6 11.4 7.4 12.8 8.8 11.4 7.4 10Zm9.2 0L15.2 11.4 16.6 12.8 18 11.4 16.6 10ZM12 10.6 10.6 12 12 13.4 13.4 12 12 10.6Zm-2 3.4L8.7 15.3 12 18.6l3.3-3.3-1.3-1.3-2 2-2-2Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  )
+}
+
+export function KuCoinBadgeIcon({ className = 'size-[22px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="12" fill="#23AF91" />
+      <path
+        d="M7.5 6.8h2v4.3l4.1-4.1c.5-.5 1.3-.5 1.8 0l1.4 1.4-1.4 1.4-1-1-3.1 3.2 3.1 3.2 1-1 1.4 1.4-1.4 1.4c-.5.5-1.3.5-1.8 0L9.5 12.9v4.3h-2V6.8Z"
+        fill="#FFFFFF"
+      />
+      <circle cx="14.9" cy="12" r="1.25" fill="#FFFFFF" />
+    </svg>
+  )
+}
+
+export function BybitBadgeIcon({ className = 'size-[22px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="12" fill="#171A1E" />
+      <text
+        x="12"
+        y="14.4"
+        textAnchor="middle"
+        fontSize="5.8"
+        fontWeight="800"
+        fontFamily="system-ui, -apple-system, sans-serif"
+        letterSpacing="-0.2"
+        fill="#FFFFFF"
+      >
+        BYB
+        <tspan fill="#F7A600">I</tspan>
+        T
+      </text>
+    </svg>
+  )
+}
+

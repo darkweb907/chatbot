@@ -1,7 +1,7 @@
 import moneiboltLogo from '../assets/figma/moneibolt-logo.png'
 import userProfileImg from '../assets/figma/user-profile.jpg'
-import menuIcon from '../assets/figma/menu-icon.png'
 import { DropdownMenu } from './DropdownMenu'
+import { MenuIcon } from './Icons'
 
 export function Header({
   menuView,
@@ -89,13 +89,7 @@ export function Header({
           data-node-id="4:157"
           data-name="Expand botton"
         >
-          <img
-            className="block size-[24px] object-cover"
-            src={menuIcon}
-            alt=""
-            width="24"
-            height="24"
-          />
+          <MenuIcon className="block size-[24px] text-white" />
         </button>
 
         <DropdownMenu

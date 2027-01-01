@@ -1,18 +1,19 @@
 import { useState } from 'react'
-import socialX from '../../assets/figma/social-x.png'
-import socialTelegram from '../../assets/figma/telegram.png'
-import socialYoutube from '../../assets/figma/youtube.png'
-import airdropParachuteImg from '../../assets/figma/imp.png'
-import moneyTokenImg from '../../assets/figma/money-token.png'
-import { CheckIcon } from '../Icons'
-import { UsdtBadgeIcon, UsersIcon } from './HomeIcons'
+import airdropParachuteImg from '../../assets/figma/dropDollar.png'
+import {
+  CheckIcon,
+  TelegramBadgeIcon,
+  XSocialIcon,
+  YouTubeBadgeIcon,
+} from '../Icons'
+import { MoneyTokenIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
-  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'img', icon: socialX },
-  { id: 'tg', title: 'TG channel sub', reward: 1, iconType: 'img', icon: socialTelegram },
-  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'img', icon: socialYoutube },
-  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 10, iconType: 'money', icon: moneyTokenImg },
+  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x' },
+  { id: 'tg', title: 'TG channel sub', reward: 1, iconType: 'tg' },
+  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt' },
+  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 10, iconType: 'money' },
   { id: 'invite', title: 'Invite 5 friends', reward: 5, iconType: 'users' },
 ]
 
@@ -55,27 +56,15 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
                 }`}
               >
                 {task.iconType === 'money' ? (
-                  <img
-                    src={task.icon}
-                    alt=""
-                    width="24"
-                    height="24"
-                    className="block size-[24px] object-contain brightness-0 invert"
-                  />
-                ) : task.iconType === 'img' ? (
-                  <img
-                    src={task.icon}
-                    alt=""
-                    width="24"
-                    height="24"
-                    className={`object-contain ${
-                      task.id === 'tg' || task.id === 'yt'
-                        ? 'size-[38px]'
-                        : 'size-[24px]'
-                    }`}
-                  />
+                  <MoneyTokenIcon className="block h-auto w-[24px] text-white" />
+                ) : task.iconType === 'x' ? (
+                  <XSocialIcon className="block size-[22px] text-white" />
+                ) : task.iconType === 'tg' ? (
+                  <TelegramBadgeIcon className="block size-[40px]" />
+                ) : task.iconType === 'yt' ? (
+                  <YouTubeBadgeIcon className="block size-[40px]" />
                 ) : (
-                  <UsersIcon className="size-[24px] text-brand" />
+                  <UsersIcon className="size-[22px] text-brand" />
                 )}
               </div>
 
@@ -128,13 +117,14 @@ export function DropGameSheet({
         {/* Main Dollar Drop card matching Figma (270:566) */}
         <div className="overflow-hidden rounded-[16px] bg-surface">
           <div className="flex flex-col items-center gap-3 px-4 pt-4 pb-3.5">
-           <img
-                          src={airdropParachuteImg}
-                          alt="Airdrop parachute"
-                          width="70"
-                          height="70"
-                          className="animate-float block size-[70px] object-cover"
-                        />
+            <img
+              src={airdropParachuteImg}
+              alt="Dollar Drop parachute"
+              width="86"
+              height="86"
+              draggable={false}
+              className="animate-float block size-[86px] object-contain"
+            />
             <div className="flex w-full items-center justify-between pt-1">
               <div>
                 <p className="text-[16px] font-bold text-white">

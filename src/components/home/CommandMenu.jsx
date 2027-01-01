@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import arrowForward from '../../assets/figma/arrow-forward.svg'
+import { ChevronRightIcon } from '../Icons'
 
 export const BOT_COMMANDS = [
   { id: 'balance', label: 'Balance', command: '/balance' },
@@ -95,7 +95,7 @@ export function CommandMenu({
             }`}
             aria-hidden="true"
           >
-            <img src={arrowForward} alt="" width="13" height="13" />
+            <ChevronRightIcon className="block size-[14px] text-white" />
           </span>
           <span className="text-[15px] font-normal text-white">
             Bookmark Commands

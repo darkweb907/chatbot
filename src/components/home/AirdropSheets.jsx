@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import closeIcon from '../../assets/figma/close-icon.svg'
-import exchangeBinance from '../../assets/figma/exchange-binance.png'
-import exchangeBitget from '../../assets/figma/exchange-bitget.png'
-import exchangeBybit from '../../assets/figma/exchange-bybit.png'
-import exchangeKucoin from '../../assets/figma/exchange-kucoin.png'
-import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
-import { CopyIcon, HistoryIcon } from './HomeIcons'
+import {
+  BinanceBadgeIcon,
+  BitgetBadgeIcon,
+  BybitBadgeIcon,
+  CopyIcon,
+  HistoryIcon,
+  KuCoinBadgeIcon,
+  MoneyTokenIcon,
+} from './HomeIcons'
 import { MatrixRain } from './MatrixRain'
 import { SheetShell } from './SheetShell'
 
 const CONTRACT_ADDRESS = '764578834hjnfhyru738jfj'
 
 const EXCHANGE_BADGES = [
-  { id: 'bitget', alt: 'Bitget', src: exchangeBitget },
-  { id: 'binance', alt: 'Binance', src: exchangeBinance },
-  { id: 'kucoin', alt: 'KuCoin', src: exchangeKucoin },
-  { id: 'bybit', alt: 'Bybit', src: exchangeBybit },
+  { id: 'bitget', label: 'Bitget', Icon: BitgetBadgeIcon },
+  { id: 'binance', label: 'Binance', Icon: BinanceBadgeIcon },
+  { id: 'kucoin', label: 'KuCoin', Icon: KuCoinBadgeIcon },
+  { id: 'bybit', label: 'Bybit', Icon: BybitBadgeIcon },
 ]
 
 function InfoItalicIcon({ className = 'size-[22px]' }) {
@@ -114,14 +117,14 @@ export function StatsSheet({ totalClaimed, onClose, onToast }) {
           </span>
           <div className="flex items-center -space-x-1.5">
             {EXCHANGE_BADGES.map((badge) => (
-              <img
+              <span
                 key={badge.id}
-                src={badge.src}
-                alt={badge.alt}
-                width="22"
-                height="22"
-                className="block size-[22px] shrink-0 rounded-full object-cover ring-1 ring-[#211d21]"
-              />
+                title={badge.label}
+                aria-label={badge.label}
+                className="inline-flex size-[22px] shrink-0 overflow-hidden rounded-full ring-1 ring-[#211d21]"
+              >
+                <badge.Icon className="block size-full" />
+              </span>
             ))}
           </div>
         </div>
@@ -292,13 +295,7 @@ export function MoneyClaimSheet({
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="flex size-[32px] shrink-0 items-center justify-center rounded-full bg-brand">
-                      <img
-                        src={moneyTokenImg}
-                        alt=""
-                        width="20"
-                        height="12"
-                        className="block h-auto w-[20px] object-contain brightness-0 invert"
-                      />
+                      <MoneyTokenIcon className="block h-auto w-[20px] text-white" />
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-[13.5px] font-semibold text-white">
@@ -398,12 +395,8 @@ export function MoneyClaimSheet({
             <div className="flex items-center justify-between gap-3 rounded-[14px] bg-[#242426] px-3 py-2.5 md:px-4 md:py-3">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-brand md:size-[32px]">
-                  <img
-                    src={moneyTokenImg}
-                    alt=""
-                    width="20"
-                    height="12"
-                    className={`block h-auto w-[20px] object-contain brightness-0 invert md:w-[22px] ${
+                  <MoneyTokenIcon
+                    className={`block h-auto w-[20px] text-white md:w-[22px] ${
                       justClaimed ? 'animate-pop' : ''
                     }`}
                   />

@@ -227,3 +227,50 @@ export function YouTubeIcon({ className = 'size-[20px]' }) {
     </svg>
   )
 }
+
+export function MenuIcon({ className = 'size-[24px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4.75" width="18" height="2.4" rx="1.2" fill="currentColor" />
+      <rect x="3" y="10.8" width="18" height="2.4" rx="1.2" fill="currentColor" />
+      <rect x="11" y="16.85" width="10" height="2.4" rx="1.2" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function TelegramBadgeIcon({ className = 'size-[36px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="20" cy="20" r="20" fill="#229ED9" />
+      <path
+        d="M28.6 12.2 9.8 19.45c-1.28.51-1.27 1.23-.23 1.55l4.82 1.5 11.15-7.03c.53-.32 1.01-.15.61.2l-9.03 8.15-.33 4.94c.49 0 .7-.22.97-.48l2.33-2.26 4.84 3.58c.89.49 1.53.24 1.75-.82l3.18-14.97c.32-1.3-.5-1.89-1.46-1.51Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  )
+}
+
+export function YouTubeBadgeIcon({ className = 'size-[36px]' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="20" cy="20" r="20" fill="#FF0000" />
+      <rect x="9.5" y="12.5" width="21" height="15" rx="4.5" fill="#FFFFFF" />
+      <path d="M17.6 16.35 24.4 20l-6.8 3.65v-7.3Z" fill="#FF0000" />
+    </svg>
+  )
+}
