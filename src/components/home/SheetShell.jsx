@@ -17,7 +17,7 @@ export function SheetShell({
 
   return createPortal(
     <div
-      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[110] flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/65 backdrop-blur-[2px] md:items-center md:p-4"
+      className="animate-backdrop fixed inset-x-0 top-[var(--app-offset-top,0px)] z-[110] flex h-[var(--app-height,100dvh)] items-end justify-center overflow-hidden bg-black/35 backdrop-blur-md md:items-center md:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={accessibleLabel}
@@ -27,9 +27,9 @@ export function SheetShell({
     >
       <div
         data-node-id={nodeId}
-        className={`animate-sheet md:animate-modal relative max-h-[calc(var(--app-height,100dvh)-16px)] w-full overflow-y-auto overscroll-contain rounded-t-[18px] bg-black px-4 ${
+        className={`animate-sheet md:animate-modal relative max-h-[calc(var(--app-height,100dvh)-16px)] w-full overflow-y-auto overscroll-contain rounded-t-[24px] border-t border-white/[0.14] bg-black px-4 shadow-[0_-18px_50px_rgba(0,0,0,0.75)] ${
           onBack ? 'pt-16 md:pt-16' : 'pt-12 md:pt-12'
-        } pb-[max(24px,env(safe-area-inset-bottom))] md:max-h-[calc(var(--app-height,100dvh)-32px)] md:rounded-[18px] md:border md:border-white/10 md:px-6 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${maxWidth}`}
+        } pb-[max(24px,env(safe-area-inset-bottom))] md:max-h-[calc(var(--app-height,100dvh)-32px)] md:rounded-[20px] md:border md:border-white/[0.14] md:px-6 md:pb-6 md:shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${maxWidth}`}
       >
         {background && (
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">

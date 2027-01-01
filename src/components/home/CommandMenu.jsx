@@ -49,9 +49,9 @@ export function CommandMenu({
         role="menu"
         aria-label="Command menu"
         data-node-id="133:113"
-        className={`max-h-[60dvh] w-full overflow-y-auto overscroll-contain rounded-t-[16px] border-t border-white/[0.08] bg-[#1A1A1ACC] pt-1.5 pb-3.5 backdrop-blur-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-x md:border-white/[0.08] ${
+        className={`max-h-[60dvh] w-full overflow-y-auto overscroll-contain rounded-t-[20px] border-t border-white/[0.14] bg-[#1A1A1ACC] pt-1.5 pb-3.5 backdrop-blur-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-x md:border-white/[0.14] ${
           isOpen
-            ? 'pointer-events-auto translate-y-0 opacity-100 shadow-[0_-12px_32px_rgba(0,0,0,0.45)]'
+            ? 'pointer-events-auto translate-y-0 opacity-100 shadow-[0_-16px_42px_rgba(0,0,0,0.65)]'
             : 'pointer-events-none translate-y-full opacity-0 shadow-none'
         }`}
       >
