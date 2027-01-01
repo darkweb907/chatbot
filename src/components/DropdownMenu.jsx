@@ -64,7 +64,7 @@ export function DropdownMenu({
           onClick={() => onSelect(label)}
         >
           <span>{label}</span>
-          <Icon className="block size-[18px] shrink-0 text-white" />
+          <Icon className="block size-[20px] shrink-0 text-white" />
         </button>
       ))}
 
