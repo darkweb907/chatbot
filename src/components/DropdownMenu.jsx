@@ -64,7 +64,7 @@ export function DropdownMenu({
           onClick={() => onSelect(label)}
         >
           <span>{label}</span>
-          <Icon className="block size-[20px] shrink-0 text-white" />
+          <Icon className="block size-[25px] shrink-0 text-white" />
         </button>
       ))}
 
@@ -85,7 +85,7 @@ export function DropdownMenu({
           }`}
           aria-hidden="true"
         >
-          <ChevronRightIcon className="block size-[15px] text-white" />
+          <ChevronRightIcon className="block size-[25px] text-white" />
         </span>
       </button>
 
