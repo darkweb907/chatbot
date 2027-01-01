@@ -173,6 +173,11 @@ export function CampaignRulesSheet({ onClose }) {
 }
 
 export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
+  const sortedTasks = [
+    ...INITIAL_TASKS.filter((task) => !completedIds.includes(task.id)),
+    ...INITIAL_TASKS.filter((task) => completedIds.includes(task.id)),
+  ]
+
   return (
     <SheetShell
       title="Tasks"
@@ -181,7 +186,7 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
       nodeId="263:1106"
     >
       <div className="flex flex-col gap-3">
-        {INITIAL_TASKS.map((task, idx) => {
+        {sortedTasks.map((task, idx) => {
           const done = completedIds.includes(task.id)
           return (
             <div
