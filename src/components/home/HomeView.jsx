@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import campaignLiveBanner from '../../assets/figma/campaign-live-banner.jpg'
+import dollarDropBanner from '../../assets/figma/dollar-drop-banner.jpg'
 import airdropParachuteImg from '../../assets/figma/dropDollar.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
@@ -640,13 +641,19 @@ export function HomeView({
                   },
             ]}
           >
-            <div className="mb-2 flex h-[138px] w-full items-center justify-center bg-black/35">
+            <div className="relative mb-2 h-[220px] w-full overflow-hidden bg-[#008e2c] sm:h-[250px]">
               <img
-                src={airdropParachuteImg}
-                alt="Airdrop parachute"
-                width="138"
-                height="138"
-                className="animate-float block size-[90px] object-cover"
+                src={dollarDropBanner}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="pointer-events-none absolute inset-0 size-full scale-110 object-cover object-center opacity-85 blur-md"
+              />
+              <img
+                src={dollarDropBanner}
+                alt="Dollar Drop"
+                draggable={false}
+                className="relative z-10 block size-full object-contain object-center"
               />
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">

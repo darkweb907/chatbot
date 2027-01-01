@@ -80,12 +80,12 @@ export function DropdownMenu({
       >
         <span>Socials</span>
         <span
-          className={`inline-flex size-[14px] shrink-0 items-center justify-center transition-transform duration-200 ${
+          className={`inline-flex size-[23px] shrink-0 items-center justify-center transition-transform duration-200 ${
             isSocialsOpen ? 'rotate-90' : 'rotate-0'
           }`}
           aria-hidden="true"
         >
-          <ChevronRightIcon className="block size-[23px] text-white" />
+          <ChevronRightIcon className="block size-[25px] text-white" />
         </span>
       </button>
 
@@ -110,7 +110,7 @@ export function DropdownMenu({
               onClick={() => onSelect(label)}
             >
               <span>{label}</span>
-              <Icon className="block size-[18px] shrink-0 text-white" />
+              <Icon className="block size-[23px] shrink-0 text-white" />
             </a>
           ))}
         </div>
