@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import campaignBag from '../../assets/figma/campaign-bag.png'
+import campaignLiveBanner from '../../assets/figma/campaign-live-banner.jpg'
 import airdropParachuteImg from '../../assets/figma/dropDollar.png'
 import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
@@ -8,7 +8,6 @@ import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
-import RocketIcon from '../../assets/figma/Rocket.png'
 import { MoneyTokenIcon } from './HomeIcons'
 import {
   AddBookmarkSheet,
@@ -530,33 +529,13 @@ export function HomeView({
               },
             ]}
           >
-            <div className="mb-2 flex h-[138px] w-full items-center justify-between gap-2.5 bg-gradient-to-r from-[#1a3316] via-[#1f291e] to-[#262629] px-[15px]">
-              <p className="max-w-[165px] text-[13px] font-bold leading-[1.35] text-white sm:max-w-[200px] md:text-[14px]">
-                Moniebolt Campaign is Live, Play, Earn, and Claim.
-              </p>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <img
-                  src={campaignBag}
-                  alt=""
-                  width="26"
-                  height="26"
-                  className="animate-float block size-[26px] object-contain"
-                />
-                 <img
-                  src={RocketIcon}
-                  alt=""
-                  width="26"
-                  height="26"
-                  className="animate-float block size-[26px] object-contain"
-                />
-                <img
-                  src={moneiboltLogo}
-                  alt=""
-                  width="26"
-                  height="26"
-                  className="block size-[26px] rounded-full object-cover"
-                />
-              </div>
+            <div className="mb-2 w-full overflow-hidden bg-[#e8fbe6]">
+              <img
+                src={campaignLiveBanner}
+                alt="Moniebolt Campaign is Live, Play, Earn, and Claim."
+                draggable={false}
+                className="block aspect-[16/9] w-full object-cover object-center"
+              />
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">
               {WELCOME_MESSAGE}

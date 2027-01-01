@@ -10,9 +10,9 @@ import { MoneyTokenIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
-  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x', url: 'https://x.com/moneibolt' },
+  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x', url: 'https://x.com/moniebolt?s=11&t=HXOkzz4LobwP4vNyZFK7Aw' },
   { id: 'tg', title: 'Telegram channel sub', reward: 1, iconType: 'tg', url: 'https://t.me/moneibolt' },
-  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt', url: 'https://www.youtube.com/@moneibolt' },
+  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt', url: 'https://www.youtube.com/@Moniebolt' },
   { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 5, iconType: 'money' },
   { id: 'invite', title: 'Invite 5 friends', reward: 1, iconType: 'users' },
 ]
