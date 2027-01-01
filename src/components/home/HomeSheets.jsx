@@ -10,9 +10,9 @@ import { MoneyTokenIcon, UsdtBadgeIcon, UsersIcon } from './HomeIcons'
 import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
-  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x' },
-  { id: 'tg', title: 'Telegram channel sub', reward: 1, iconType: 'tg' },
-  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt' },
+  { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x', url: 'https://x.com/moneibolt' },
+  { id: 'tg', title: 'Telegram channel sub', reward: 1, iconType: 'tg', url: 'https://t.me/moneibolt' },
+  { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt', url: 'https://www.youtube.com/@moneibolt' },
   { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 5, iconType: 'money' },
   { id: 'invite', title: 'Invite 5 friends', reward: 1, iconType: 'users' },
 ]
@@ -83,6 +83,16 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
                   <CheckIcon className="size-[12px]" />
                   Done
                 </span>
+              ) : task.url ? (
+                <a
+                  href={task.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onCompleteTask(task)}
+                  className="inline-flex h-[34px] min-w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand px-3.5 text-[13px] font-semibold text-white transition-all hover:bg-brand-hover active:scale-90"
+                >
+                  Go
+                </a>
               ) : (
                 <button
                   type="button"
@@ -181,23 +191,16 @@ export function DropGameSheet({
 
 export function AddBookmarkSheet({ onAdd, onClose }) {
   const [name, setName] = useState('Dollar Drop')
-  const [command, setCommand] = useState('/dollardrop')
   const [error, setError] = useState('')
 
   function handleSubmit(e) {
     e.preventDefault()
     const cleanName = name.trim()
-    let cleanCmd = command.trim()
     if (!cleanName) {
       setError('Enter a name for this bookmark.')
       return
     }
-    if (!cleanCmd) {
-      setError('Enter a command (e.g. /games).')
-      return
-    }
-    if (!cleanCmd.startsWith('/')) cleanCmd = `/${cleanCmd}`
-    onAdd({ id: `${Date.now()}`, name: cleanName, command: cleanCmd })
+    onAdd({ id: `${Date.now()}`, name: cleanName, command: '/dollardrop' })
     onClose()
   }
 
@@ -233,13 +236,9 @@ export function AddBookmarkSheet({ onAdd, onClose }) {
           <input
             id="bookmark-cmd"
             type="text"
-            value={command}
-            onChange={(e) => {
-              setCommand(e.target.value)
-              if (error) setError('')
-            }}
-            placeholder="/dollardrop"
-            className="h-[45px] w-full rounded-[12px] bg-surface px-3 text-[14px] text-white outline-none placeholder:text-placeholder focus:ring-1 focus:ring-brand"
+            value="/dollardrop"
+            readOnly
+            className="h-[45px] w-full cursor-not-allowed rounded-[12px] bg-surface px-3 text-[14px] text-muted outline-none"
           />
         </div>
 

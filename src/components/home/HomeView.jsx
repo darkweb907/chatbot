@@ -372,12 +372,20 @@ export function HomeView({
   }
 
   function handleCompleteTask(task) {
+    if (task.id === 'invite') {
+      handleCommand('/invite')
+      setActiveSheet('friends')
+      return
+    }
+    if (task.id === 'airdrop') {
+      handleCommand('/airdrop')
+      setActiveSheet('claim')
+      return
+    }
     if (completedTasks.includes(task.id)) return
     setCompletedTasks((prev) => [...prev, task.id])
     setBalance((b) => Number((b + task.reward).toFixed(2)))
-    setPlayPasses(
-      (p) => p + (task.id === 'airdrop' ? 10 : task.id === 'invite' ? 5 : 1)
-    )
+    setPlayPasses((p) => p + 1)
     onToast(`Completed “${task.title}” (+${task.reward} USDT)`)
   }
 
