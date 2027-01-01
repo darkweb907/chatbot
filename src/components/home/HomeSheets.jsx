@@ -20,15 +20,154 @@ export const INITIAL_TASKS = [
 export function CampaignRulesSheet({ onClose }) {
   return (
     <SheetShell
-      title="Campaign Rules"
+      title="Moniebolt Campaign Rules"
       subtitle="Important information about campaign rewards"
       onClose={onClose}
+      maxWidth="md:max-w-[540px]"
     >
-      <p className="text-[14px] leading-[1.6] text-secondary">
-        Campaign credits earned on Testnet (up to 2,000 USDT) will be applied to
-        your account at launch, subject to eligibility, verification, and
-        campaign terms.
-      </p>
+      <div className="flex flex-col gap-4 text-[13.5px] leading-[1.6] text-secondary">
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            1. Eligibility
+          </h3>
+          <p>
+            You must be at least [18] years old and able to use the Moniebolt
+            platform in accordance with applicable laws. By participating, you
+            agree to these Campaign Rules, the Official Rules, and Moniebolt’s
+            Terms of Service and Privacy Policy.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            2. How to Participate
+          </h3>
+          <p>
+            You may join campaign tasks and games made available on the
+            Moniebolt Testnet. Campaign incentives are awarded based on your
+            completed and verified campaign activities, as determined by
+            Moniebolt.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            3. Testnet Funds
+          </h3>
+          <p>
+            Your Testnet balance contains funds earned from the campaign. Such
+            funds are test funds only, are not real money, have no cash value,
+            and may not be withdrawn, transferred, or redeemed during the
+            Testnet Campaign. They are intended solely to simulate platform
+            activity. Upon the launch of Moniebolt, your campaign-earned
+            Testnet balance will be reflected in your account, subject to
+            Moniebolt’s official launch terms and eligibility requirements.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            4. Campaign Incentives and Welcome Bonus
+          </h3>
+          <p>
+            You may receive campaign incentives, including a 1 USDT welcome
+            bonus for joining the campaign, subject to eligibility and
+            verification. Campaign incentives are recorded for the purpose of
+            calculating any eligible launch credit.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            5. Launch Credit
+          </h3>
+          <p>
+            When Moniebolt goes live, eligible users may receive a real deposit
+            of up to $2,000 worth of USDT into their account, calculated based
+            on the campaign incentives they earned and verified. The actual
+            amount, if any, will be determined under these Rules, the Official
+            Rules, KYC verification, and wallet terms. No credit is guaranteed
+            unless you meet all eligibility and verification requirements.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            6. KYC and Wallet Requirements
+          </h3>
+          <p>
+            Before any real deposit is made, you must complete KYC verification
+            and comply with Moniebolt’s wallet terms. Failure to complete KYC
+            or comply with wallet terms may result in forfeiture of some or all
+            campaign incentives or launch credit.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            7. Prohibited Conduct
+          </h3>
+          <p>
+            Moniebolt may disqualify you and cancel any incentives or credit if
+            you:
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5">
+            <li>create multiple accounts or use another person’s identity;</li>
+            <li>use bots, scripts, automation, or fraudulent methods;</li>
+            <li>manipulate or abuse campaign tasks, games, referrals, or rewards;</li>
+            <li>violate these Rules, the Official Rules, or applicable law; or</li>
+            <li>engage in any activity that harms the platform or other users.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            8. Changes and Termination
+          </h3>
+          <p>
+            Moniebolt may modify, suspend, or end the campaign or these Rules at
+            any time, including to correct errors, address abuse, or comply with
+            law. Changes will be posted or communicated through the platform
+            where practicable.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            9. Tax
+          </h3>
+          <p>
+            You are responsible for any taxes that may apply to any credit or
+            reward you receive.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            10. Limitation
+          </h3>
+          <p>
+            Moniebolt’s decisions on eligibility, activity verification,
+            incentive calculation, and credit amounts are final, subject to
+            applicable law.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 text-[14px] font-semibold text-white">
+            11. Disclaimer
+          </h3>
+          <p>
+            The credit is subject to KYC, wallet terms, and the official rules.
+            It is not a prize draw, lottery, investment, or guaranteed earnings
+            scheme. Campaign incentives and Testnet balances are not deposits,
+            securities, investments, or financial products. Participation does
+            not create an expectation of profit, earnings, or guaranteed
+            returns. Full platform features will be introduced at launch and may
+            differ from Testnet features.
+          </p>
+        </section>
+      </div>
     </SheetShell>
   )
 }
