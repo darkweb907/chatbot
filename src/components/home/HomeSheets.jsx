@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import socialX from '../../assets/figma/social-x.png'
-import socialTelegram from '../../assets/figma/social-telegram.png'
-import socialYoutube from '../../assets/figma/social-youtube.png'
+import socialTelegram from '../../assets/figma/telegram.png'
+import socialYoutube from '../../assets/figma/youtube.png'
 import airdropParachuteImg from '../../assets/figma/imp.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { CheckIcon } from '../Icons'
@@ -59,17 +59,23 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
                     src={task.icon}
                     alt=""
                     width="24"
-                    height="15"
-                    className="block h-auto w-[24px] object-contain brightness-0 invert"
+                    height="24"
+                    className="block size-[24px] object-contain brightness-0 invert"
                   />
                 ) : task.iconType === 'img' ? (
                   <img
                     src={task.icon}
                     alt=""
-                    className="size-[26px] object-contain"
+                    width="24"
+                    height="24"
+                    className={`object-contain ${
+                      task.id === 'tg' || task.id === 'yt'
+                        ? 'size-[38px]'
+                        : 'size-[24px]'
+                    }`}
                   />
                 ) : (
-                  <UsersIcon className="size-[20px] text-brand" />
+                  <UsersIcon className="size-[24px] text-brand" />
                 )}
               </div>
 
