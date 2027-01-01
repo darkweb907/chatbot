@@ -11,10 +11,10 @@ import { SheetShell } from './SheetShell'
 
 export const INITIAL_TASKS = [
   { id: 'x', title: 'Follow us on X', reward: 1, iconType: 'x' },
-  { id: 'tg', title: 'TG channel sub', reward: 1, iconType: 'tg' },
+  { id: 'tg', title: 'Telegram channel sub', reward: 1, iconType: 'tg' },
   { id: 'yt', title: 'Youtube channel sub', reward: 1, iconType: 'yt' },
-  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 10, iconType: 'money' },
-  { id: 'invite', title: 'Invite 5 friends', reward: 5, iconType: 'users' },
+  { id: 'airdrop', title: 'Claim MONEY airdrop', reward: 5, iconType: 'money' },
+  { id: 'invite', title: 'Invite 5 friends', reward: 1, iconType: 'users' },
 ]
 
 export function CampaignRulesSheet({ onClose }) {
@@ -73,7 +73,7 @@ export function TasksSheet({ completedIds, onCompleteTask, onClose }) {
                   {task.title}
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-secondary">
-                  <UsdtBadgeIcon className="size-[14px] shrink-0" />
+                  <UsdtBadgeIcon className="size-[20px] shrink-0" />
                   <span className="whitespace-nowrap">{task.reward} USDT</span>
                 </div>
               </div>
