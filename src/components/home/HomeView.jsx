@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import campaignBag from '../../assets/figma/campaign-bag.png'
+import campaignBag from '../../assets/figma/Dicon.png'
 import airdropParachuteImg from '../../assets/figma/dropDollar.png'
-import moneiboltLogo from '../../assets/figma/moneibolt-logo.png'
+import moneiboltLogo from '../../assets/figma/cash.png'
 import moneyTokenImg from '../../assets/figma/money-token.png'
 import { MoneyClaimSheet, StatsSheet } from './AirdropSheets'
 import { BotProfileSheet } from './BotProfileSheet'
@@ -9,7 +9,7 @@ import { BotMessageBubble, UserMessageBubble } from './ChatBubbles'
 import { ChatInputBar } from './ChatInputBar'
 import { CommandMenu } from './CommandMenu'
 import { DropGameFullscreen } from './DropGameFullscreen'
-import { RocketIcon } from './HomeIcons'
+import  RocketIcon  from '../../assets/figma/Rocket.png'
 import {
   AddBookmarkSheet,
   CampaignRulesSheet,
@@ -534,7 +534,13 @@ export function HomeView({
                   height="26"
                   className="animate-float block size-[26px] object-contain"
                 />
-                <RocketIcon className="size-[22px] text-[#ff8a3d]" />
+                 <img
+                  src={RocketIcon}
+                  alt=""
+                  width="26"
+                  height="26"
+                  className="animate-float block size-[26px] object-contain"
+                />
                 <img
                   src={moneiboltLogo}
                   alt=""
@@ -677,7 +683,7 @@ export function HomeView({
           >
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-white sm:text-[15px]">
               Complete tasks to participate in the campaign and earn campaign
-              rewards, including Play Pass and USDT credits.
+              rewards.
             </p>
             {/* <div className="mx-3.5 mt-2.5 flex flex-col gap-1.5 rounded-[10px] bg-black/40 px-3 py-2.5 text-[12.5px]">
               <div className="flex items-center justify-between">

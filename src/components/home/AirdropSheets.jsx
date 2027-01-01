@@ -429,7 +429,7 @@ export function MoneyClaimSheet({
             </div>
 
             <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11.5px] font-medium text-[#d96b27] tabular-nums md:text-[12.5px]">
-              <span>Expires in {formatCountdown(expiresIn)}</span>
+              <span>Reset in {formatCountdown(expiresIn)}</span>
               <span className="h-[11px] w-px bg-[#d96b27]/60" aria-hidden="true" />
               <span>Claim from 0.1</span>
             </div>
