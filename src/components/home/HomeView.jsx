@@ -641,19 +641,12 @@ export function HomeView({
                   },
             ]}
           >
-            <div className="relative mb-2 h-[220px] w-full overflow-hidden bg-[#008e2c] sm:h-[250px]">
-              <img
-                src={dollarDropBanner}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="pointer-events-none absolute inset-0 size-full scale-110 object-cover object-center opacity-85 blur-md"
-              />
+            <div className="mb-2 w-full overflow-hidden bg-[white]">
               <img
                 src={dollarDropBanner}
                 alt="Dollar Drop"
                 draggable={false}
-                className="relative z-10 block size-full object-contain object-center"
+                className="block h-[44vh] w-full object-contain object-center"
               />
             </div>
             <p className="px-3.5 text-[14.5px] leading-[1.4] text-[#f5f6f7] sm:text-[15px]">
